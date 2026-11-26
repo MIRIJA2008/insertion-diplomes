@@ -23,3 +23,10 @@ sauvegarde_*.dump
 _sauvegardes/
 diagnostic.txt
 audit-i18n.txt
+
+*.bak*
+*.backup*
+*.orthographe-*
+*security-backup*
+rapport-decoupe/
+rapport-audit-textes-interface.txt

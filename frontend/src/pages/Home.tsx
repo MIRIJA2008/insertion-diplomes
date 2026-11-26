@@ -12,6 +12,8 @@ interface Accueil {
   dernieresOffres: Offre[];
 }
 
+const fmt = (n: number | undefined) => (n === undefined ? "—" : n.toLocaleString("fr-FR"));
+
 export default function Home() {
   const { t } = useI18n();
   const { user } = useAuth();
@@ -28,49 +30,43 @@ export default function Home() {
     navigate(q.trim() ? `/offres?q=${encodeURIComponent(q.trim())}` : "/offres");
   };
 
-  const stats: [string, number][] = donnees
-    ? [
-        [t("home.statsGraduates"), donnees.stats.diplomes],
-        [t("home.statsOffers"), donnees.stats.offres],
-        [t("home.statsOrganizations"), donnees.stats.organismes],
-        [t("home.statsFields"), donnees.stats.filieres],
-        [t("home.statsCandidates"), donnees.stats.candidats],
-      ]
-    : [];
+  const s = donnees?.stats;
 
   return (
     <main className="home-page">
       <PublicNav />
 
       <section className="m-hero">
-        <div className="m-wrap">
-          <h1>{t("home.heroTitle")}</h1>
-          <p>{t("home.heroSubtitle")}</p>
-          <form className="m-search" onSubmit={chercher}>
-            <input
-              value={q}
-              onChange={(e) => setQ(e.target.value)}
-              placeholder={t("home.searchPlaceholder")}
-              aria-label={t("home.searchPlaceholder")}
-            />
-            <button type="submit">{t("common.search")}</button>
-          </form>
+        <div className="m-wrap m-herogrid">
+          <div>
+            <span className="m-kicker">{t("brand.republic")}</span>
+            <h1>{t("home.heroTitle")}</h1>
+            <p>{t("home.heroSubtitle")}</p>
+            <form className="m-search" onSubmit={chercher}>
+              <input
+                value={q}
+                onChange={(e) => setQ(e.target.value)}
+                placeholder={t("home.searchPlaceholder")}
+                aria-label={t("home.searchPlaceholder")}
+              />
+              <button type="submit">{t("common.search")}</button>
+            </form>
+          </div>
+          <div className="m-flag">
+            <div className="m-flag-w"><strong>{fmt(s?.diplomes)}</strong><span>{t("home.statsGraduates")}</span></div>
+            <div className="m-flag-r"><strong>{fmt(s?.offres)}</strong><span>{t("home.statsOffers")}</span></div>
+            <div className="m-flag-g"><strong>{fmt(s?.candidats)}</strong><span>{t("home.statsCandidates")}</span></div>
+          </div>
         </div>
       </section>
 
       <div className="m-wrap m-pull">
-        {donnees ? (
-          <div className="m-stats">
-            {stats.map(([titre, valeur]) => (
-              <div className="m-stat" key={titre}>
-                <strong>{valeur.toLocaleString("fr-FR")}</strong>
-                <span>{titre}</span>
-              </div>
-            ))}
-          </div>
-        ) : (
-          <p className="m-note">{t("home.statsUnavailable")}</p>
-        )}
+        <div className="m-strip">
+          <div className="m-stat"><strong>{fmt(s?.organismes)}</strong><span>{t("home.statsOrganizations")}</span></div>
+          <div className="m-stat"><strong>{fmt(s?.filieres)}</strong><span>{t("home.statsFields")}</span></div>
+          <Link className="m-cell m-cell-g" to="/offres">{t("home.ctaSearch")}</Link>
+          {!user && <Link className="m-cell m-cell-r" to="/inscription">{t("home.ctaRegister")}</Link>}
+        </div>
       </div>
 
       <div className="m-wrap">

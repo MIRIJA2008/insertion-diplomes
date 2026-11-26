@@ -25,7 +25,7 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
 
   useEffect(() => {
     document.documentElement.dataset.theme = sombre ? "sombre" : "clair";
-    document.documentElement.style.setProperty("--accent", ACCENTS[accent] ?? ACCENTS.vert);
+    document.documentElement.style.setProperty("--accent", "#0b6b3a");
     localStorage.setItem("theme", sombre ? "sombre" : "clair");
     localStorage.setItem("accent", accent);
   }, [sombre, accent]);
