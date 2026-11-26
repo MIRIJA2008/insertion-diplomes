@@ -1,0 +1,100 @@
+﻿[frontend\src\pages\candidat\Favoris.tsx:63] <p>Les offres que vous avez sauvegardées pour les consulter plus tard.</p>
+[frontend\src\pages\candidat\Favoris.tsx:67] {erreur && (
+[frontend\src\pages\candidat\Favoris.tsx:69] <h3>Impossible de charger vos favoris</h3>
+[frontend\src\pages\candidat\Favoris.tsx:70] <p>{erreur}</p>
+[frontend\src\pages\candidat\Favoris.tsx:71] <button className="pf-btn pf-btn-primary" onClick={() => void charger()}>
+[frontend\src\pages\candidat\Favoris.tsx:76] {erreurAction && (
+[frontend\src\pages\candidat\Favoris.tsx:77] <p role="alert" className="pf-error">{erreurAction}</p>
+[frontend\src\pages\candidat\Favoris.tsx:79] {favoris === null && !erreur && <p className="muted">{t("common.loading")}</p>}
+[frontend\src\pages\candidat\Favoris.tsx:80] {favoris !== null && !erreur && favoris.length === 0 && (
+[frontend\src\pages\candidat\Favoris.tsx:83] <h3>Aucun favori pour le moment</h3>
+[frontend\src\pages\candidat\Favoris.tsx:84] <p>Cliquez sur l’étoile d’une offre pour l’ajouter à vos favoris.</p>
+[frontend\src\pages\candidat\Favoris.tsx:85] <Link to="/offres" className="pf-btn pf-btn-primary">Explorer les offres</Link>
+[frontend\src\pages\candidat\Favoris.tsx:88] {favoris !== null && !erreur && favoris.length > 0 && (
+[frontend\src\pages\candidat\Favoris.tsx:91] <strong style={{ color: "var(--fusion-cyan)" }}>{favoris.length}</strong> offre{favoris.length > 1 ? "s" : ""} dans vos favoris
+[frontend\src\pages\candidat\Favoris.tsx:118] onClick={() => retirer(f.offre.id)}
+[frontend\src\pages\candidat\Parametres.tsx:10] { v: "fr", l: "Francais" },
+[frontend\src\pages\candidat\Parametres.tsx:16] export default function CandidatParametres() {
+[frontend\src\pages\candidat\Parametres.tsx:17] const [data, setData] = useState<ProfilMoi | null>(null);
+[frontend\src\pages\candidat\Parametres.tsx:20] const [message, setMessage] = useState("");
+[frontend\src\pages\candidat\Parametres.tsx:21] const [erreur, setErreur] = useState("");
+[frontend\src\pages\candidat\Parametres.tsx:25] api<ProfilMoi>("/profils/moi").then((d) => {
+[frontend\src\pages\candidat\Parametres.tsx:29] }).catch((e) => setErreur(e.message));
+[frontend\src\pages\candidat\Parametres.tsx:34] setMessage(""); setErreur(""); setSaving(true);
+[frontend\src\pages\candidat\Parametres.tsx:36] await api("/profils/moi/preferences", { method: "PUT", body: { langue, couleurAccent: couleur } });
+[frontend\src\pages\candidat\Parametres.tsx:37] setMessage("Preferences enregistrees avec succes");
+[frontend\src\pages\candidat\Parametres.tsx:39] setErreur(e instanceof Error ? e.message : "Erreur");
+[frontend\src\pages\candidat\Parametres.tsx:45] if (!data && !erreur) return <p className="muted">Chargement...</p>;
+[frontend\src\pages\candidat\Parametres.tsx:51] <h1>Parametres</h1>
+[frontend\src\pages\candidat\Parametres.tsx:52] <p>Personnalisez votre experience sur la plateforme.</p>
+[frontend\src\pages\candidat\Parametres.tsx:56] {erreur && <div className="pf-alert pf-alert-error" style={{ marginBottom: "1rem" }}>{erreur}</div>}
+[frontend\src\pages\candidat\Parametres.tsx:60] <h3>Langue de l interface</h3>
+[frontend\src\pages\candidat\Parametres.tsx:67] onClick={() => setLangue(l.v)}
+[frontend\src\pages\candidat\Parametres.tsx:76] <h3>Couleur d accent</h3>
+[frontend\src\pages\candidat\Parametres.tsx:86] onClick={() => setCouleur(c)}
+[frontend\src\pages\candidat\Parametres.tsx:87] aria-label={`Couleur ${c}`}
+[frontend\src\pages\candidat\Parametres.tsx:88] title={c}
+[frontend\src\pages\candidat\Parametres.tsx:95] <h3>Informations personnelles</h3>
+[frontend\src\pages\candidat\Parametres.tsx:98] <p style={{ margin: 0, marginBottom: ".5rem" }}><strong>Nom :</strong> {data.utilisateur.nom}</p>
+[frontend\src\pages\candidat\Parametres.tsx:99] <p style={{ margin: 0 }}><strong>Email :</strong> {data.utilisateur.email}</p>
+[frontend\src\pages\candidat\Parametres.tsx:104] {message && <div className="pf-alert pf-alert-success">{message}</div>}
+[frontend\src\pages\candidat\Parametres.tsx:108] {saving ? "Enregistrement..." : "Enregistrer les preferences"}
+[frontend\src\pages\candidat\Profil.tsx:2] import { api, apiBlob, telechargerBlob } from "../../api";
+[frontend\src\pages\candidat\Profil.tsx:13] diplomes: string[];
+[frontend\src\pages\candidat\Profil.tsx:14] competences: string[];
+[frontend\src\pages\candidat\Profil.tsx:29] const [data, setData] = useState<ProfilMoi | null>(null);
+[frontend\src\pages\candidat\Profil.tsx:30] const [filieres, setFilieres] = useState<Filiere[]>([]);
+[frontend\src\pages\candidat\Profil.tsx:31] const [erreurFilieres, setErreurFilieres] = useState("");
+[frontend\src\pages\candidat\Profil.tsx:36] diplomes: "",
+[frontend\src\pages\candidat\Profil.tsx:37] competences: "",
+[frontend\src\pages\candidat\Profil.tsx:40] const [message, setMessage] = useState("");
+[frontend\src\pages\candidat\Profil.tsx:41] const [erreur, setErreur] = useState("");
+[frontend\src\pages\candidat\Profil.tsx:43] const [cvFile, setCvFile] = useState<File | null>(null);
+[frontend\src\pages\candidat\Profil.tsx:46] const [cvMessage, setCvMessage] = useState("");
+[frontend\src\pages\candidat\Profil.tsx:48] const fileInputRef = useRef<HTMLInputElement>(null);
+[frontend\src\pages\candidat\Profil.tsx:51] setErreur("");
+[frontend\src\pages\candidat\Profil.tsx:53] const d = await api<ProfilMoi>("/profils/moi");
+[frontend\src\pages\candidat\Profil.tsx:60] diplomes: d.profil.diplomes.join(", "),
+[frontend\src\pages\candidat\Profil.tsx:61] competences: d.profil.competences.join(", "),
+[frontend\src\pages\candidat\Profil.tsx:66] setErreur(e instanceof Error ? e.message : "Impossible de charger le profil.");
+[frontend\src\pages\candidat\Profil.tsx:72] api<Filiere[]>("/filieres")
+[frontend\src\pages\candidat\Profil.tsx:73] .then(setFilieres)
+[frontend\src\pages\candidat\Profil.tsx:75] setErreurFilieres(e instanceof Error ? e.message : "Impossible de charger les filieres.");
+[frontend\src\pages\candidat\Profil.tsx:81] setMessage(""); setErreur(""); setSaving(true);
+[frontend\src\pages\candidat\Profil.tsx:89] diplomes: form.diplomes.split(",").map((s) => s.trim()).filter(Boolean),
+[frontend\src\pages\candidat\Profil.tsx:90] competences: form.competences.split(",").map((s) => s.trim()).filter(Boolean),
+[frontend\src\pages\candidat\Profil.tsx:94] setMessage("Profil enregistre avec succes");
+[frontend\src\pages\candidat\Profil.tsx:97] setErreur(e instanceof Error ? e.message : "Erreur");
+[frontend\src\pages\candidat\Profil.tsx:105] setCvMessage("Fichier trop volumineux (max 10 Mo)");
+[frontend\src\pages\candidat\Profil.tsx:109] setCvMessage("Seuls les fichiers PDF sont acceptes");
+[frontend\src\pages\candidat\Profil.tsx:113] setCvMessage("");
+[frontend\src\pages\candidat\Profil.tsx:115] const contenu = await new Promise<string>((resolve, reject) => {
+[frontend\src\pages\candidat\Profil.tsx:119] reject(new Error("Lecture du fichier impossible"));
+[frontend\src\pages\candidat\Profil.tsx:124] reader.onerror = () => reject(new Error("Lecture du fichier impossible"));
+[frontend\src\pages\candidat\Profil.tsx:132] setCvMessage(`CV "${file.name}" envoye avec succes`);
+[frontend\src\pages\candidat\Profil.tsx:137] setCvMessage(e instanceof Error ? e.message : "Erreur upload");
+[frontend\src\pages\candidat\Profil.tsx:143] const telechargerMonCv = async () => {
+[frontend\src\pages\candidat\Profil.tsx:145] setCvMessage("");
+[frontend\src\pages\candidat\Profil.tsx:148] telechargerBlob(blob, data?.profil?.cvNom || "CV.pdf");
+[frontend\src\pages\candidat\Profil.tsx:150] setCvMessage(e instanceof Error ? e.message : "Erreur de telechargement");
+[frontend\src\pages\candidat\Profil.tsx:173] if (!data && !erreur) return <p className="muted">Chargement...</p>;
+[frontend\src\pages\candidat\Profil.tsx:175] if (!data && erreur) {
+[frontend\src\pages\candidat\Profil.tsx:177] <div className="pf-alert pf-alert-error" role="alert">
+[frontend\src\pages\candidat\Profil.tsx:178] <p>{erreur}</p>
+[frontend\src\pages\candidat\Profil.tsx:179] <button type="button" className="pf-btn" onClick={() => void charger()}>
+[frontend\src\pages\candidat\Profil.tsx:190] <h1>Mon profil</h1>
+[frontend\src\pages\candidat\Profil.tsx:191] <p>Renseignez vos informations pour ameliorer vos recommandations.</p>
+[frontend\src\pages\candidat\Profil.tsx:195] {erreur && <div className="pf-alert pf-alert-error" role="alert" style={{ marginBottom: "1rem" }}>{erreur}</div>}
+[frontend\src\pages\candidat\Profil.tsx:196] {erreurFilieres && <div className="pf-alert pf-alert-error" role="alert" style={{ marginBottom: "1rem" }}>{erreurFilieres}</div>}
+[frontend\src\pages\candidat\Profil.tsx:200] <h3>Mon CV</h3>
+[frontend\src\pages\candidat\Profil.tsx:206] <div className="cand-cv-file-size">CV uploade</div>
+[frontend\src\pages\candidat\Profil.tsx:213] onClick={telechargerMonCv}
+[frontend\src\pages\candidat\Profil.tsx:216] {cvDownloading ? "Telechargement..." : "Telecharger"}
+[frontend\src\pages\candidat\Profil.tsx:222] onClick={() => fileInputRef.current?.click()}
+[frontend\src\pages\candidat\Profil.tsx:231] onClick={() => fileInputRef.current?.click()}
+[frontend\src\pages\candidat\Profil.tsx:233] onDragLeave={() => setDragOver(false)}
+[frontend\src\pages\candidat\Profil.tsx:240] <div className="cand-cv-hint">PDF uniquement - max 10 Mo</div>
+[frontend\src\pages\candidat\Profil.tsx:250] {cvMessage && (
+[frontend\src\pages\candidat\Profil.tsx:251] <div className={`pf-alert ${cvMessage.includes("succes") ? "pf-alert-success" : "pf-alert-error"}`} style={{ marginTop: ".75rem" }}>
+[frontend\src\pages\candidat\Profil.tsx:252] {cvMessage}
+[frontend\src\pages\candidat\Profil.tsx:260] <h3>Formation</h3>

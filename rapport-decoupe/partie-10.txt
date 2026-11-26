@@ -1,0 +1,100 @@
+﻿[frontend\src\pages\candidat\Profil.tsx:265] onChange={(e) => setForm({ ...form, niveauEtudes: e.target.value })}
+[frontend\src\pages\candidat\Profil.tsx:266] placeholder="Licence 3, Master 1..."
+[frontend\src\pages\candidat\Profil.tsx:271] <select value={form.filiereId} onChange={(e) => setForm({ ...form, filiereId: e.target.value })}>
+[frontend\src\pages\candidat\Profil.tsx:273] {filieres.map((f) => (
+[frontend\src\pages\candidat\Profil.tsx:282] onChange={(e) => setForm({ ...form, etablissement: e.target.value })}
+[frontend\src\pages\candidat\Profil.tsx:283] placeholder="INSI, Universite d Antananarivo..."
+[frontend\src\pages\candidat\Profil.tsx:287] Diplomes (separes par virgule)
+[frontend\src\pages\candidat\Profil.tsx:289] value={form.diplomes}
+[frontend\src\pages\candidat\Profil.tsx:290] onChange={(e) => setForm({ ...form, diplomes: e.target.value })}
+[frontend\src\pages\candidat\Profil.tsx:291] placeholder="Licence Informatique 2025, Baccalaureat 2022"
+[frontend\src\pages\candidat\Profil.tsx:297] <h3>Competences et experience</h3>
+[frontend\src\pages\candidat\Profil.tsx:299] Competences (separes par virgule)
+[frontend\src\pages\candidat\Profil.tsx:301] value={form.competences}
+[frontend\src\pages\candidat\Profil.tsx:302] onChange={(e) => setForm({ ...form, competences: e.target.value })}
+[frontend\src\pages\candidat\Profil.tsx:303] placeholder="React, Node.js, PostgreSQL, Git"
+[frontend\src\pages\candidat\Profil.tsx:311] onChange={(e) => setForm({ ...form, experience: e.target.value })}
+[frontend\src\pages\candidat\Profil.tsx:312] placeholder="Stages, projets, emplois precedents..."
+[frontend\src\pages\candidat\Profil.tsx:317] {message && <div className="pf-alert pf-alert-success">{message}</div>}
+[frontend\src\pages\candidat\Suivi.tsx:41] const [all, setAll] = useState<Candidature[] | null>(null);
+[frontend\src\pages\candidat\Suivi.tsx:43] const [erreur, setErreur] = useState("");
+[frontend\src\pages\candidat\Suivi.tsx:47] setErreur("");
+[frontend\src\pages\candidat\Suivi.tsx:49] const result = await api<Candidature[]>("/mes-candidatures");
+[frontend\src\pages\candidat\Suivi.tsx:52] setErreur(err instanceof Error ? err.message : "Impossible de charger vos candidatures.");
+[frontend\src\pages\candidat\Suivi.tsx:63] return all.filter((c) => c.statut === filtre);
+[frontend\src\pages\candidat\Suivi.tsx:70] envoyees: all.filter((c) => c.statut === "ENVOYEE").length,
+[frontend\src\pages\candidat\Suivi.tsx:71] vues: all.filter((c) => c.statut === "VUE").length,
+[frontend\src\pages\candidat\Suivi.tsx:72] acceptees: all.filter((c) => c.statut === "ACCEPTEE").length,
+[frontend\src\pages\candidat\Suivi.tsx:73] refusees: all.filter((c) => c.statut === "REFUSEE").length,
+[frontend\src\pages\candidat\Suivi.tsx:81] <h1>Mes candidatures</h1>
+[frontend\src\pages\candidat\Suivi.tsx:82] <p>Suivez l evolution de vos candidatures envoyees.</p>
+[frontend\src\pages\candidat\Suivi.tsx:88] <div className="cand-stat"><div className="cand-stat-label">Total</div><div className="cand-stat-value">{stats.total}</div></div>
+[frontend\src\pages\candidat\Suivi.tsx:89] <div className="cand-stat"><div className="cand-stat-label">En attente</div><div className="cand-stat-value">{stats.envoyees + stats.vues}</div></div>
+[frontend\src\pages\candidat\Suivi.tsx:90] <div className="cand-stat"><div className="cand-stat-label">Acceptees</div><div className="cand-stat-value" style={{ color: "#34d399" }}>{stats.acceptees}</div></div>
+[frontend\src\pages\candidat\Suivi.tsx:91] <div className="cand-stat"><div className="cand-stat-label">Refusees</div><div className="cand-stat-value" style={{ color: "#fb7185" }}>{stats.refusees}</div></div>
+[frontend\src\pages\candidat\Suivi.tsx:97] <button key={s.key} className={`cand-tab ${filtre === s.key ? "active" : ""}`} onClick={() => setFiltre(s.key)}>
+[frontend\src\pages\candidat\Suivi.tsx:103] {erreur && (
+[frontend\src\pages\candidat\Suivi.tsx:105] <h3>Impossible de charger vos candidatures</h3>
+[frontend\src\pages\candidat\Suivi.tsx:106] <p>{erreur}</p>
+[frontend\src\pages\candidat\Suivi.tsx:107] <button className="pf-btn pf-btn-primary" onClick={() => void charger()}>
+[frontend\src\pages\candidat\Suivi.tsx:112] {all === null && !erreur && <p className="muted">{t("common.loading")}</p>}
+[frontend\src\pages\candidat\Suivi.tsx:116] <h3>Aucune candidature pour le moment</h3>
+[frontend\src\pages\candidat\Suivi.tsx:117] <p>Explorez les offres et postulez a celles qui vous correspondent.</p>
+[frontend\src\pages\candidat\Suivi.tsx:118] <Link to="/offres" className="pf-btn pf-btn-primary">Explorer les offres</Link>
+[frontend\src\pages\candidat\Suivi.tsx:122] <p className="empty">Aucune candidature dans ce filtre.</p>
+[frontend\src\pages\layout\AppLayout.tsx:18] api<{ notifications: Notification[]; total: number }>("/notifications").then((r) => setNotifs(r.notifications)).catch(() => setNotifs([]));
+[frontend\src\pages\layout\AppLayout.tsx:23] const nonLues = notifs.filter((n) => !n.lue).length;
+[frontend\src\pages\layout\AppLayout.tsx:28] setNotifs((ns) => ns.map((n) => ({ ...n, lue: true })))
+[frontend\src\pages\layout\AppLayout.tsx:35] <div className="logo">Insertion diplomes</div>
+[frontend\src\pages\layout\AppLayout.tsx:39] <NavLink to="/tableau-de-bord">Tableau de bord</NavLink>
+[frontend\src\pages\layout\AppLayout.tsx:40] <NavLink to="/filieres">Filieres</NavLink>
+[frontend\src\pages\layout\AppLayout.tsx:41] <NavLink to="/admin/diplomes">Suivi des diplômés</NavLink>
+[frontend\src\pages\layout\AppLayout.tsx:42] <NavLink to="/admin/organismes">Recruteurs & Organismes</NavLink>
+[frontend\src\pages\layout\AppLayout.tsx:43] <NavLink to="/admin/stats">Rapports & Stats</NavLink>
+[frontend\src\pages\layout\AppLayout.tsx:44] <NavLink to="/admin/alertes">Alertes & Suivi</NavLink>
+[frontend\src\pages\layout\AppLayout.tsx:45] <NavLink to="/tableau-de-bord/audit">Journal d audit</NavLink>
+[frontend\src\pages\layout\AppLayout.tsx:46] <NavLink to="/tableau-de-bord/suggestions">Suggestions</NavLink>
+[frontend\src\pages\layout\AppLayout.tsx:47] {user.role === "ADMIN" && <NavLink to="/campagnes">Campagnes</NavLink>}
+[frontend\src\pages\layout\AppLayout.tsx:48] <NavLink to="/offres">Offres d'emploi</NavLink>
+[frontend\src\pages\layout\AppLayout.tsx:49] <NavLink to="/communautes">Communautes</NavLink>
+[frontend\src\pages\layout\AppLayout.tsx:50] <NavLink to="/messages">Messages</NavLink>
+[frontend\src\pages\layout\AppLayout.tsx:61] <NavLink to="/candidat/alertes">Alertes</NavLink>
+[frontend\src\pages\layout\AppLayout.tsx:63] <NavLink to="/messages">{t("nav.messages")}</NavLink>
+[frontend\src\pages\layout\AppLayout.tsx:64] <NavLink to="/notifications">Notifications</NavLink>
+[frontend\src\pages\layout\AppLayout.tsx:65] <NavLink to="/candidat/parametres">{t("nav.settings")}</NavLink>
+[frontend\src\pages\layout\AppLayout.tsx:73] <NavLink to="/recruteur/decouvrir">Découvrir les diplômés</NavLink>
+[frontend\src\pages\layout\AppLayout.tsx:76] <NavLink to="/recruteur/pipeline">Pipeline</NavLink>
+[frontend\src\pages\layout\AppLayout.tsx:78] <NavLink to="/messages">{t("nav.messages")}</NavLink>
+[frontend\src\pages\layout\AppLayout.tsx:79] <NavLink to="/notifications">Notifications</NavLink>
+[frontend\src\pages\layout\AppLayout.tsx:84] <Link to="/" className="sidebar-public-link"><span aria-hidden="true">&larr;</span> Site public</Link>
+[frontend\src\pages\layout\AppLayout.tsx:92] <button type="button" className="notif-btn" onClick={() => setOuvert((o) => !o)}>
+[frontend\src\pages\recruteur\Accueil.tsx:10] return nom.trim().split(/\s+/).map((p) => p[0]?.toUpperCase() ?? "").slice(0, 2).join("") || "?";
+[frontend\src\pages\recruteur\Accueil.tsx:25] const [offres, setOffres] = useState<MesOffres | null>(null);
+[frontend\src\pages\recruteur\Accueil.tsx:26] const [candidatures, setCandidatures] = useState<Candidature[] | null>(null);
+[frontend\src\pages\recruteur\Accueil.tsx:29] api<MesOffres>("/offres/recruteur/mes-offres").then(setOffres).catch(() => setOffres([]));
+[frontend\src\pages\recruteur\Accueil.tsx:30] api<Candidature[]>("/recruteur/candidatures").then(setCandidatures).catch(() => setCandidatures([]));
+[frontend\src\pages\recruteur\Accueil.tsx:33] const nbOffresActives = offres?.filter((o) => o.statut !== "CLOTUREE").length ?? 0;
+[frontend\src\pages\recruteur\Accueil.tsx:35] const nbEnAttente = candidatures?.filter((c) => c.statut === "ENVOYEE" || c.statut === "VUE").length ?? 0;
+[frontend\src\pages\recruteur\Accueil.tsx:36] const nbAcceptees = candidatures?.filter((c) => c.statut === "ACCEPTEE").length ?? 0;
+[frontend\src\pages\recruteur\Accueil.tsx:43] <h1>Bonjour {user?.nom?.split(" ")[0] ?? ""}, bienvenue dans votre espace recruteur</h1>
+[frontend\src\pages\recruteur\Accueil.tsx:44] <p>Gerez vos offres, suivez les candidatures recues et developpez votre reseau de talents.</p>
+[frontend\src\pages\recruteur\Accueil.tsx:46] <Link to="/recruteur/offres" className="pf-btn pf-btn-primary">Mes offres</Link>
+[frontend\src\pages\recruteur\Accueil.tsx:47] <Link to="/recruteur/candidatures" className="pf-btn">Candidatures recues</Link>
+[frontend\src\pages\recruteur\Accueil.tsx:48] <Link to="/recruteur/organisme" className="pf-btn pf-btn-ghost">Mon organisme</Link>
+[frontend\src\pages\recruteur\Accueil.tsx:54] <div className="rec-stat-label">Offres actives</div>
+[frontend\src\pages\recruteur\Accueil.tsx:56] <div className="rec-stat-hint">sur {offres?.length ?? 0} publiees</div>
+[frontend\src\pages\recruteur\Accueil.tsx:59] <div className="rec-stat-label">Candidatures recues</div>
+[frontend\src\pages\recruteur\Accueil.tsx:61] <div className="rec-stat-hint">toutes offres confondues</div>
+[frontend\src\pages\recruteur\Accueil.tsx:64] <div className="rec-stat-label">En attente</div>
+[frontend\src\pages\recruteur\Accueil.tsx:66] <div className="rec-stat-hint">a traiter</div>
+[frontend\src\pages\recruteur\Accueil.tsx:69] <div className="rec-stat-label">Acceptees</div>
+[frontend\src\pages\recruteur\Accueil.tsx:71] <div className="rec-stat-hint">recrutements finalises</div>
+[frontend\src\pages\recruteur\Accueil.tsx:76] <h2>Dernieres candidatures</h2>
+[frontend\src\pages\recruteur\Accueil.tsx:77] <Link to="/recruteur/candidatures">Tout voir &rarr;</Link>
+[frontend\src\pages\recruteur\Accueil.tsx:84] <h3>Aucune candidature pour le moment</h3>
+[frontend\src\pages\recruteur\Accueil.tsx:85] <p>Publiez une offre pour commencer a recevoir des candidatures.</p>
+[frontend\src\pages\recruteur\Accueil.tsx:86] <Link to="/recruteur/offres" className="pf-btn pf-btn-primary">Creer une offre</Link>
+[frontend\src\pages\recruteur\Accueil.tsx:107] <h2>Mes offres recentes</h2>
+[frontend\src\pages\recruteur\Accueil.tsx:108] <Link to="/recruteur/offres">Gerer &rarr;</Link>
+[frontend\src\pages\recruteur\Accueil.tsx:113] <p className="empty">Aucune offre publiee pour le moment.</p>
+[frontend\src\pages\recruteur\Accueil.tsx:123] {o.typeContrat ?? "-"} - {o.lieu} - {o.nbCandidatures} candidature{o.nbCandidatures > 1 ? "s" : ""}

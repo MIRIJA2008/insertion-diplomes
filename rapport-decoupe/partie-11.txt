@@ -1,0 +1,100 @@
+﻿[frontend\src\pages\recruteur\CandidatDetail.tsx:3] import { api, apiBlob, telechargerBlob } from "../../api";
+[frontend\src\pages\recruteur\CandidatDetail.tsx:11] diplomes: string[];
+[frontend\src\pages\recruteur\CandidatDetail.tsx:12] competences: string[];
+[frontend\src\pages\recruteur\CandidatDetail.tsx:21] return nom.trim().split(/\s+/).map((p) => p[0]?.toUpperCase() ?? "").slice(0, 2).join("") || "?";
+[frontend\src\pages\recruteur\CandidatDetail.tsx:26] const [data, setData] = useState<ProfilDetail | null>(null);
+[frontend\src\pages\recruteur\CandidatDetail.tsx:27] const [erreur, setErreur] = useState("");
+[frontend\src\pages\recruteur\CandidatDetail.tsx:29] const [cvErreur, setCvErreur] = useState("");
+[frontend\src\pages\recruteur\CandidatDetail.tsx:33] api<ProfilDetail>(`/profils/${id}`)
+[frontend\src\pages\recruteur\CandidatDetail.tsx:35] .catch((e) => setErreur(e.message));
+[frontend\src\pages\recruteur\CandidatDetail.tsx:38] const telechargerCvCandidat = async () => {
+[frontend\src\pages\recruteur\CandidatDetail.tsx:42] setCvErreur("");
+[frontend\src\pages\recruteur\CandidatDetail.tsx:46] telechargerBlob(blob, data?.profil.cvNom || `CV-candidat-${id}.pdf`);
+[frontend\src\pages\recruteur\CandidatDetail.tsx:48] setCvErreur(e instanceof Error ? e.message : "Erreur de telechargement");
+[frontend\src\pages\recruteur\CandidatDetail.tsx:53] if (erreur) return (
+[frontend\src\pages\recruteur\CandidatDetail.tsx:55] <Link to="/recruteur/candidatures" className="pf-back"><span className="pf-back-icon">&larr;</span> Retour</Link>
+[frontend\src\pages\recruteur\CandidatDetail.tsx:56] <div className="pf-alert pf-alert-error">{erreur}</div>
+[frontend\src\pages\recruteur\CandidatDetail.tsx:60] if (!data) return <p className="muted">Chargement...</p>;
+[frontend\src\pages\recruteur\CandidatDetail.tsx:66] <Link to="/recruteur/candidatures" className="pf-back"><span className="pf-back-icon">&larr;</span> Retour aux candidatures</Link>
+[frontend\src\pages\recruteur\CandidatDetail.tsx:84] onClick={telechargerCvCandidat}
+[frontend\src\pages\recruteur\CandidatDetail.tsx:87] {cvDownloading ? "Telechargement..." : "Telecharger le CV"}
+[frontend\src\pages\recruteur\CandidatDetail.tsx:90] {cvErreur && (
+[frontend\src\pages\recruteur\CandidatDetail.tsx:91] <div className="pf-alert pf-alert-error" style={{ marginTop: ".75rem" }}>
+[frontend\src\pages\recruteur\CandidatDetail.tsx:92] {cvErreur}
+[frontend\src\pages\recruteur\CandidatDetail.tsx:98] <h3>Formation</h3>
+[frontend\src\pages\recruteur\CandidatDetail.tsx:99] {profil.etablissement && <p><strong>Etablissement :</strong> {profil.etablissement}</p>}
+[frontend\src\pages\recruteur\CandidatDetail.tsx:100] {profil.niveauEtudes && <p><strong>Niveau :</strong> {profil.niveauEtudes}</p>}
+[frontend\src\pages\recruteur\CandidatDetail.tsx:101] {profil.diplomes.length > 0 ? (
+[frontend\src\pages\recruteur\CandidatDetail.tsx:103] <p><strong>Diplomes :</strong></p>
+[frontend\src\pages\recruteur\CandidatDetail.tsx:105] {profil.diplomes.map((d, i) => <li key={i}>{d}</li>)}
+[frontend\src\pages\recruteur\CandidatDetail.tsx:108] ) : <p className="muted">Aucun diplome renseigne.</p>}
+[frontend\src\pages\recruteur\CandidatDetail.tsx:112] <h3>Competences</h3>
+[frontend\src\pages\recruteur\CandidatDetail.tsx:113] {profil.competences.length === 0 && <p className="muted">Aucune competence renseignee.</p>}
+[frontend\src\pages\recruteur\CandidatDetail.tsx:114] {profil.competences.length > 0 && (
+[frontend\src\pages\recruteur\CandidatDetail.tsx:116] {profil.competences.map((c, i) => <span key={i} className="pf-chip pf-chip-cyan">{c}</span>)}
+[frontend\src\pages\recruteur\CandidatDetail.tsx:122] <h3>Experience</h3>
+[frontend\src\pages\recruteur\CandidatDetail.tsx:123] {profil.experience ? <p style={{ whiteSpace: "pre-line" }}>{profil.experience}</p> : <p className="muted">Aucune experience renseignee.</p>}
+[frontend\src\pages\recruteur\Decouverte.tsx:10] competences: string[];
+[frontend\src\pages\recruteur\Decouverte.tsx:16] const [list, setList] = useState<Diplome[] | null>(null);
+[frontend\src\pages\recruteur\Decouverte.tsx:18] const [erreurChargement, setErreurChargement] = useState("");
+[frontend\src\pages\recruteur\Decouverte.tsx:19] const [erreurInvitation, setErreurInvitation] = useState("");
+[frontend\src\pages\recruteur\Decouverte.tsx:23] setErreurChargement("");
+[frontend\src\pages\recruteur\Decouverte.tsx:27] const resultats = await api<Diplome[]>(url);
+[frontend\src\pages\recruteur\Decouverte.tsx:31] setErreurChargement(
+[frontend\src\pages\recruteur\Decouverte.tsx:32] e instanceof Error ? e.message : "Impossible de charger les diplômés."
+[frontend\src\pages\recruteur\Decouverte.tsx:47] setErreurInvitation("");
+[frontend\src\pages\recruteur\Decouverte.tsx:52] setErreurInvitation(
+[frontend\src\pages\recruteur\Decouverte.tsx:53] e instanceof Error ? e.message : "Impossible d'envoyer cette invitation."
+[frontend\src\pages\recruteur\Decouverte.tsx:62] <div className="pf-header-copy"><h1>Découvrir les diplômés</h1><p>Recherchez des profils correspondant à vos besoins.</p></div>
+[frontend\src\pages\recruteur\Decouverte.tsx:67] <label>Recherche (nom, compétence)</label>
+[frontend\src\pages\recruteur\Decouverte.tsx:68] <input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Ex: React, Marketing, Rakoto..." />
+[frontend\src\pages\recruteur\Decouverte.tsx:71] <button type="submit" className="pf-btn pf-btn-primary">Rechercher</button>
+[frontend\src\pages\recruteur\Decouverte.tsx:75] {erreurChargement && (
+[frontend\src\pages\recruteur\Decouverte.tsx:76] <div className="pf-error" role="alert">
+[frontend\src\pages\recruteur\Decouverte.tsx:77] <p>{erreurChargement}</p>
+[frontend\src\pages\recruteur\Decouverte.tsx:78] <button type="button" className="pf-btn pf-btn-ghost" onClick={() => void charger()}>
+[frontend\src\pages\recruteur\Decouverte.tsx:84] {erreurInvitation && (
+[frontend\src\pages\recruteur\Decouverte.tsx:85] <p className="pf-error" role="alert">{erreurInvitation}</p>
+[frontend\src\pages\recruteur\Decouverte.tsx:88] {list === null && !erreurChargement && <p className="muted">Chargement...</p>}
+[frontend\src\pages\recruteur\Decouverte.tsx:89] {list !== null && !erreurChargement && list.length === 0 && <p className="empty">Aucun diplômé trouvé.</p>}
+[frontend\src\pages\recruteur\Decouverte.tsx:90] {list !== null && !erreurChargement && list.length > 0 && (
+[frontend\src\pages\recruteur\Decouverte.tsx:108] <strong>Compétences :</strong>
+[frontend\src\pages\recruteur\Decouverte.tsx:109] {d.profilCandidat.competences.join(", ") || "Non renseignées"}
+[frontend\src\pages\recruteur\Decouverte.tsx:111] <button className="pf-btn pf-btn-primary" style={{ width: "100%" }} onClick={() => inviter(d.id)}>
+[frontend\src\pages\recruteur\MesOffres.tsx:14] const [offres, setOffres] = useState<Offre[] | null>(null);
+[frontend\src\pages\recruteur\MesOffres.tsx:15] const [filieres, setFilieres] = useState<Filiere[]>([]);
+[frontend\src\pages\recruteur\MesOffres.tsx:20] competences: "", dateLimite: "",
+[frontend\src\pages\recruteur\MesOffres.tsx:22] const [erreur, setErreur] = useState("");
+[frontend\src\pages\recruteur\MesOffres.tsx:23] const [erreurChargement, setErreurChargement] = useState("");
+[frontend\src\pages\recruteur\MesOffres.tsx:24] const [erreurFilieres, setErreurFilieres] = useState("");
+[frontend\src\pages\recruteur\MesOffres.tsx:25] const [erreurAction, setErreurAction] = useState("");
+[frontend\src\pages\recruteur\MesOffres.tsx:29] setErreurChargement("");
+[frontend\src\pages\recruteur\MesOffres.tsx:31] const resultat = await api<Offre[]>("/offres/recruteur/mes-offres");
+[frontend\src\pages\recruteur\MesOffres.tsx:35] setErreurChargement(e instanceof Error ? e.message : "Impossible de charger vos offres.");
+[frontend\src\pages\recruteur\MesOffres.tsx:41] const chargerFilieres = async () => {
+[frontend\src\pages\recruteur\MesOffres.tsx:43] const resultat = await api<Filiere[]>("/filieres");
+[frontend\src\pages\recruteur\MesOffres.tsx:44] setFilieres(resultat);
+[frontend\src\pages\recruteur\MesOffres.tsx:46] setErreurFilieres(e instanceof Error ? e.message : "Impossible de charger les filières.");
+[frontend\src\pages\recruteur\MesOffres.tsx:50] void chargerFilieres();
+[frontend\src\pages\recruteur\MesOffres.tsx:55] setErreur("");
+[frontend\src\pages\recruteur\MesOffres.tsx:67] competencesRecherchees: form.competences.split(",").map((s) => s.trim()).filter(Boolean),
+[frontend\src\pages\recruteur\MesOffres.tsx:72] setForm({ titre: "", description: "", lieu: "", typeContrat: "CDI", niveauRequis: "", filiereId: "", profilRecherche: "", competences: "", dateLimite: "" });
+[frontend\src\pages\recruteur\MesOffres.tsx:75] setErreur(e instanceof Error ? e.message : "Erreur");
+[frontend\src\pages\recruteur\MesOffres.tsx:81] setErreurAction("");
+[frontend\src\pages\recruteur\MesOffres.tsx:86] setErreurAction(e instanceof Error ? e.message : "Impossible de clôturer cette offre.");
+[frontend\src\pages\recruteur\MesOffres.tsx:94] <h1>Mes offres</h1>
+[frontend\src\pages\recruteur\MesOffres.tsx:95] <p>Gerez vos offres d emploi publiees.</p>
+[frontend\src\pages\recruteur\MesOffres.tsx:98] <button className="pf-btn pf-btn-primary" onClick={() => setOpen(true)}>+ Publier une offre</button>
+[frontend\src\pages\recruteur\MesOffres.tsx:102] {erreurChargement && <p className="pf-alert pf-alert-error" role="alert">{erreurChargement}</p>}
+[frontend\src\pages\recruteur\MesOffres.tsx:103] {erreurFilieres && <p className="pf-alert pf-alert-error" role="alert">{erreurFilieres}</p>}
+[frontend\src\pages\recruteur\MesOffres.tsx:104] {erreurAction && <p className="pf-alert pf-alert-error" role="alert">{erreurAction}</p>}
+[frontend\src\pages\recruteur\MesOffres.tsx:106] {offres === null && !erreurChargement && <p className="muted">{t("common.loading")}</p>}
+[frontend\src\pages\recruteur\MesOffres.tsx:107] {!erreurChargement && offres !== null && offres.length === 0 && (
+[frontend\src\pages\recruteur\MesOffres.tsx:110] <h3>Aucune offre publiee</h3>
+[frontend\src\pages\recruteur\MesOffres.tsx:111] <p>Publiez votre premiere offre pour attirer des candidats.</p>
+[frontend\src\pages\recruteur\MesOffres.tsx:112] <button className="pf-btn pf-btn-primary" onClick={() => setOpen(true)}>Creer une offre</button>
+[frontend\src\pages\recruteur\MesOffres.tsx:130] <Link to={`/offres/${o.id}`} className="pf-btn" style={{ padding: ".4rem .8rem", fontSize: ".8rem" }}>Voir</Link>
+[frontend\src\pages\recruteur\MesOffres.tsx:131] <Link to="/recruteur/candidatures" className="pf-btn" style={{ padding: ".4rem .8rem", fontSize: ".8rem" }}>Candidatures</Link>
+[frontend\src\pages\recruteur\MesOffres.tsx:133] <button className="pf-btn pf-btn-ghost" style={{ padding: ".4rem .8rem", fontSize: ".8rem" }} onClick={() => cloturer(o.id)}>Cloturer</button>
+[frontend\src\pages\recruteur\MesOffres.tsx:143] onClick={() => setOpen(false)}>
+[frontend\src\pages\recruteur\MesOffres.tsx:144] <div className="card" style={{ maxWidth: 640, width: "100%", maxHeight: "90vh", overflowY: "auto" }} onClick={(e) => e.stopPropagation()}>

@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState, type FormEvent } from "react";
+﻿import { useCallback, useEffect, useState, type FormEvent } from "react";
 import { api } from "../../api";
 
 interface Filiere { id: number; code: string; intitule: string }
@@ -45,6 +45,7 @@ export default function CandidatAlertes() {
 
     void chargerFilieres();
   }, [charger]);
+
   const creer = async (e: FormEvent) => {
     e.preventDefault();
     setSaving(true);
@@ -96,11 +97,11 @@ export default function CandidatAlertes() {
     <div>
       <div className="pf-header">
         <div className="pf-header-copy">
-          <h1>Mes alertes d offres</h1>
-          <p>Recevez une notification des qu une offre correspond a vos criteres.</p>
+          <h1>Mes alertes d’offres</h1>
+          <p>Recevez une notification dès qu’une offre correspond à vos critères.</p>
         </div>
         <div className="pf-header-actions">
-          <button className="pf-btn pf-btn-primary" onClick={() => setOpen(true)}>+ Creer une alerte</button>
+          <button className="pf-btn pf-btn-primary" onClick={() => setOpen(true)}>+ Créer une alerte</button>
         </div>
       </div>
 
@@ -114,13 +115,13 @@ export default function CandidatAlertes() {
         </div>
       )}
       {erreurAction && <p className="pf-error" role="alert">{erreurAction}</p>}
-      {alertes === null && !erreurChargement && <p className="muted">Chargement...</p>}
+      {alertes === null && !erreurChargement && <p className="muted">Chargement…</p>}
 
       {alertes !== null && !erreurChargement && alertes.length === 0 && (
         <div className="alerte-empty">
           <div className="alerte-empty-icon">🔔</div>
           <h3>Aucune alerte</h3>
-          <p>Creez votre premiere alerte pour etre notifie des offres qui vous correspondent.</p>
+          <p>Créez votre première alerte pour être notifié des offres qui vous correspondent.</p>
         </div>
       )}
 
@@ -128,7 +129,7 @@ export default function CandidatAlertes() {
         <div>
           <p style={{ color: "var(--texte-muet)", marginBottom: "1rem", fontSize: ".9rem" }}>
             <strong style={{ color: "var(--fusion-cyan)" }}>{alertes.length}</strong>
-            {" alerte(s) - "}
+            {" alerte(s) — "}
             <strong style={{ color: "var(--fusion-cyan)" }}>{actives}</strong>
             {" active(s)"}
           </p>
@@ -160,15 +161,15 @@ export default function CandidatAlertes() {
       {open && (
         <div style={{ position: "fixed", inset: 0, background: "#00000088", zIndex: 100, display: "grid", placeItems: "center", padding: "1rem" }} onClick={() => setOpen(false)}>
           <div className="card" style={{ maxWidth: 520, width: "100%", maxHeight: "90vh", overflowY: "auto" }} onClick={(e) => e.stopPropagation()}>
-            <h2 style={{ marginTop: 0 }}>Creer une alerte</h2>
+            <h2 style={{ marginTop: 0 }}>Créer une alerte</h2>
             <form onSubmit={creer} style={{ display: "flex", flexDirection: "column", gap: ".85rem" }}>
               <label>
-                Nom*
-                <input required value={nom} onChange={(e) => setNom(e.target.value)} placeholder="Ex: Offres informatique" />
+                Nom *
+                <input required value={nom} onChange={(e) => setNom(e.target.value)} placeholder="Ex. : Offres en informatique" />
               </label>
               {erreurFilieres && <p className="pf-error" role="alert">{erreurFilieres}</p>}
               <label>
-                Filiere
+                Filière
                 <select value={filiereId} onChange={(e) => setFiliereId(e.target.value)}>
                   <option value="">Toutes</option>
                   {filieres.map((f) => <option key={f.id} value={f.id}>{f.code} - {f.intitule}</option>)}
@@ -183,15 +184,15 @@ export default function CandidatAlertes() {
               </label>
               <label>
                 Ville
-                <input value={ville} onChange={(e) => setVille(e.target.value)} placeholder="Ex: Antananarivo" />
+                <input value={ville} onChange={(e) => setVille(e.target.value)} placeholder="Ex. : Antananarivo" />
               </label>
               <label>
-                Mots-cles
-                <input value={motsCles} onChange={(e) => setMotsCles(e.target.value)} placeholder="Ex: React, data" />
+                Mots-clés
+                <input value={motsCles} onChange={(e) => setMotsCles(e.target.value)} placeholder="Ex. : React, data" />
               </label>
               <div style={{ display: "flex", gap: ".5rem", justifyContent: "flex-end" }}>
                 <button type="button" className="pf-btn pf-btn-ghost" onClick={() => setOpen(false)}>Annuler</button>
-                <button type="submit" className="pf-btn pf-btn-primary" disabled={saving}>{saving ? "..." : "Creer"}</button>
+                <button type="submit" className="pf-btn pf-btn-primary" disabled={saving}>{saving ? "…" : "Créer"}</button>
               </div>
             </form>
           </div>

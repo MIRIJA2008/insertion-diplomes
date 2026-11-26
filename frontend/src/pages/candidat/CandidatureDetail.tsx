@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+﻿import { useEffect, useState } from "react";
 import { Link, useParams } from "react-router-dom";
 import { api } from "../../api";
 import { useAuth } from "../../auth";
@@ -55,9 +55,9 @@ export default function CandidatureDetail() {
       await api(`/candidatures/${id}/statut`, { method: "PATCH", body: { statut, commentaire } });
       charger();
       setCommentaire("");
-      alert("Statut mis a jour !");
+      alert("Statut mis à jour !");
     } catch (e) {
-      alert(e instanceof Error ? e.message : "Erreur");
+      alert(e instanceof Error ? e.message : "Une erreur est survenue.");
     } finally {
       setSaving(false);
     }
@@ -70,7 +70,7 @@ export default function CandidatureDetail() {
     </div>
   );
 
-  if (!data) return <p className="muted">Chargement...</p>;
+  if (!data) return <p className="muted">Chargement…</p>;
 
   return (
     <div>
@@ -87,13 +87,13 @@ export default function CandidatureDetail() {
               <span className={`cand-badge ${BADGE[data.statut] || ""}`}>{data.statut}</span>
             </div>
             <div className="cand-detail-meta">
-              <span><strong>Envoyee le :</strong> {new Date(data.dateEnvoi).toLocaleDateString("fr-FR")}</span>
+              <span><strong>Envoyée le :</strong> {new Date(data.dateEnvoi).toLocaleDateString("fr-FR")}</span>
             </div>
           </div>
 
           {isRecruteur && (
             <div className="cand-detail-card">
-              <h3>Candidat</h3>
+              <h3>Diplômé</h3>
               <p><strong>{data.candidat.nom}</strong></p>
               <p>{data.candidat.email}</p>
               <Link to={`/recruteur/candidat/${data.candidat.id}`} className="pf-btn" style={{ marginTop: "1rem" }}>Voir le profil complet</Link>
@@ -115,7 +115,7 @@ export default function CandidatureDetail() {
                     {h.ancienStatut ? `${h.ancienStatut} → ` : ""}{h.nouveauStatut}
                   </div>
                   {h.commentaire && <div className="cand-timeline-v-comment">{h.commentaire}</div>}
-                  <div className="cand-timeline-v-author">par {h.auteur.nom}</div>
+                  <div className="cand-timeline-v-author">Par {h.auteur.nom}</div>
                 </div>
               ))}
             </div>
@@ -125,17 +125,17 @@ export default function CandidatureDetail() {
         <div className="cand-detail-side">
           {isRecruteur && (
             <div className="cand-detail-card">
-              <h3>Prendre une decision</h3>
+              <h3>Prendre une décision</h3>
               <div style={{ display: "flex", flexDirection: "column", gap: "1rem" }}>
                 <select value={statut} onChange={(e) => setStatut(e.target.value)} style={{ padding: ".6rem", borderRadius: "8px", border: "1px solid var(--bord)", background: "var(--surface-2)" }}>
-                  <option value="ENVOYEE">Envoyee</option>
-                  <option value="VUE">Vue</option>
-                  <option value="ACCEPTEE">Acceptee</option>
-                  <option value="REFUSEE">Refusee</option>
+                  <option value="ENVOYEE">Envoyée</option>
+                  <option value="VUE">Consultée</option>
+                  <option value="ACCEPTEE">Acceptée</option>
+                  <option value="REFUSEE">Refusée</option>
                 </select>
-                <textarea placeholder="Commentaire (optionnel)..." rows={3} value={commentaire} onChange={(e) => setCommentaire(e.target.value)} style={{ padding: ".6rem", borderRadius: "8px", border: "1px solid var(--bord)", background: "var(--surface-2)", fontFamily: "inherit" }} />
+                <textarea placeholder="Commentaire (facultatif)…" rows={3} value={commentaire} onChange={(e) => setCommentaire(e.target.value)} style={{ padding: ".6rem", borderRadius: "8px", border: "1px solid var(--bord)", background: "var(--surface-2)", fontFamily: "inherit" }} />
                 <button className="pf-btn pf-btn-primary" onClick={changerStatut} disabled={saving}>
-                  {saving ? "Enregistrement..." : "Enregistrer la decision"}
+                  {saving ? "Enregistrement…" : "Enregistrer la décision"}
                 </button>
               </div>
             </div>

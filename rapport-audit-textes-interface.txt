@@ -1,0 +1,1185 @@
+﻿[frontend\src\api.ts:33] export class ApiError extends Error {
+[frontend\src\api.ts:34] constructor(public status: number, message: string) {
+[frontend\src\api.ts:35] super(message);
+[frontend\src\api.ts:44] export async function api<T>(path: string, options: Options = {}): Promise<T> {
+[frontend\src\api.ts:57] const data = await res.json().catch(() => null);
+[frontend\src\api.ts:65] ? data.details.map((d: { champ: string; message: string }) => `${d.champ} : ${d.message}`).join(" ; ")
+[frontend\src\api.ts:67] throw new ApiError(res.status, [data?.error ?? "Une erreur est survenue", details].filter(Boolean).join(" - "));
+[frontend\src\api.ts:80] const data = await res.json().catch(() => null);
+[frontend\src\api.ts:88] ? data.details.map((d: { champ: string; message: string }) => `${d.champ} : ${d.message}`).join(" ; ")
+[frontend\src\api.ts:91] throw new ApiError(
+[frontend\src\api.ts:93] [data?.error ?? "Impossible de telecharger le fichier", details].filter(Boolean).join(" - ")
+[frontend\src\api.ts:100] export function telechargerBlob(blob: Blob, nomFichier: string) {
+[frontend\src\api.ts:109] window.setTimeout(() => URL.revokeObjectURL(url), 1000);
+[frontend\src\api.ts:119] competencesRecherchees: string[];
+[frontend\src\api.ts:125] statut: "OUVERTE" | "EXPIRE_BIENTOT" | "CLOTUREE";
+[frontend\src\api.ts:136] candidat?: { id: number; nom: string; email: string; profilCandidat?: { filiere?: { code: string }; competences: string[]; experience: string | null } | null };
+[frontend\src\App.tsx:13] import AdminDiplomes from "./pages/AdminDiplomes";
+[frontend\src\App.tsx:20] import Filieres from "./pages/Filieres";
+[frontend\src\App.tsx:27] import CandidatParametres from "./pages/candidat/Parametres";
+[frontend\src\App.tsx:38] import Messagerie from "./pages/Messagerie";
+[frontend\src\App.tsx:70] <Route path="/admin/diplomes" element={<AdminDiplomes />} />
+[frontend\src\App.tsx:71] <Route path="/admin/diplomes/:id" element={<AdminDiplomeDetail />} />
+[frontend\src\App.tsx:77] <Route path="/filieres" element={<Filieres />} />
+[frontend\src\App.tsx:88] <Route path="/candidat/parametres" element={<CandidatParametres />} />
+[frontend\src\App.tsx:103] <Route path="/messages" element={<Messagerie />} />
+[frontend\src\auth.tsx:6] login: (email: string, motDePasse: string) => Promise<void>;
+[frontend\src\auth.tsx:7] logout: () => void;
+[frontend\src\auth.tsx:15] const AuthContext = createContext<AuthValue | null>(null);
+[frontend\src\auth.tsx:18] const [user, setUser] = useState<User | null>(() => getSession()?.user ?? null);
+[frontend\src\auth.tsx:21] const res = await api<LoginResponse>("/auth/login", {
+[frontend\src\auth.tsx:39] if (!ctx) throw new Error("useAuth doit etre utilise dans AuthProvider");
+[frontend\src\color-fusion.css:387] .statut-badge.EXPIRE_BIENTOT {
+[frontend\src\color-fusion.css:423] .error {
+[frontend\src\color-fusion.css:429] .success {
+[frontend\src\color-fusion.css:581] .home-section-heading > p, .home-section-heading div > p { color: var(--texte-muet); line-height: 1.8; }
+[frontend\src\color-fusion.css:615] .home-project-window > span { display: inline-block; width: 7px; height: 7px; margin-right: .2rem; border-radius: 50%; background: #fb7185; }
+[frontend\src\color-fusion.css:616] .home-project-window > span:nth-child(2) { background: #fbbf24; }
+[frontend\src\color-fusion.css:617] .home-project-window > span:nth-child(3) { background: #34d399; }
+[frontend\src\color-fusion.css:639] .home-empty-state > span { color: var(--fusion-cyan); font-size: 2rem; }
+[frontend\src\color-fusion.css:649] .home-final-cta > p { position: relative; max-width: 700px; margin: 0 auto; color: var(--texte-muet); line-height: 1.8; }
+[frontend\src\color-fusion.css:873] .pf-alert-success { background: color-mix(in srgb, #34d399 15%, transparent); border: 1px solid color-mix(in srgb, #34d399 45%, transparent); color: #34d399; }
+[frontend\src\color-fusion.css:874] .pf-alert-error { background: color-mix(in srgb, #fb7185 15%, transparent); border: 1px solid color-mix(in srgb, #fb7185 45%, transparent); color: #fb7185; }
+[frontend\src\color-fusion.css:1112] /* Preferences */
+[frontend\src\color-fusion.css:1212] .pipe-card-actions .pf-btn-success { background: color-mix(in srgb, #34d399 15%, var(--surface)); border-color: color-mix(in srgb, #34d399 45%, transparent); color: #34d399; }
+[frontend\src\color-fusion.css:1213] .pipe-card-actions .pf-btn-success:hover { background: #34d399; color: #fff; }
+[frontend\src\index.css:39] .error { color: var(--rouge); background: rgba(185, 28, 28, .1); padding: .6rem .8rem; border-radius: 8px; }
+[frontend\src\index.css:40] .success { color: var(--vert); background: rgba(22, 101, 52, .1); padding: .6rem .8rem; border-radius: 8px; }
+[frontend\src\index.css:168] .statut-badge.EXPIRE_BIENTOT { background: rgba(180, 83, 9, .16); color: var(--orange); }
+[frontend\src\theme.tsx:15] basculerTheme: () => void;
+[frontend\src\theme.tsx:17] definirAccent: (a: string) => void;
+[frontend\src\theme.tsx:20] const ThemeContext = createContext<ThemeValue | null>(null);
+[frontend\src\theme.tsx:23] const [sombre, setSombre] = useState(() => localStorage.getItem("theme") === "sombre");
+[frontend\src\theme.tsx:24] const [accent, setAccent] = useState(() => localStorage.getItem("accent") ?? "bleu");
+[frontend\src\theme.tsx:35] api("/profils/moi/preferences", { method: "PUT", body: { couleurAccent: a } }).catch(() => {});
+[frontend\src\theme.tsx:39] <ThemeContext.Provider value={{ sombre, basculerTheme: () => setSombre((s) => !s), accent, definirAccent }}>
+[frontend\src\theme.tsx:47] if (!ctx) throw new Error("useTheme doit etre utilise dans ThemeProvider");
+[frontend\src\components\BackButton.tsx:27] <span style={{ fontSize: "1.1rem", marginRight: ".35rem" }}>&larr;</span> Retour
+[frontend\src\components\LanguageSelector.tsx:7] const [erreur, setErreur] = useState("");
+[frontend\src\components\LanguageSelector.tsx:12] setErreur("");
+[frontend\src\components\LanguageSelector.tsx:16] await api("/profils/moi/preferences", {
+[frontend\src\components\LanguageSelector.tsx:22] setErreur(
+[frontend\src\components\LanguageSelector.tsx:23] e instanceof Error
+[frontend\src\components\LanguageSelector.tsx:24] ? `Langue modifiée localement, mais non synchronisée : ${e.message}`
+[frontend\src\components\LanguageSelector.tsx:36] onChange={(e) => void changer(e.target.value as Langue)}
+[frontend\src\components\LanguageSelector.tsx:37] aria-label="Langue"
+[frontend\src\components\LanguageSelector.tsx:39] <option value="fr">Français</option>
+[frontend\src\components\LanguageSelector.tsx:40] <option value="mg">Malagasy</option>
+[frontend\src\components\LanguageSelector.tsx:42] {erreur && <p role="alert" className="pf-alert pf-alert-error">{erreur}</p>}
+[frontend\src\components\PageHeader.tsx:23] <span className="pf-back-icon">&larr;</span>
+[frontend\src\components\PublicNav.tsx:22] <span className="pub-nav-brand-mark">ID</span>
+[frontend\src\components\PublicNav.tsx:23] Insertion diplomes
+[frontend\src\components\PublicNav.tsx:26] <Link to="/">Accueil</Link>
+[frontend\src\components\SuggestionButton.tsx:19] alert("Erreur lors de l envoi");
+[frontend\src\components\SuggestionButton.tsx:26] onClick={() => setOpen(true)}
+[frontend\src\components\SuggestionButton.tsx:35] title="Suggérer une amélioration"
+[frontend\src\components\SuggestionButton.tsx:41] <div style={{ position: "fixed", inset: 0, background: "#00000088", zIndex: 100, display: "grid", placeItems: "center", padding: "1rem" }} onClick={() => setOpen(false)}>
+[frontend\src\components\SuggestionButton.tsx:42] <div className="card" style={{ maxWidth: 480, width: "100%" }} onClick={(e) => e.stopPropagation()}>
+[frontend\src\components\SuggestionButton.tsx:43] <h2 style={{ marginTop: 0 }}>Boîte à idées</h2>
+[frontend\src\components\SuggestionButton.tsx:44] <p className="muted" style={{ marginBottom: "1rem" }}>Aidez-nous à améliorer la plateforme.</p>
+[frontend\src\components\SuggestionButton.tsx:47] <div className="pf-alert pf-alert-success">Merci ! Votre suggestion a bien été envoyée.</div>
+[frontend\src\components\SuggestionButton.tsx:50] <label>Catégorie
+[frontend\src\components\SuggestionButton.tsx:51] <select value={categorie} onChange={(e) => setCategorie(e.target.value)} style={{ width: "100%", padding: ".6rem", borderRadius: "8px", border: "1px solid var(--bord)", background: "var(--surface-2)" }}>
+[frontend\src\components\SuggestionButton.tsx:52] <option value="AMELIORATION">Amélioration de l interface</option>
+[frontend\src\components\SuggestionButton.tsx:53] <option value="FONCTIONNALITE">Nouvelle fonctionnalité</option>
+[frontend\src\components\SuggestionButton.tsx:54] <option value="BUG">Problème technique</option>
+[frontend\src\components\SuggestionButton.tsx:55] <option value="AUTRE">Autre</option>
+[frontend\src\components\SuggestionButton.tsx:58] <label>Votre idée
+[frontend\src\components\SuggestionButton.tsx:59] <textarea required rows={4} value={contenu} onChange={(e) => setContenu(e.target.value)} placeholder="Décrivez votre suggestion..." style={{ width: "100%", padding: ".6rem", borderRadius: "8px", border: "1px solid var(--bord)", background: "var(--surface-2)", fontFamily: "inherit" }} />
+[frontend\src\components\SuggestionButton.tsx:62] <button type="button" className="pf-btn pf-btn-ghost" onClick={() => setOpen(false)}>Annuler</button>
+[frontend\src\components\ThemeToggle.tsx:6] <button type="button" className="theme-btn" onClick={basculerTheme} title={sombre ? "Mode clair" : "Mode sombre"}>
+[frontend\src\i18n\fr.ts:12] "nav.messages": "Messages",
+[frontend\src\i18n\fr.ts:21] "common.error": "Une erreur est survenue.",
+[frontend\src\i18n\fr.ts:51] "home.servicesText": "Recherche d’opportunités, candidatures en ligne, recommandations personnalisées selon votre profil, communautés par filière et messagerie professionnelle.",
+[frontend\src\i18n\fr.ts:70] "statut.EXPIRE_BIENTOT": "Expire bientôt",
+[frontend\src\i18n\fr.ts:98] "cand.applySuccess": "Votre candidature a bien été envoyée.",
+[frontend\src\i18n\fr.ts:137] "comm.write": "Écrire un message…",
+[frontend\src\i18n\fr.ts:138] "msg.title": "Messagerie",
+[frontend\src\i18n\fr.ts:141] "msg.write": "Votre message…",
+[frontend\src\i18n\index.tsx:11] definirLangue: (l: Langue) => void;
+[frontend\src\i18n\index.tsx:12] t: (cle: string) => string;
+[frontend\src\i18n\index.tsx:15] const I18nContext = createContext<I18nValue | null>(null);
+[frontend\src\i18n\index.tsx:27] const definirLangue = (l: Langue) => setLangue(l);
+[frontend\src\i18n\index.tsx:28] const t = (cle: string) => DICTIONNAIRES[langue][cle] ?? DICTIONNAIRES.fr[cle] ?? cle;
+[frontend\src\i18n\index.tsx:35] if (!ctx) throw new Error("useI18n doit etre utilise dans I18nProvider");
+[frontend\src\i18n\mg.ts:12] "nav.messages": "Hafatra",
+[frontend\src\i18n\mg.ts:21] "common.error": "Nisy olana nitranga.",
+[frontend\src\i18n\mg.ts:70] "statut.EXPIRE_BIENTOT": "Efa manakaiky ny fe-potoana farany",
+[frontend\src\i18n\mg.ts:98] "cand.applySuccess": "Voaray soa aman-tsara ny fangatahanao.",
+[frontend\src\pages\AdminAlertes.tsx:11] const [list, setList] = useState<Alerte[] | null>(null);
+[frontend\src\pages\AdminAlertes.tsx:13] const [erreur, setErreur] = useState("");
+[frontend\src\pages\AdminAlertes.tsx:16] setErreur("");
+[frontend\src\pages\AdminAlertes.tsx:18] const donnees = await api<Alerte[]>("/admin/alertes");
+[frontend\src\pages\AdminAlertes.tsx:23] setErreur(err instanceof Error ? err.message : "Impossible de charger les alertes.");
+[frontend\src\pages\AdminAlertes.tsx:34] setErreur("");
+[frontend\src\pages\AdminAlertes.tsx:40] setErreur(err instanceof Error ? err.message : "Impossible de generer les alertes.");
+[frontend\src\pages\AdminAlertes.tsx:47] setErreur("");
+[frontend\src\pages\AdminAlertes.tsx:52] setErreur(err instanceof Error ? err.message : "Impossible de modifier le statut.");
+[frontend\src\pages\AdminAlertes.tsx:63] <h1>Alertes & Accompagnement</h1>
+[frontend\src\pages\AdminAlertes.tsx:64] <p>Suivez les diplômés qui nécessitent une attention particulière.</p>
+[frontend\src\pages\AdminAlertes.tsx:70] {erreur && <p role="alert" className="cand-error">{erreur}</p>}
+[frontend\src\pages\AdminAlertes.tsx:71] {list === null && !erreur && <p className="muted">Chargement...</p>}
+[frontend\src\pages\AdminAlertes.tsx:72] {list !== null && list.length === 0 && <p className="empty">Aucune alerte pour le moment.</p>}
+[frontend\src\pages\AdminAlertes.tsx:82] <span style={{ fontSize: ".8rem", color: "var(--texte-muet)" }}>Diplômé ID: {a.diplomeId}</span>
+[frontend\src\pages\AdminAlertes.tsx:85] <select value={a.statut} onChange={(e) => changerStatut(a.id, e.target.value)} style={{ padding: ".4rem", borderRadius: "8px", border: "1px solid var(--bord)", background: "var(--surface-2)" }}>
+[frontend\src\pages\AdminAlertes.tsx:86] <option value="NOUVELLE">Nouvelle</option>
+[frontend\src\pages\AdminAlertes.tsx:87] <option value="EN_COURS">En cours</option>
+[frontend\src\pages\AdminAlertes.tsx:88] <option value="RESOLUE">Résolue</option>
+[frontend\src\pages\AdminAlertes.tsx:90] <span style={{ fontSize: ".8rem", color: "var(--texte-muet)" }}>Le {new Date(a.creeLe).toLocaleDateString("fr-FR")}</span>
+[frontend\src\pages\AdminDiplomeDetail.tsx:15] competences: string[];
+[frontend\src\pages\AdminDiplomeDetail.tsx:29] const [data, setData] = useState<DiplomeDetail | null>(null);
+[frontend\src\pages\AdminDiplomeDetail.tsx:31] const [erreur, setErreur] = useState("");
+[frontend\src\pages\AdminDiplomeDetail.tsx:34] setErreur("");
+[frontend\src\pages\AdminDiplomeDetail.tsx:36] const resultat = await api<DiplomeDetail>(`/admin/diplomes/${id}`);
+[frontend\src\pages\AdminDiplomeDetail.tsx:40] setErreur(err instanceof Error ? err.message : "Impossible de charger la fiche du diplôme.");
+[frontend\src\pages\AdminDiplomeDetail.tsx:51] setErreur("");
+[frontend\src\pages\AdminDiplomeDetail.tsx:53] await api(`/admin/diplomes/${id}/verifier`, {
+[frontend\src\pages\AdminDiplomeDetail.tsx:59] setErreur(err instanceof Error ? err.message : "Impossible de modifier la vérification.");
+[frontend\src\pages\AdminDiplomeDetail.tsx:67] setErreur("");
+[frontend\src\pages\AdminDiplomeDetail.tsx:69] await api(`/admin/diplomes/${id}/situation`, {
+[frontend\src\pages\AdminDiplomeDetail.tsx:75] setErreur(err instanceof Error ? err.message : "Impossible de modifier la situation professionnelle.");
+[frontend\src\pages\AdminDiplomeDetail.tsx:85] {erreur ? (
+[frontend\src\pages\AdminDiplomeDetail.tsx:87] <p role="alert" className="cand-error">{erreur}</p>
+[frontend\src\pages\AdminDiplomeDetail.tsx:88] <button className="pf-btn pf-btn-primary" onClick={() => void charger()}>
+[frontend\src\pages\AdminDiplomeDetail.tsx:93] <p className="muted">Chargement...</p>
+[frontend\src\pages\AdminDiplomeDetail.tsx:103] {erreur && <p role="alert" className="cand-error">{erreur}</p>}
+[frontend\src\pages\AdminDiplomeDetail.tsx:104] <Link to="/admin/diplomes" className="pf-back" style={{ marginBottom: "1rem" }}>&larr; Retour à la liste</Link>
+[frontend\src\pages\AdminDiplomeDetail.tsx:116] <span className="cand-badge cand-badge-acceptee">Profil Vérifié</span>
+[frontend\src\pages\AdminDiplomeDetail.tsx:118] <span className="cand-badge cand-badge-envoyee">En attente de vérification</span>
+[frontend\src\pages\AdminDiplomeDetail.tsx:137] <h3>Parcours académique</h3>
+[frontend\src\pages\AdminDiplomeDetail.tsx:140] <p><strong>Filière :</strong> {p.filiere ? `${p.filiere.code} - ${p.filiere.intitule}` : "Non renseigné"}</p>
+[frontend\src\pages\AdminDiplomeDetail.tsx:141] <p><strong>Niveau :</strong> {p.niveauEtudes || "Non renseigné"}</p>
+[frontend\src\pages\AdminDiplomeDetail.tsx:142] <p><strong>Établissement :</strong> {p.etablissement || "Non renseigné"}</p>
+[frontend\src\pages\AdminDiplomeDetail.tsx:144] <strong>Compétences :</strong>
+[frontend\src\pages\AdminDiplomeDetail.tsx:146] {p.competences.length > 0 ? p.competences.map((c, i) => <span key={i} className="pf-chip pf-chip-cyan">{c}</span>) : <span className="muted">Aucune.</span>}
+[frontend\src\pages\AdminDiplomeDetail.tsx:150] ) : <p className="muted">Profil non complété.</p>}
+[frontend\src\pages\AdminDiplomeDetail.tsx:154] <h3>Situation professionnelle</h3>
+[frontend\src\pages\AdminDiplomeDetail.tsx:157] <p>Statut actuel : <strong>{p.situationPro === "INCONNU" ? "Inconnu" : p.situationPro}</strong></p>
+[frontend\src\pages\AdminDiplomeDetail.tsx:160] onChange={(e) => changerSituation(e.target.value)}
+[frontend\src\pages\AdminDiplomeDetail.tsx:164] <option value="INCONNU">Inconnu / À confirmer</option>
+[frontend\src\pages\AdminDiplomeDetail.tsx:165] <option value="EN_RECHERCHE">En recherche d emploi</option>
+[frontend\src\pages\AdminDiplomeDetail.tsx:166] <option value="EN_STAGE">En stage</option>
+[frontend\src\pages\AdminDiplomeDetail.tsx:167] <option value="EN_ALTERNANCE">En alternance</option>
+[frontend\src\pages\AdminDiplomeDetail.tsx:168] <option value="EN_CDD">En CDD</option>
+[frontend\src\pages\AdminDiplomeDetail.tsx:169] <option value="EN_CDI">En CDI</option>
+[frontend\src\pages\AdminDiplomeDetail.tsx:170] <option value="INDEPENDANT">Indépendant</option>
+[frontend\src\pages\AdminDiplomeDetail.tsx:171] <option value="EN_FORMATION">En formation complémentaire</option>
+[frontend\src\pages\AdminDiplomeDetail.tsx:174] ) : <p className="muted">Profil non complété.</p>}
+[frontend\src\pages\AdminDiplomeDetail.tsx:178] <h3>Historique des candidatures ({data.candidatures.length})</h3>
+[frontend\src\pages\AdminDiplomeDetail.tsx:179] {data.candidatures.length === 0 ? <p className="muted">Aucune candidature.</p> : (
+[frontend\src\pages\AdminDiplomes.tsx:12] export default function AdminDiplomes() {
+[frontend\src\pages\AdminDiplomes.tsx:13] const [list, setList] = useState<Diplome[] | null>(null);
+[frontend\src\pages\AdminDiplomes.tsx:18] const url = q ? `/admin/diplomes?q=${encodeURIComponent(q)}` : "/admin/diplomes";
+[frontend\src\pages\AdminDiplomes.tsx:19] api<Diplome[]>(url).then(setList).catch(() => setList([]));
+[frontend\src\pages\AdminDiplomes.tsx:33] <div className="pf-header-copy"><h1>Suivi des diplômés</h1><p>Recherchez et consultez le parcours de chaque diplômé.</p></div>
+[frontend\src\pages\AdminDiplomes.tsx:38] <label>Recherche</label>
+[frontend\src\pages\AdminDiplomes.tsx:39] <input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Nom ou email..." />
+[frontend\src\pages\AdminDiplomes.tsx:42] <button type="submit" className="pf-btn pf-btn-primary">Rechercher</button>
+[frontend\src\pages\AdminDiplomes.tsx:46] {list === null && <p className="muted">Chargement...</p>}
+[frontend\src\pages\AdminDiplomes.tsx:47] {list !== null && list.length === 0 && <p className="empty">Aucun diplômé trouvé.</p>}
+[frontend\src\pages\AdminDiplomes.tsx:52] <th style={{ padding: "1rem" }}>Nom</th>
+[frontend\src\pages\AdminDiplomes.tsx:53] <th style={{ padding: "1rem" }}>Filière</th>
+[frontend\src\pages\AdminDiplomes.tsx:54] <th style={{ padding: "1rem" }}>Niveau</th>
+[frontend\src\pages\AdminDiplomes.tsx:55] <th style={{ padding: "1rem" }}>Candidatures</th>
+[frontend\src\pages\AdminDiplomes.tsx:56] <th style={{ padding: "1rem" }}>Inscrit le</th>
+[frontend\src\pages\AdminDiplomes.tsx:71] <Link to={`/admin/diplomes/${d.id}`} className="pf-btn" style={{ padding: ".4rem .8rem", fontSize: ".8rem" }}>Fiche</Link>
+[frontend\src\pages\AdminOrganismeDetail.tsx:15] const [data, setData] = useState<Organisme | null>(null);
+[frontend\src\pages\AdminOrganismeDetail.tsx:17] const [erreur, setErreur] = useState("");
+[frontend\src\pages\AdminOrganismeDetail.tsx:20] setErreur("");
+[frontend\src\pages\AdminOrganismeDetail.tsx:22] const organisme = await api<Organisme>(`/admin/organismes/${id}`);
+[frontend\src\pages\AdminOrganismeDetail.tsx:27] setErreur(err instanceof Error ? err.message : "Impossible de charger la fiche organisme.");
+[frontend\src\pages\AdminOrganismeDetail.tsx:39] setErreur("");
+[frontend\src\pages\AdminOrganismeDetail.tsx:47] setErreur(err instanceof Error ? err.message : "Impossible de modifier la verification.");
+[frontend\src\pages\AdminOrganismeDetail.tsx:57] {erreur ? (
+[frontend\src\pages\AdminOrganismeDetail.tsx:59] <p role="alert" className="cand-error">{erreur}</p>
+[frontend\src\pages\AdminOrganismeDetail.tsx:60] <button className="pf-btn pf-btn-primary" onClick={() => void charger()}>Réessayer</button>
+[frontend\src\pages\AdminOrganismeDetail.tsx:62] ) : <p className="muted">Chargement...</p>}
+[frontend\src\pages\AdminOrganismeDetail.tsx:70] <Link to="/admin/organismes" className="pf-back" style={{ marginBottom: "1rem" }}>&larr; Retour à la liste</Link>
+[frontend\src\pages\AdminOrganismeDetail.tsx:71] {erreur && <p role="alert" className="cand-error">{erreur}</p>}
+[frontend\src\pages\AdminOrganismeDetail.tsx:95] <h3>Informations</h3>
+[frontend\src\pages\AdminOrganismeDetail.tsx:98] <strong>Statut actuel : </strong>
+[frontend\src\pages\AdminOrganismeDetail.tsx:99] {data.verifie ? <span style={{ color: "var(--fusion-emerald)" }}>Vérifié</span> : <span style={{ color: "var(--fusion-amber)" }}>En attente de vérification</span>}
+[frontend\src\pages\AdminOrganismeDetail.tsx:104] <h3>Offres publiées ({data.offres.length})</h3>
+[frontend\src\pages\AdminOrganismeDetail.tsx:105] {data.offres.length === 0 ? <p className="muted">Aucune offre publiée.</p> : (
+[frontend\src\pages\AdminOrganismeDetail.tsx:113] <Link to={`/offres/${o.id}`} className="pf-btn" style={{ padding: ".4rem .8rem", fontSize: ".8rem" }}>Voir</Link>
+[frontend\src\pages\AdminOrganismes.tsx:13] const [list, setList] = useState<Organisme[] | null>(null);
+[frontend\src\pages\AdminOrganismes.tsx:19] api<Organisme[]>(url).then(setList).catch(() => setList([]));
+[frontend\src\pages\AdminOrganismes.tsx:33] <div className="pf-header-copy"><h1>Recruteurs et organismes</h1><p>Vérifiez les organismes et suivez leur activité.</p></div>
+[frontend\src\pages\AdminOrganismes.tsx:38] <label>Recherche</label>
+[frontend\src\pages\AdminOrganismes.tsx:39] <input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Nom de l organisme..." />
+[frontend\src\pages\AdminOrganismes.tsx:42] <button type="submit" className="pf-btn pf-btn-primary">Rechercher</button>
+[frontend\src\pages\AdminOrganismes.tsx:46] {list === null && <p className="muted">Chargement...</p>}
+[frontend\src\pages\AdminOrganismes.tsx:47] {list !== null && list.length === 0 && <p className="empty">Aucun organisme trouvé.</p>}
+[frontend\src\pages\AdminOrganismes.tsx:52] <th style={{ padding: "1rem" }}>Nom</th>
+[frontend\src\pages\AdminOrganismes.tsx:53] <th style={{ padding: "1rem" }}>Ville</th>
+[frontend\src\pages\AdminOrganismes.tsx:54] <th style={{ padding: "1rem" }}>Statut</th>
+[frontend\src\pages\AdminOrganismes.tsx:55] <th style={{ padding: "1rem" }}>Offres</th>
+[frontend\src\pages\AdminOrganismes.tsx:68] <span className="cand-badge cand-badge-acceptee">Vérifié</span>
+[frontend\src\pages\AdminOrganismes.tsx:70] <span className="cand-badge cand-badge-envoyee">Non vérifié</span>
+[frontend\src\pages\AdminOrganismes.tsx:75] <Link to={`/admin/organismes/${o.id}`} className="pf-btn" style={{ padding: ".4rem .8rem", fontSize: ".8rem" }}>Fiche</Link>
+[frontend\src\pages\AdminStats.tsx:7] filieres: { nom: string; code: string; count: number }[];
+[frontend\src\pages\AdminStats.tsx:23] const [data, setData] = useState<StatsData | null>(null);
+[frontend\src\pages\AdminStats.tsx:24] const [erreur, setErreur] = useState("");
+[frontend\src\pages\AdminStats.tsx:28] setErreur("");
+[frontend\src\pages\AdminStats.tsx:31] const resultats = await api<StatsData>("/admin/stats-insertion");
+[frontend\src\pages\AdminStats.tsx:34] setErreur(
+[frontend\src\pages\AdminStats.tsx:35] e instanceof Error ? e.message : "Impossible de charger les statistiques."
+[frontend\src\pages\AdminStats.tsx:44] if (erreur) {
+[frontend\src\pages\AdminStats.tsx:48] <div className="pf-error" role="alert">
+[frontend\src\pages\AdminStats.tsx:49] <p>{erreur}</p>
+[frontend\src\pages\AdminStats.tsx:50] <button type="button" className="pf-btn pf-btn-ghost" onClick={() => void charger()}>
+[frontend\src\pages\AdminStats.tsx:58] if (!data) return <p className="muted">Chargement des statistiques...</p>;
+[frontend\src\pages\AdminStats.tsx:60] const maxSituation = Math.max(...data.situations.map(s => s.count), 1);
+[frontend\src\pages\AdminStats.tsx:61] const maxFiliere = Math.max(...data.filieres.map(f => f.count), 1);
+[frontend\src\pages\AdminStats.tsx:62] const tauxVerif = data.verification.total > 0 ? Math.round((data.verification.verifies / data.verification.total) * 100) : 0;
+[frontend\src\pages\AdminStats.tsx:67] <div className="pf-header"><div className="pf-header-copy"><h1>Rapports & Statistiques</h1><p>Indicateurs dinsertion professionnelle en temps réel.</p></div></div>
+[frontend\src\pages\AdminStats.tsx:71] <a href="/api/admin/export/diplomes" download className="pf-btn pf-btn-ghost">
+[frontend\src\pages\AdminStats.tsx:80] <div className="cand-stat-label">Taux de vérification des profils</div>
+[frontend\src\pages\AdminStats.tsx:89] <h3>Répartition par situation professionnelle</h3>
+[frontend\src\pages\AdminStats.tsx:105] {/* FILIERES */}
+[frontend\src\pages\AdminStats.tsx:107] <h3>Répartition par filière</h3>
+[frontend\src\pages\AdminStats.tsx:109] {data.filieres.map((f, i) => (
+[frontend\src\pages\AdminSuggestions.tsx:8] const [list, setList] = useState<Suggestion[] | null>(null);
+[frontend\src\pages\AdminSuggestions.tsx:9] const [erreur, setErreur] = useState("");
+[frontend\src\pages\AdminSuggestions.tsx:12] setErreur("");
+[frontend\src\pages\AdminSuggestions.tsx:14] const donnees = await api<Suggestion[]>("/suggestions");
+[frontend\src\pages\AdminSuggestions.tsx:18] setErreur(err instanceof Error ? err.message : "Impossible de charger les suggestions.");
+[frontend\src\pages\AdminSuggestions.tsx:27] setErreur("");
+[frontend\src\pages\AdminSuggestions.tsx:32] setErreur(err instanceof Error ? err.message : "Impossible de modifier le statut.");
+[frontend\src\pages\AdminSuggestions.tsx:47] <div className="pf-header"><div className="pf-header-copy"><h1>Suggestions des utilisateurs</h1><p>Gérez les idées et retours de la communauté.</p></div></div>
+[frontend\src\pages\AdminSuggestions.tsx:48] {erreur && (
+[frontend\src\pages\AdminSuggestions.tsx:50] <p role="alert" className="cand-error">{erreur}</p>
+[frontend\src\pages\AdminSuggestions.tsx:51] <button className="pf-btn pf-btn-primary" onClick={() => void charger()}>Réessayer</button>
+[frontend\src\pages\AdminSuggestions.tsx:54] {list === null && !erreur && <p className="muted">Chargement...</p>}
+[frontend\src\pages\AdminSuggestions.tsx:55] {list !== null && list.length === 0 && !erreur && <p className="empty">Aucune suggestion pour le moment.</p>}
+[frontend\src\pages\AdminSuggestions.tsx:66] <span>Le {new Date(s.creeLe).toLocaleDateString("fr-FR")}</span>
+[frontend\src\pages\AdminSuggestions.tsx:67] <select value={s.statut} onChange={(e) => void changerStatut(s.id, e.target.value)} style={{ padding: ".4rem", borderRadius: "8px", border: "1px solid var(--bord)", background: "var(--surface-2)" }}>
+[frontend\src\pages\AdminSuggestions.tsx:68] <option value="NOUVELLE">Nouvelle</option>
+[frontend\src\pages\AdminSuggestions.tsx:69] <option value="EN_COURS">En cours d examen</option>
+[frontend\src\pages\AdminSuggestions.tsx:70] <option value="RETENUE">Retenue</option>
+[frontend\src\pages\AdminSuggestions.tsx:71] <option value="MISE_EN_OEUVRE">Mise en oeuvre</option>
+[frontend\src\pages\AdminSuggestions.tsx:72] <option value="REFUSEE">Refusee</option>
+[frontend\src\pages\Audit.tsx:8] const [logs, setLogs] = useState<Log[] | null>(null);
+[frontend\src\pages\Audit.tsx:10] api<Log[]>("/admin/audit").then(setLogs).catch(() => setLogs([]));
+[frontend\src\pages\Audit.tsx:16] <div className="pf-header"><div className="pf-header-copy"><h1>Journal d audit</h1><p>Historique des actions sur la plateforme.</p></div></div>
+[frontend\src\pages\Audit.tsx:17] {logs === null && <p className="muted">Chargement...</p>}
+[frontend\src\pages\Audit.tsx:18] {logs !== null && logs.length === 0 && <p className="empty">Aucune activite enregistree.</p>}
+[frontend\src\pages\Audit.tsx:22] <thead><tr style={{ background: "var(--surface-2)", textAlign: "left" }}><th style={{ padding: "1rem" }}>Date</th><th style={{ padding: "1rem" }}>Action</th><th style={{ padding: "1rem" }}>Details</th></tr></thead>
+[frontend\src\pages\Campagnes.tsx:35] const date = (iso: string) => new Date(iso).toLocaleDateString("fr-FR");
+[frontend\src\pages\Campagnes.tsx:36] const debutISO = (d: string) => new Date(`${d}T00:00:00`).toISOString();
+[frontend\src\pages\Campagnes.tsx:37] const finISO = (d: string) => new Date(`${d}T23:59:59`).toISOString();
+[frontend\src\pages\Campagnes.tsx:43] const [selectionId, setSelectionId] = useState<number | null>(null);
+[frontend\src\pages\Campagnes.tsx:44] const [resume, setResume] = useState<Resume | null>(null);
+[frontend\src\pages\Campagnes.tsx:45] const [invitations, setInvitations] = useState<InvitationsPage | null>(null);
+[frontend\src\pages\Campagnes.tsx:53] const [erreur, setErreur] = useState("");
+[frontend\src\pages\Campagnes.tsx:55] const [qr, setQr] = useState<{ url: string; nom: string } | null>(null);
+[frontend\src\pages\Campagnes.tsx:58] const selection = campagnes.find((c) => c.id === selectionId) ?? null;
+[frontend\src\pages\Campagnes.tsx:62] setCampagnes(await api<Campagne[]>("/campagnes"));
+[frontend\src\pages\Campagnes.tsx:64] setErreur(e instanceof Error ? e.message : "Chargement impossible");
+[frontend\src\pages\Campagnes.tsx:72] api<Promotion[]>("/promotions").then(setPromotions).catch(() => undefined);
+[frontend\src\pages\Campagnes.tsx:81] api<{ resume: Resume }>(`/campagnes/${selectionId}`),
+[frontend\src\pages\Campagnes.tsx:82] api<InvitationsPage>(`/campagnes/${selectionId}/invitations?${q.toString()}`),
+[frontend\src\pages\Campagnes.tsx:90] if (!annule) setErreur(e instanceof Error ? e.message : "Chargement impossible");
+[frontend\src\pages\Campagnes.tsx:103] const action = async (fn: () => Promise<void>) => {
+[frontend\src\pages\Campagnes.tsx:104] setErreur("");
+[frontend\src\pages\Campagnes.tsx:109] setVersion((v) => v + 1);
+[frontend\src\pages\Campagnes.tsx:111] setErreur(e instanceof Error ? e.message : "Opération impossible");
+[frontend\src\pages\Campagnes.tsx:117] setErreur("");
+[frontend\src\pages\Campagnes.tsx:120] const c = await api<Campagne>("/campagnes", {
+[frontend\src\pages\Campagnes.tsx:133] setErreur(err instanceof Error ? err.message : "Création impossible");
+[frontend\src\pages\Campagnes.tsx:145] setErreur("");
+[frontend\src\pages\Campagnes.tsx:151] const r = await api<{ diplomesCibles: number; invitationsCreees: number; dejaExistantes: number }>(
+[frontend\src\pages\Campagnes.tsx:155] setInfo(`${r.invitationsCreees} invitation(s) créée(s), ${r.dejaExistantes} déjà existante(s).`);
+[frontend\src\pages\Campagnes.tsx:197] setErreur("");
+[frontend\src\pages\Campagnes.tsx:203] if (!res.ok) throw new Error("QR code indisponible");
+[frontend\src\pages\Campagnes.tsx:207] setErreur(e instanceof Error ? e.message : "QR code indisponible");
+[frontend\src\pages\Campagnes.tsx:214] <h2>Campagnes</h2>
+[frontend\src\pages\Campagnes.tsx:215] <p className="muted">Cette page est réservée à l'administrateur.</p>
+[frontend\src\pages\Campagnes.tsx:222] <h2>Campagnes</h2>
+[frontend\src\pages\Campagnes.tsx:223] {erreur && <p className="error" role="alert">{erreur}</p>}
+[frontend\src\pages\Campagnes.tsx:224] {info && <p className="success" role="status">{info}</p>}
+[frontend\src\pages\Campagnes.tsx:227] <input placeholder="Titre de la campagne" required minLength={3} value={titre} onChange={(e) => setTitre(e.target.value)} />
+[frontend\src\pages\Campagnes.tsx:228] <input type="date" required aria-label="Date de début" value={debut} onChange={(e) => setDebut(e.target.value)} />
+[frontend\src\pages\Campagnes.tsx:229] <input type="date" required aria-label="Date de fin" min={debut} value={fin} onChange={(e) => setFin(e.target.value)} />
+[frontend\src\pages\Campagnes.tsx:230] <button type="submit">Créer</button>
+[frontend\src\pages\Campagnes.tsx:234] <p className="muted">Chargement...</p>
+[frontend\src\pages\Campagnes.tsx:236] <p className="muted">Aucune campagne pour le moment.</p>
+[frontend\src\pages\Campagnes.tsx:241] <tr><th>Titre</th><th>Période</th><th>Statut</th><th>Invitations</th><th></th></tr>
+[frontend\src\pages\Campagnes.tsx:251] <button className="secondary dark" onClick={() => choisir(c.id)}>Gérer</button>
+[frontend\src\pages\Campagnes.tsx:252] {c.statut === "BROUILLON" && <button className="danger" onClick={() => supprimer(c)}>Supprimer</button>}
+[frontend\src\pages\Campagnes.tsx:267] <div className="stat-card"><span className="stat-title">Invitations</span><strong className="stat-value">{resume.invitations}</strong></div>
+[frontend\src\pages\Campagnes.tsx:268] <div className="stat-card"><span className="stat-title">Réponses</span><strong className="stat-value">{resume.reponses}</strong></div>
+[frontend\src\pages\Campagnes.tsx:269] <div className="stat-card"><span className="stat-title">Taux de réponse</span><strong className="stat-value">{resume.tauxReponse.toLocaleString("fr-FR")} %</strong></div>
+[frontend\src\pages\Campagnes.tsx:276] <select aria-label="Promotion ciblée" value={promotionId} onChange={(e) => setPromotionId(e.target.value)}>
+[frontend\src\pages\Campagnes.tsx:277] <option value="">Tous les diplômés</option>
+[frontend\src\pages\Campagnes.tsx:280] <button className="secondary dark" onClick={() => void generer()}>Générer les invitations</button>
+[frontend\src\pages\Campagnes.tsx:283] {selection.statut === "BROUILLON" && <button onClick={ouvrir}>Ouvrir la campagne</button>}
+[frontend\src\pages\Campagnes.tsx:284] {selection.statut === "OUVERTE" && <button onClick={cloturer}>Clôturer la campagne</button>}
+[frontend\src\pages\Campagnes.tsx:286] <p className="muted small">La diffusion des liens (message, impression du QR code) se fait en dehors de l'application.</p>
+[frontend\src\pages\Campagnes.tsx:295] <p className="muted">Aucune invitation pour ce filtre.</p>
+[frontend\src\pages\Campagnes.tsx:300] <thead><tr><th>Diplômé</th><th>Lien</th><th>QR code</th><th>État</th></tr></thead>
+[frontend\src\pages\Campagnes.tsx:305] <td><button className="secondary dark" onClick={() => void copier(i.lien)}>Copier le lien</button></td>
+[frontend\src\pages\Campagnes.tsx:306] <td><button className="secondary dark" onClick={() => void afficherQr(i)}>Voir</button></td>
+[frontend\src\pages\Campagnes.tsx:307] <td>{i.repondu ? <span className="statut statut-OUVERTE">Répondu</span> : <span className="statut statut-BROUILLON">En attente</span>}</td>
+[frontend\src\pages\Campagnes.tsx:318] <button className="secondary dark" disabled={page <= 1} onClick={() => setPage(page - 1)}>Précédent</button>
+[frontend\src\pages\Campagnes.tsx:319] <span>Page {invitations.pagination.page} sur {invitations.pagination.pages}</span>
+[frontend\src\pages\Campagnes.tsx:320] <button className="secondary dark" disabled={page >= invitations.pagination.pages} onClick={() => setPage(page + 1)}>Suivant</button>
+[frontend\src\pages\Campagnes.tsx:329] <p className="muted small">Ce QR code mène au formulaire personnel de ce diplômé.</p>
+[frontend\src\pages\Campagnes.tsx:330] <a className="link-button" href={qr.url} download={`qr-${qr.nom.replace(/\s+/g, "-")}.png`}>Télécharger l'image</a>
+[frontend\src\pages\Campagnes.tsx:331] <button className="secondary dark" onClick={() => setQr(null)}>Fermer</button>
+[frontend\src\pages\Communautes.tsx:2] import { api, ApiError } from "../api";
+[frontend\src\pages\Communautes.tsx:7] interface MessageCommu { id: number; contenu: string; envoyeLe: string; auteur: { nom: string } }
+[frontend\src\pages\Communautes.tsx:15] messages: MessageCommu[];
+[frontend\src\pages\Communautes.tsx:24] const [erreurListe, setErreurListe] = useState<string | null>(null);
+[frontend\src\pages\Communautes.tsx:25] const [selection, setSelection] = useState<Communaute | null>(null);
+[frontend\src\pages\Communautes.tsx:29] const [message, setMessage] = useState("");
+[frontend\src\pages\Communautes.tsx:33] const [erreurDetail, setErreurDetail] = useState<string | null>(null);
+[frontend\src\pages\Communautes.tsx:34] const [erreurCreation, setErreurCreation] = useState<string | null>(null);
+[frontend\src\pages\Communautes.tsx:40] setSelection({ ...communaute, membres: [], messages: [] });
+[frontend\src\pages\Communautes.tsx:42] setErreurDetail(null);
+[frontend\src\pages\Communautes.tsx:46] const detail = await api<Communaute>(`/communautes/${communaute.id}`);
+[frontend\src\pages\Communautes.tsx:52] } catch (error) {
+[frontend\src\pages\Communautes.tsx:55] setSelection({ ...communaute, membres: [], messages: [] });
+[frontend\src\pages\Communautes.tsx:58] if (!(error instanceof ApiError && error.status === 403)) {
+[frontend\src\pages\Communautes.tsx:59] setErreurDetail(
+[frontend\src\pages\Communautes.tsx:60] error instanceof Error
+[frontend\src\pages\Communautes.tsx:61] ? error.message
+[frontend\src\pages\Communautes.tsx:73] setErreurListe(null);
+[frontend\src\pages\Communautes.tsx:76] const l = await api<Communaute[]>("/communautes");
+[frontend\src\pages\Communautes.tsx:79] const maj = l.find((c) => c.id === selection.id);
+[frontend\src\pages\Communautes.tsx:84] } catch (error) {
+[frontend\src\pages\Communautes.tsx:85] setErreurListe(
+[frontend\src\pages\Communautes.tsx:86] error instanceof Error
+[frontend\src\pages\Communautes.tsx:87] ? error.message
+[frontend\src\pages\Communautes.tsx:100] setErreurCreation(null);
+[frontend\src\pages\Communautes.tsx:116] } catch (error) {
+[frontend\src\pages\Communautes.tsx:117] setErreurCreation(
+[frontend\src\pages\Communautes.tsx:118] error instanceof Error
+[frontend\src\pages\Communautes.tsx:119] ? error.message
+[frontend\src\pages\Communautes.tsx:133] const communaute = liste.find((c) => c.id === id);
+[frontend\src\pages\Communautes.tsx:152] } catch (error) {
+[frontend\src\pages\Communautes.tsx:160] setErreurDetail(
+[frontend\src\pages\Communautes.tsx:161] error instanceof Error
+[frontend\src\pages\Communautes.tsx:162] ? error.message
+[frontend\src\pages\Communautes.tsx:170] if (!selection || !estMembre || !message.trim()) return;
+[frontend\src\pages\Communautes.tsx:173] await api(`/communautes/${selection.id}/messages`, {
+[frontend\src\pages\Communautes.tsx:175] body: { contenu: message },
+[frontend\src\pages\Communautes.tsx:177] setMessage("");
+[frontend\src\pages\Communautes.tsx:179] } catch (error) {
+[frontend\src\pages\Communautes.tsx:180] setErreurDetail(
+[frontend\src\pages\Communautes.tsx:181] error instanceof Error
+[frontend\src\pages\Communautes.tsx:182] ? error.message
+[frontend\src\pages\Communautes.tsx:183] : "Impossible d'envoyer le message."
+[frontend\src\pages\Communautes.tsx:195] <input required placeholder={t("comm.name")} value={nom} onChange={(e) => setNom(e.target.value)} />
+[frontend\src\pages\Communautes.tsx:196] <input placeholder={t("comm.domain")} value={domaine} onChange={(e) => setDomaine(e.target.value)} />
+[frontend\src\pages\Communautes.tsx:197] <input placeholder={t("comm.description")} value={description} onChange={(e) => setDescription(e.target.value)} />
+[frontend\src\pages\Communautes.tsx:200] {erreurCreation && (
+[frontend\src\pages\Communautes.tsx:201] <p className="msg-liste" role="alert">{erreurCreation}</p>
+[frontend\src\pages\Communautes.tsx:205] <div key={c.id} className={`conv-item ${selection?.id === c.id ? "actif" : ""}`} onClick={() => selectionner(c)}>
+[frontend\src\pages\Communautes.tsx:210] {chargementListe && <p className="muted small">Chargement des communautes...</p>}
+[frontend\src\pages\Communautes.tsx:211] {erreurListe && (
+[frontend\src\pages\Communautes.tsx:213] <p className="msg-liste" role="alert">{erreurListe}</p>
+[frontend\src\pages\Communautes.tsx:214] <button type="button" className="secondary" onClick={() => void charger()}>Réessayer</button>
+[frontend\src\pages\Communautes.tsx:217] {!chargementListe && !erreurListe && liste.length === 0 && (
+[frontend\src\pages\Communautes.tsx:232] {!estMembre && !chargementDetail && <button className="secondary" onClick={() => rejoindre(selection.id)}>{t("comm.join")}</button>}
+[frontend\src\pages\Communautes.tsx:234] {erreurDetail && (
+[frontend\src\pages\Communautes.tsx:235] <p className="msg-liste" role="alert">{erreurDetail}</p>
+[frontend\src\pages\Communautes.tsx:238] <p className="muted small">Chargement de la communaute...</p>
+[frontend\src\pages\Communautes.tsx:243] {selection.messages.map((m) => (
+[frontend\src\pages\Communautes.tsx:249] {selection.messages.length === 0 && <p className="muted small">{t("common.none")}</p>}
+[frontend\src\pages\Communautes.tsx:253] <input value={message} onChange={(e) => setMessage(e.target.value)} placeholder={t("comm.write")} />
+[frontend\src\pages\Dashboard.tsx:7] totalDiplomes: number; totalRecruteurs: number; totalOffres: number; totalCandidatures: number;
+[frontend\src\pages\Dashboard.tsx:13] const [stats, setStats] = useState<AdminStats | null>(null);
+[frontend\src\pages\Dashboard.tsx:14] const [error, setError] = useState("");
+[frontend\src\pages\Dashboard.tsx:17] api<AdminStats>("/admin/dashboard").then(setStats).catch((e) => setError(e.message));
+[frontend\src\pages\Dashboard.tsx:20] if (error) return <div className="pf-alert pf-alert-error">{error}</div>;
+[frontend\src\pages\Dashboard.tsx:21] if (!stats) return <p className="muted">Chargement du tableau de bord...</p>;
+[frontend\src\pages\Dashboard.tsx:23] const maxInscriptions = Math.max(...stats.evolutionInscriptions.map(e => e.count), 1);
+[frontend\src\pages\Dashboard.tsx:28] <div className="pf-header"><div className="pf-header-copy"><h1>Tableau de bord</h1><p>Vue d ensemble de la plateforme.</p></div></div>
+[frontend\src\pages\Dashboard.tsx:32] <Link to="/admin/diplomes" className="cand-stat" style={{ textDecoration: "none", color: "inherit" }}>
+[frontend\src\pages\Dashboard.tsx:33] <div className="cand-stat-label">Diplômes inscrits</div>
+[frontend\src\pages\Dashboard.tsx:34] <div className="cand-stat-value">{stats.totalDiplomes}</div>
+[frontend\src\pages\Dashboard.tsx:37] <div className="cand-stat-label">Recruteurs</div>
+[frontend\src\pages\Dashboard.tsx:41] <div className="cand-stat-label">Offres actives</div>
+[frontend\src\pages\Dashboard.tsx:45] <div className="cand-stat-label">Candidatures</div>
+[frontend\src\pages\Dashboard.tsx:53] <h3>Évolution des inscriptions (6 derniers mois)</h3>
+[frontend\src\pages\Dashboard.tsx:57] <div style={{ width: "100%", height: `${(e.count / maxInscriptions) * 100}%`, background: "linear-gradient(180deg, var(--fusion-cyan), var(--fusion-violet))", borderRadius: "8px 8px 0 0", minHeight: e.count > 0 ? "10px" : "0" }} />
+[frontend\src\pages\Dashboard.tsx:66] <h3 style={{ marginTop: "2rem", marginBottom: "1rem" }}>Actions rapides</h3>
+[frontend\src\pages\Dashboard.tsx:68] <Link to="/admin/diplomes" className="pf-btn pf-btn-primary" style={{ padding: "1rem", textAlign: "center" }}>Suivi des diplômés</Link>
+[frontend\src\pages\Dashboard.tsx:69] <Link to="/tableau-de-bord/audit" className="pf-btn" style={{ padding: "1rem", textAlign: "center" }}>Journal d audit</Link>
+[frontend\src\pages\Dashboard.tsx:73] <Link to="/filieres" className="pf-btn pf-btn-ghost" style={{ padding: "1rem", textAlign: "center" }}>Gérer les filières</Link>
+[frontend\src\pages\Enquete.tsx:3] import { api, ApiError } from "../api";
+[frontend\src\pages\Enquete.tsx:7] etat: "OUVERTE" | "NON_OUVERTE" | "CLOTUREE" | "DEJA_REPONDU";
+[frontend\src\pages\Enquete.tsx:28] const MESSAGES: Record<string, string> = {
+[frontend\src\pages\Enquete.tsx:29] DEJA_REPONDU: "Vous avez deja repondu a cette enquete. Merci !",
+[frontend\src\pages\Enquete.tsx:36] const [enquete, setEnquete] = useState<Enquete | null>(null);
+[frontend\src\pages\Enquete.tsx:39] const [erreur, setErreur] = useState("");
+[frontend\src\pages\Enquete.tsx:55] api<Enquete>(`/enquete/${jeton}`)
+[frontend\src\pages\Enquete.tsx:58] if (e instanceof ApiError && (e.status === 404 || e.status === 400)) setLienInvalide(true);
+[frontend\src\pages\Enquete.tsx:59] else setErreur("Impossible de charger l'enquete. Reessayez plus tard.");
+[frontend\src\pages\Enquete.tsx:61] .finally(() => setChargement(false));
+[frontend\src\pages\Enquete.tsx:66] setErreur("");
+[frontend\src\pages\Enquete.tsx:68] setErreur("Veuillez donner une note de 1 a 5 pour la formation.");
+[frontend\src\pages\Enquete.tsx:92] setErreur(err instanceof Error ? err.message : "Envoi impossible");
+[frontend\src\pages\Enquete.tsx:100] contenu = <p className="muted">Chargement...</p>;
+[frontend\src\pages\Enquete.tsx:102] contenu = <div className="notice"><h1>Lien invalide</h1><p>Ce lien n'est pas valide. Verifiez-le ou contactez votre etablissement.</p></div>;
+[frontend\src\pages\Enquete.tsx:104] contenu = <p className="error" role="alert">{erreur}</p>;
+[frontend\src\pages\Enquete.tsx:106] contenu = <div className="notice"><p className="success">Merci, votre reponse a ete enregistree.</p></div>;
+[frontend\src\pages\Enquete.tsx:108] contenu = <div className="notice"><h1>{enquete.titre}</h1><p>{MESSAGES[enquete.etat]}</p></div>;
+[frontend\src\pages\Enquete.tsx:113] <p className="muted">Quelques questions, environ 3 minutes.</p>
+[frontend\src\pages\Enquete.tsx:116] <input type="checkbox" required checked={consentement} onChange={(e) => setConsentement(e.target.checked)} />
+[frontend\src\pages\Enquete.tsx:117] <span>J'accepte que mes reponses soient utilisees, de facon anonyme et regroupee, pour les statistiques sur l'insertion des diplomes.</span>
+[frontend\src\pages\Enquete.tsx:120] <label>Quelle est votre situation actuelle ?</label>
+[frontend\src\pages\Enquete.tsx:123] <input type="radio" name="situation" required checked={situation === valeur} onChange={() => setSituation(valeur)} />
+[frontend\src\pages\Enquete.tsx:130] <label htmlFor="secteur">Dans quel secteur travaillez-vous ?</label>
+[frontend\src\pages\Enquete.tsx:131] <select id="secteur" required value={secteur} onChange={(e) => setSecteur(e.target.value)}>
+[frontend\src\pages\Enquete.tsx:132] <option value="">Choisir...</option>
+[frontend\src\pages\Enquete.tsx:136] <label htmlFor="contrat">Quel est votre type de contrat ?</label>
+[frontend\src\pages\Enquete.tsx:137] <select id="contrat" required value={typeContrat} onChange={(e) => setTypeContrat(e.target.value)}>
+[frontend\src\pages\Enquete.tsx:138] <option value="">Choisir...</option>
+[frontend\src\pages\Enquete.tsx:142] <label htmlFor="delai">Apres votre diplome, au bout de combien de mois avez-vous obtenu votre premier emploi ?</label>
+[frontend\src\pages\Enquete.tsx:143] <input id="delai" type="number" inputMode="numeric" min={0} max={120} required value={delai} onChange={(e) => setDelai(e.target.value)} />
+[frontend\src\pages\Enquete.tsx:145] <label>La formation recue correspond-elle a votre travail ? (1 = pas du tout, 5 = tout a fait)</label>
+[frontend\src\pages\Enquete.tsx:149] <input type="radio" name="adequation" checked={adequation === n} onChange={() => setAdequation(n)} />
+[frontend\src\pages\Enquete.tsx:157] <label htmlFor="ville">Dans quelle ville habitez-vous ou travaillez-vous ?</label>
+[frontend\src\pages\Enquete.tsx:158] <input id="ville" required maxLength={100} value={ville} onChange={(e) => setVille(e.target.value)} />
+[frontend\src\pages\Enquete.tsx:160] <label htmlFor="remarque">Une remarque sur votre formation ? (facultatif)</label>
+[frontend\src\pages\Enquete.tsx:161] <textarea id="remarque" rows={3} maxLength={500} value={remarque} onChange={(e) => setRemarque(e.target.value)} />
+[frontend\src\pages\Enquete.tsx:163] {erreur && <p className="error" role="alert">{erreur}</p>}
+[frontend\src\pages\Filieres.tsx:13] export default function Filieres() {
+[frontend\src\pages\Filieres.tsx:16] const [filieres, setFilieres] = useState<Filiere[]>([]);
+[frontend\src\pages\Filieres.tsx:18] const [erreur, setErreur] = useState("");
+[frontend\src\pages\Filieres.tsx:25] setFilieres(await api<Filiere[]>("/filieres"));
+[frontend\src\pages\Filieres.tsx:27] setErreur(e instanceof Error ? e.message : "Chargement impossible");
+[frontend\src\pages\Filieres.tsx:39] setErreur("");
+[frontend\src\pages\Filieres.tsx:41] await api("/filieres", { method: "POST", body: { code, intitule, niveau } });
+[frontend\src\pages\Filieres.tsx:47] setErreur(err instanceof Error ? err.message : "Ajout impossible");
+[frontend\src\pages\Filieres.tsx:53] setErreur("");
+[frontend\src\pages\Filieres.tsx:55] await api(`/filieres/${f.id}`, { method: "DELETE" });
+[frontend\src\pages\Filieres.tsx:58] setErreur(err instanceof Error ? err.message : "Suppression impossible");
+[frontend\src\pages\Filieres.tsx:64] <h2>Filieres</h2>
+[frontend\src\pages\Filieres.tsx:65] {erreur && <p className="error" role="alert">{erreur}</p>}
+[frontend\src\pages\Filieres.tsx:69] <input placeholder="Code (ex. DEV)" required value={code} onChange={(e) => setCode(e.target.value)} />
+[frontend\src\pages\Filieres.tsx:70] <input placeholder="Intitule" required value={intitule} onChange={(e) => setIntitule(e.target.value)} />
+[frontend\src\pages\Filieres.tsx:71] <input placeholder="Niveau (ex. BTS)" required value={niveau} onChange={(e) => setNiveau(e.target.value)} />
+[frontend\src\pages\Filieres.tsx:72] <button type="submit">Ajouter</button>
+[frontend\src\pages\Filieres.tsx:77] <p className="muted">Chargement...</p>
+[frontend\src\pages\Filieres.tsx:78] ) : filieres.length === 0 ? (
+[frontend\src\pages\Filieres.tsx:79] <p className="muted">Aucune filiere pour le moment.</p>
+[frontend\src\pages\Filieres.tsx:85] <th>Code</th>
+[frontend\src\pages\Filieres.tsx:86] <th>Intitule</th>
+[frontend\src\pages\Filieres.tsx:87] <th>Niveau</th>
+[frontend\src\pages\Filieres.tsx:88] <th>Promotions</th>
+[frontend\src\pages\Filieres.tsx:93] {filieres.map((f) => (
+[frontend\src\pages\Filieres.tsx:101] <button className="danger" onClick={() => void supprimer(f)}>Supprimer</button>
+[frontend\src\pages\Home.tsx:11] stats: { diplomes: number; offres: number; organismes: number; filieres: number; candidats: number };
+[frontend\src\pages\Home.tsx:20] const [donnees, setDonnees] = useState<Accueil | null>(null);
+[frontend\src\pages\Home.tsx:24] api<Accueil>("/public/accueil").then(setDonnees).catch(() => setDonnees(null));
+[frontend\src\pages\Home.tsx:34] [t("home.statsGraduates"), donnees.stats.diplomes],
+[frontend\src\pages\Home.tsx:37] [t("home.statsFields"), donnees.stats.filieres],
+[frontend\src\pages\Home.tsx:45] <Link to="/" className="home-brand" aria-label="Accueil Insertion diplômés">
+[frontend\src\pages\Home.tsx:46] <span className="home-brand-mark">ID</span>
+[frontend\src\pages\Home.tsx:47] <span>Insertion <span className="home-brand-accent">diplômés</span></span>
+[frontend\src\pages\Home.tsx:49] <nav className="home-nav" aria-label="Navigation principale">
+[frontend\src\pages\Home.tsx:70] <div className="home-eyebrow"><span className="home-pulse" />Suivi de l'insertion des diplomes</div>
+[frontend\src\pages\Home.tsx:72] <p className="home-hero-tagline"><span className="home-gradient-text">Votre parcours academique merite un avenir a sa hauteur.</span></p>
+[frontend\src\pages\Home.tsx:80] <input value={q} onChange={(e) => setQ(e.target.value)} placeholder={t("home.searchPlaceholder")} aria-label={t("home.searchPlaceholder")} />
+[frontend\src\pages\Home.tsx:83] <div className="home-trust-note"><span className="home-trust-dot" />Des opportunités adaptées à votre parcours de formation</div>
+[frontend\src\pages\Home.tsx:86] <div className="home-visual" aria-label="Illustration du parcours professionnel">
+[frontend\src\pages\Home.tsx:93] <strong>Votre avenir</strong><small>Prêt à évoluer</small>
+[frontend\src\pages\Home.tsx:97] <span><strong>Votre formation</strong><small>Compétences valorisées</small></span>
+[frontend\src\pages\Home.tsx:102] <span><strong>Une opportunité</strong><small>Stage · Emploi · Alternance</small></span>
+[frontend\src\pages\Home.tsx:106] <span><strong>Votre parcours</strong><small>Vers le monde professionnel</small></span>
+[frontend\src\pages\Home.tsx:108] <div className="home-visual-caption"><span className="home-caption-line" />Formation <span>→</span> Opportunité <span>→</span> Insertion</div>
+[frontend\src\pages\Home.tsx:111] <div className="home-hero-bottom"><span>FORMATION</span><span>✦</span><span>COMPÉTENCES</span><span>✦</span><span>INSERTION PROFESSIONNELLE</span><Link to="/offres" aria-label={t("home.ctaSearch")}>↗</Link></div>
+[frontend\src\pages\Home.tsx:116] <div><span className="home-section-kicker">La plateforme en chiffres</span><h2>Une vision concrète de l’insertion</h2><p>Les indicateurs ci-dessous proviennent des données disponibles sur la plateforme.</p></div>
+[frontend\src\pages\Home.tsx:117] <span className="home-live-badge"><span className="home-live-dot" />Données de la plateforme</span>
+[frontend\src\pages\Home.tsx:124] <span className="home-stat-label">{titre}</span><strong className="home-stat-value">{valeur.toLocaleString()}</strong><span className="home-stat-foot">Donnée actuelle</span>
+[frontend\src\pages\Home.tsx:129] <div className="home-data-notice"><span className="home-data-notice-icon" aria-hidden="true">ⓘ</span><p>Les indicateurs seront affichés lorsque les données du service seront disponibles.</p></div>
+[frontend\src\pages\Home.tsx:134] <div className="home-section-heading"><span className="home-section-kicker">Explorez les possibilités</span><h2>{t("home.servicesTitle")}</h2><p>{t("home.servicesText")}</p></div>
+[frontend\src\pages\Home.tsx:136] <article className="home-feature-card"><div className="home-feature-art home-art-violet"><span className="home-art-symbol" aria-hidden="true">⌘</span><span className="home-art-mini">01 / PROFIL</span></div><div className="home-feature-body"><span className="home-card-index">01 — CANDIDAT</span><h3>Valorisez votre parcours</h3><p>Présentez votre formation, vos diplômes et vos compétences pour faciliter la recherche d’opportunités.</p></div></article>
+[frontend\src\pages\Home.tsx:137] <article className="home-feature-card"><div className="home-feature-art home-art-pink"><span className="home-art-symbol" aria-hidden="true">↗</span><span className="home-art-mini">02 / OPPORTUNITÉS</span></div><div className="home-feature-body"><span className="home-card-index">02 — RECHERCHE</span><h3>Trouvez une opportunité</h3><p>Explorez les offres de stage, d’alternance et d’emploi publiées sur la plateforme.</p></div></article>
+[frontend\src\pages\Home.tsx:138] <article className="home-feature-card"><div className="home-feature-art home-art-cyan"><span className="home-art-symbol" aria-hidden="true">◎</span><span className="home-art-mini">03 / INSERTION</span></div><div className="home-feature-body"><span className="home-card-index">03 — INSERTION</span><h3>Suivez votre évolution</h3><p>Retrouvez vos démarches et contribuez au suivi du parcours professionnel après la formation.</p></div></article>
+[frontend\src\pages\Home.tsx:143] <div className="home-section-heading"><span className="home-section-kicker">Simple et progressif</span><h2>Du diplôme à l’insertion professionnelle</h2><p>Un parcours conçu pour rapprocher la formation des opportunités professionnelles.</p></div>
+[frontend\src\pages\Home.tsx:145] <article className="home-journey-card"><span className="home-journey-number">ÉTAPE 01</span><span className="home-journey-icon violet">01</span><h3>Créez votre profil</h3><p>Renseignez votre parcours d’études, vos diplômes et vos compétences.</p></article>
+[frontend\src\pages\Home.tsx:146] <article className="home-journey-card"><span className="home-journey-number">ÉTAPE 02</span><span className="home-journey-icon pink">02</span><h3>Recherchez</h3><p>Consultez les opportunités correspondant à votre projet professionnel.</p></article>
+[frontend\src\pages\Home.tsx:147] <article className="home-journey-card"><span className="home-journey-number">ÉTAPE 03</span><span className="home-journey-icon cyan">03</span><h3>Postulez</h3><p>Candidatez aux offres ouvertes qui correspondent à votre profil.</p></article>
+[frontend\src\pages\Home.tsx:148] <article className="home-journey-card"><span className="home-journey-number">ÉTAPE 04</span><span className="home-journey-icon green">04</span><h3>Avancez</h3><p>Faites évoluer votre parcours vers l’emploi et l’insertion professionnelle.</p></article>
+[frontend\src\pages\Home.tsx:153] <div className="home-section-heading home-offers-heading"><div><span className="home-section-kicker">À découvrir</span><h2>{t("home.latestOffers")}</h2><p>Consultez les dernières opportunités publiées sur la plateforme.</p></div><Link className="home-text-link" to="/offres">{t("home.ctaSearch")} <span>→</span></Link></div>
+[frontend\src\pages\Home.tsx:157] <div className="home-empty-state"><span aria-hidden="true">⌕</span><h3>{t("common.none")}</h3><p>Les offres seront visibles ici lorsqu’elles seront disponibles.</p><Link to="/offres">{t("home.ctaSearch")} →</Link></div>
+[frontend\src\pages\Home.tsx:163] <div className="home-section-heading"><span className="home-section-kicker">Explorer par domaine</span><h2>{t("home.categoriesTitle")}</h2><p>{t("home.categoriesText")}</p></div>
+[frontend\src\pages\Home.tsx:169] <div className="home-section-heading"><span className="home-section-kicker">Un espace pensé pour votre avenir</span><h2>Une plateforme au service de votre parcours</h2></div>
+[frontend\src\pages\Home.tsx:171] <article className="home-benefit"><span className="home-benefit-icon violet">⌘</span><h3>Un parcours valorisé</h3><p>Vos formations et compétences sont au centre de votre profil professionnel.</p></article>
+[frontend\src\pages\Home.tsx:172] <article className="home-benefit"><span className="home-benefit-icon pink">⌕</span><h3>Des offres accessibles</h3><p>Recherchez les opportunités et consultez leurs informations avant de postuler.</p></article>
+[frontend\src\pages\Home.tsx:173] <article className="home-benefit"><span className="home-benefit-icon cyan">◎</span><h3>Un meilleur suivi</h3><p>La plateforme contribue au suivi de l’insertion professionnelle des diplômés.</p></article>
+[frontend\src\pages\Home.tsx:178] <div className="home-cta-glow" /><span className="home-section-kicker">La prochaine étape vous appartient</span>
+[frontend\src\pages\Home.tsx:179] <h2>Prêt à donner une nouvelle dimension à votre parcours ?</h2>
+[frontend\src\pages\Home.tsx:180] <p>Explorez les offres ou créez votre profil pour commencer votre parcours vers le monde professionnel.</p>
+[frontend\src\pages\Home.tsx:186] <div><Link to="/" className="home-brand"><span className="home-brand-mark">ID</span><span>Insertion <span className="home-brand-accent">diplômés</span></span></Link><p>{t("home.footerAbout")}</p></div>
+[frontend\src\pages\Home.tsx:188] <div className="home-footer-links"><h4>Mon espace</h4><Link to={user ? "/candidat" : "/login"}>{user ? t("nav.dashboard") : t("nav.login")}</Link><span>{t("common.language")}: Français · Malagasy</span></div>
+[frontend\src\pages\Home.tsx:190] <div className="home-footer-bottom"><span>© {new Date().getFullYear()} Insertion diplômés</span><span>Formation · Compétences · Insertion</span></div>
+[frontend\src\pages\Layout.tsx:11] <strong>Insertion des diplômés</strong>
+[frontend\src\pages\Layout.tsx:13] <NavLink to="/tableau-de-bord">Tableau de bord</NavLink>
+[frontend\src\pages\Layout.tsx:14] <NavLink to="/filieres">Filières</NavLink>
+[frontend\src\pages\Layout.tsx:15] {user.role === "ADMIN" && <NavLink to="/campagnes">Campagnes</NavLink>}
+[frontend\src\pages\Layout.tsx:19] <button className="secondary" onClick={logout}>Déconnexion</button>
+[frontend\src\pages\Login.tsx:20] const [erreur, setErreur] = useState("");
+[frontend\src\pages\Login.tsx:27] setErreur("");
+[frontend\src\pages\Login.tsx:32] // ce qui provoque un re-render et fait declencher le <Navigate> ci-dessus.
+[frontend\src\pages\Login.tsx:34] setErreur(err instanceof Error ? err.message : "Connexion impossible");
+[frontend\src\pages\Login.tsx:44] <Link to="/" className="muted small">&larr; {t("nav.home")}</Link>
+[frontend\src\pages\Login.tsx:55] <input id="email" type="email" autoComplete="username" required value={email} onChange={(e) => setEmail(e.target.value)} />
+[frontend\src\pages\Login.tsx:58] <input id="mdp" type="password" autoComplete="current-password" required value={motDePasse} onChange={(e) => setMotDePasse(e.target.value)} />
+[frontend\src\pages\Login.tsx:60] {erreur && <p className="error" role="alert">{erreur}</p>}
+[frontend\src\pages\Messagerie.tsx:8] messages: { contenu: string; envoyeLe: string }[];
+[frontend\src\pages\Messagerie.tsx:10] interface Message { id: number; contenu: string; envoyeLe: string; auteur: { id: number; nom: string } }
+[frontend\src\pages\Messagerie.tsx:12] export default function Messagerie() {
+[frontend\src\pages\Messagerie.tsx:15] const [selection, setSelection] = useState<Conversation | null>(null);
+[frontend\src\pages\Messagerie.tsx:16] const [messages, setMessages] = useState<Message[]>([]);
+[frontend\src\pages\Messagerie.tsx:19] const [erreurConversations, setErreurConversations] = useState("");
+[frontend\src\pages\Messagerie.tsx:20] const [erreurMessages, setErreurMessages] = useState("");
+[frontend\src\pages\Messagerie.tsx:21] const [erreurAction, setErreurAction] = useState("");
+[frontend\src\pages\Messagerie.tsx:23] const [chargementMessages, setChargementMessages] = useState(false);
+[frontend\src\pages\Messagerie.tsx:26] const requeteMessages = useRef(0);
+[frontend\src\pages\Messagerie.tsx:29] setErreurConversations("");
+[frontend\src\pages\Messagerie.tsx:32] const donnees = await api<Conversation[]>("/messagerie/conversations");
+[frontend\src\pages\Messagerie.tsx:34] } catch (error) {
+[frontend\src\pages\Messagerie.tsx:35] setErreurConversations(error instanceof Error ? error.message : "Impossible de charger les conversations.");
+[frontend\src\pages\Messagerie.tsx:45] const numero = ++requeteMessages.current;
+[frontend\src\pages\Messagerie.tsx:47] setMessages([]);
+[frontend\src\pages\Messagerie.tsx:48] setErreurMessages("");
+[frontend\src\pages\Messagerie.tsx:49] setChargementMessages(true);
+[frontend\src\pages\Messagerie.tsx:51] const donnees = await api<Message[]>(`/messagerie/conversations/${c.id}/messages`);
+[frontend\src\pages\Messagerie.tsx:52] if (numero === requeteMessages.current) setMessages(donnees);
+[frontend\src\pages\Messagerie.tsx:53] } catch (error) {
+[frontend\src\pages\Messagerie.tsx:54] if (numero === requeteMessages.current) {
+[frontend\src\pages\Messagerie.tsx:55] setErreurMessages(error instanceof Error ? error.message : "Impossible de charger les messages.");
+[frontend\src\pages\Messagerie.tsx:58] if (numero === requeteMessages.current) setChargementMessages(false);
+[frontend\src\pages\Messagerie.tsx:66] setErreurAction("");
+[frontend\src\pages\Messagerie.tsx:69] const c = await api<Conversation>("/messagerie/conversations", {
+[frontend\src\pages\Messagerie.tsx:76] } catch (error) {
+[frontend\src\pages\Messagerie.tsx:77] setErreurAction(error instanceof Error ? error.message : "Impossible de creer la conversation.");
+[frontend\src\pages\Messagerie.tsx:88] setErreurAction("");
+[frontend\src\pages\Messagerie.tsx:91] const m = await api<Message>(`/messagerie/conversations/${conversationId}/messages`, {
+[frontend\src\pages\Messagerie.tsx:96] setMessages((actuels) => [...actuels, m]);
+[frontend\src\pages\Messagerie.tsx:100] } catch (error) {
+[frontend\src\pages\Messagerie.tsx:101] setErreurAction(error instanceof Error ? error.message : "Impossible d'envoyer le message.");
+[frontend\src\pages\Messagerie.tsx:113] <input type="number" min={1} placeholder={t("msg.with")} value={destinataire} onChange={(e) => setDestinataire(e.target.value)} />
+[frontend\src\pages\Messagerie.tsx:116] {erreurAction && <p role="alert" className="msg-liste">{erreurAction}</p>}
+[frontend\src\pages\Messagerie.tsx:119] const autre = c.membres.map((m) => m.utilisateur.nom).join(", ");
+[frontend\src\pages\Messagerie.tsx:121] <div key={c.id} className={`conv-item ${selection?.id === c.id ? "actif" : ""}`} onClick={() => ouvrir(c)}>
+[frontend\src\pages\Messagerie.tsx:123] {c.messages[0] && <div className="muted small">{c.messages[0].contenu.slice(0, 40)}...</div>}
+[frontend\src\pages\Messagerie.tsx:127] {chargementConversations && <p className="muted small">Chargement...</p>}
+[frontend\src\pages\Messagerie.tsx:128] {erreurConversations && (
+[frontend\src\pages\Messagerie.tsx:130] <p role="alert" className="msg-liste">{erreurConversations}</p>
+[frontend\src\pages\Messagerie.tsx:131] <button type="button" className="secondary" onClick={() => void charger()}>Réessayer</button>
+[frontend\src\pages\Messagerie.tsx:134] {!chargementConversations && !erreurConversations && conversations.length === 0 && <p className="muted small">{t("common.none")}</p>}
+[frontend\src\pages\Messagerie.tsx:143] {chargementMessages && <p className="muted small">Chargement des messages...</p>}
+[frontend\src\pages\Messagerie.tsx:144] {erreurMessages && (
+[frontend\src\pages\Messagerie.tsx:146] <p role="alert" className="msg-liste">{erreurMessages}</p>
+[frontend\src\pages\Messagerie.tsx:147] <button type="button" className="secondary" onClick={() => selection && void ouvrir(selection)}>Réessayer</button>
+[frontend\src\pages\Messagerie.tsx:150] {!chargementMessages && !erreurMessages && messages.map((m) => (
+[frontend\src\pages\Messagerie.tsx:156] {!chargementMessages && !erreurMessages && messages.length === 0 && <p className="muted small">{t("common.none")}</p>}
+[frontend\src\pages\Messagerie.tsx:158] {erreurAction && <p role="alert" className="msg-liste">{erreurAction}</p>}
+[frontend\src\pages\Messagerie.tsx:160] <input value={brouillon} onChange={(e) => setBrouillon(e.target.value)} placeholder={t("msg.write")} />
+[frontend\src\pages\Notifications.tsx:34] if (t.includes("message")) return "💬";
+[frontend\src\pages\Notifications.tsx:41] const [data, setData] = useState<Notif[] | null>(null);
+[frontend\src\pages\Notifications.tsx:44] const [erreur, setErreur] = useState("");
+[frontend\src\pages\Notifications.tsx:47] setErreur("");
+[frontend\src\pages\Notifications.tsx:50] const r = await api<{ notifications: Notif[]; total: number }>("/notifications");
+[frontend\src\pages\Notifications.tsx:54] setErreur(e instanceof Error ? e.message : "Impossible de charger les notifications.");
+[frontend\src\pages\Notifications.tsx:58] const r = await api<{ nonLues: number }>("/notifications/count");
+[frontend\src\pages\Notifications.tsx:71] if (tab === "unread") return data.filter((n) => !n.lue);
+[frontend\src\pages\Notifications.tsx:76] setErreur("");
+[frontend\src\pages\Notifications.tsx:79] setData((prev) => prev?.map((n) => (n.id === id ? { ...n, lue: true } : n)) ?? null);
+[frontend\src\pages\Notifications.tsx:80] setCount((c) => Math.max(0, c - 1));
+[frontend\src\pages\Notifications.tsx:82] setErreur(e instanceof Error ? e.message : "Impossible de marquer cette notification comme lue.");
+[frontend\src\pages\Notifications.tsx:87] setErreur("");
+[frontend\src\pages\Notifications.tsx:90] setData((prev) => prev?.map((n) => ({ ...n, lue: true })) ?? null);
+[frontend\src\pages\Notifications.tsx:93] setErreur(e instanceof Error ? e.message : "Impossible de marquer toutes les notifications comme lues.");
+[frontend\src\pages\Notifications.tsx:98] setErreur("");
+[frontend\src\pages\Notifications.tsx:101] setData((prev) => prev?.filter((n) => n.id !== id) ?? null);
+[frontend\src\pages\Notifications.tsx:103] setErreur(e instanceof Error ? e.message : "Impossible de supprimer cette notification.");
+[frontend\src\pages\Notifications.tsx:111] <h1>Notifications {count > 0 && <span className="notif-badge-header">{count}</span>}</h1>
+[frontend\src\pages\Notifications.tsx:112] <p>Suivez toutes les activites qui vous concernent.</p>
+[frontend\src\pages\Notifications.tsx:116] <button className="pf-btn pf-btn-ghost" onClick={toutLire}>Tout marquer comme lu</button>
+[frontend\src\pages\Notifications.tsx:121] {erreur && <p role="alert" style={{ color: "var(--danger, #b42318)" }}>{erreur}</p>}
+[frontend\src\pages\Notifications.tsx:125] <button key={t.key} className={`notif-page-tab ${tab === t.key ? "active" : ""}`} onClick={() => setTab(t.key)}>
+[frontend\src\pages\Notifications.tsx:131] {data === null && !erreur && <p className="muted">Chargement...</p>}
+[frontend\src\pages\Notifications.tsx:133] {!erreur && filtered !== null && filtered.length === 0 && (
+[frontend\src\pages\Notifications.tsx:153] <button className="pf-btn" style={{ padding: ".3rem .6rem", fontSize: ".75rem" }} onClick={() => marquerLue(n.id)}>
+[frontend\src\pages\Notifications.tsx:157] <button className="notif-page-delete" onClick={() => supprimer(n.id)} title="Supprimer">×</button>
+[frontend\src\pages\OffreDetail.tsx:14] const [offre, setOffre] = useState<Offre | null>(null);
+[frontend\src\pages\OffreDetail.tsx:15] const [erreur, setErreur] = useState("");
+[frontend\src\pages\OffreDetail.tsx:16] const [message, setMessage] = useState("");
+[frontend\src\pages\OffreDetail.tsx:22] api<Offre>(`/offres/${id}`).then(setOffre).catch((e) => setErreur(e.message));
+[frontend\src\pages\OffreDetail.tsx:25] if (erreur) {
+[frontend\src\pages\OffreDetail.tsx:30] <div className="pf-alert pf-alert-error">{erreur}</div>
+[frontend\src\pages\OffreDetail.tsx:31] <Link to="/offres" className="pf-btn" style={{ marginTop: "1rem" }}>Retour aux offres</Link>
+[frontend\src\pages\OffreDetail.tsx:46] setErreur(""); setMessage(""); setEnvoi(true);
+[frontend\src\pages\OffreDetail.tsx:49] setMessage(t("cand.applySuccess"));
+[frontend\src\pages\OffreDetail.tsx:51] setErreur(e instanceof Error ? e.message : "Erreur");
+[frontend\src\pages\OffreDetail.tsx:59] const r = await api<{ favori: boolean }>(`/offres/${offre.id}/favori`, { method: "PUT" });
+[frontend\src\pages\OffreDetail.tsx:62] setErreur(e instanceof Error ? e.message : "Erreur");
+[frontend\src\pages\OffreDetail.tsx:74] title="Detail de l'offre"
+[frontend\src\pages\OffreDetail.tsx:75] subtitle={`Publiee par ${offre.organisme.nom}`}
+[frontend\src\pages\OffreDetail.tsx:77] backLabel="Toutes les offres"
+[frontend\src\pages\OffreDetail.tsx:96] <span><strong style={{ color: "var(--texte)" }}>Lieu :</strong> {offre.lieu}</span>
+[frontend\src\pages\OffreDetail.tsx:106] <h2 style={{ margin: 0 }}>Pourquoi cette offre vous correspond</h2>
+[frontend\src\pages\OffreDetail.tsx:118] <p style={{ margin: "0 0 .5rem", fontWeight: 700, color: "var(--texte-muet)" }}>A ameliorer pour ce poste :</p>
+[frontend\src\pages\OffreDetail.tsx:128] <h2>Description</h2>
+[frontend\src\pages\OffreDetail.tsx:133] {offre.competencesRecherchees?.length > 0 && (
+[frontend\src\pages\OffreDetail.tsx:137] {offre.competencesRecherchees.map((c) => <span key={c} className="pf-chip pf-chip-cyan">{c}</span>)}
+[frontend\src\pages\OffreDetail.tsx:154] placeholder={t("cand.coverLetter")}
+[frontend\src\pages\OffreDetail.tsx:156] onChange={(e) => setLettre(e.target.value)}
+[frontend\src\pages\OffreDetail.tsx:170] {message && <div className="pf-alert pf-alert-success">{message}</div>}
+[frontend\src\pages\OffreDetail.tsx:171] {erreur && <div className="pf-alert pf-alert-error">{erreur}</div>}
+[frontend\src\pages\Offres.tsx:19] const [offres, setOffres] = useState<Offre[] | null>(null);
+[frontend\src\pages\Offres.tsx:20] const [filieres, setFilieres] = useState<Filiere[]>([]);
+[frontend\src\pages\Offres.tsx:21] const [erreurOffres, setErreurOffres] = useState("");
+[frontend\src\pages\Offres.tsx:22] const [erreurFilieres, setErreurFilieres] = useState("");
+[frontend\src\pages\Offres.tsx:29] api<Filiere[]>("/filieres")
+[frontend\src\pages\Offres.tsx:30] .then(setFilieres)
+[frontend\src\pages\Offres.tsx:31] .catch((error) => {
+[frontend\src\pages\Offres.tsx:32] setErreurFilieres(error instanceof Error ? error.message : "Impossible de charger les filieres.");
+[frontend\src\pages\Offres.tsx:44] setErreurOffres("");
+[frontend\src\pages\Offres.tsx:46] const resultat = await api<Offre[]>(`/offres?${p.toString()}`);
+[frontend\src\pages\Offres.tsx:48] } catch (error) {
+[frontend\src\pages\Offres.tsx:49] setErreurOffres(error instanceof Error ? error.message : "Impossible de charger les offres.");
+[frontend\src\pages\Offres.tsx:66] setErreurOffres("");
+[frontend\src\pages\Offres.tsx:68] const resultat = await api<Offre[]>("/offres");
+[frontend\src\pages\Offres.tsx:70] } catch (error) {
+[frontend\src\pages\Offres.tsx:71] setErreurOffres(error instanceof Error ? error.message : "Impossible de charger les offres.");
+[frontend\src\pages\Offres.tsx:81] title={t("nav.offers")}
+[frontend\src\pages\Offres.tsx:82] subtitle="Trouvez l'opportunite qui correspond a votre parcours"
+[frontend\src\pages\Offres.tsx:84] backLabel="Accueil"
+[frontend\src\pages\Offres.tsx:90] <input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Mot-cle, titre..." />
+[frontend\src\pages\Offres.tsx:94] <input value={ville} onChange={(e) => setVille(e.target.value)} placeholder="Antananarivo..." />
+[frontend\src\pages\Offres.tsx:98] <select value={typeContrat} onChange={(e) => setTypeContrat(e.target.value)}>
+[frontend\src\pages\Offres.tsx:107] <select value={filiereId} onChange={(e) => setFiliereId(e.target.value)}>
+[frontend\src\pages\Offres.tsx:109] {filieres.map((f) => <option key={f.id} value={f.id}>{f.code} - {f.intitule}</option>)}
+[frontend\src\pages\Offres.tsx:117] {erreurFilieres && <p role="alert" className="pf-error">{erreurFilieres}</p>}
+[frontend\src\pages\Offres.tsx:119] {erreurOffres && (
+[frontend\src\pages\Offres.tsx:120] <div role="alert" className="pf-error">
+[frontend\src\pages\Offres.tsx:121] <p>{erreurOffres}</p>
+[frontend\src\pages\Offres.tsx:122] <button type="button" className="pf-btn pf-btn-ghost" onClick={() => void charger()}>
+[frontend\src\pages\Offres.tsx:128] {offres === null && !erreurOffres && (
+[frontend\src\pages\Offres.tsx:137] <h3>Aucune offre ne correspond</h3>
+[frontend\src\pages\Offres.tsx:138] <p>Essayez d'elargir vos criteres de recherche.</p>
+[frontend\src\pages\Offres.tsx:139] <button className="pf-btn pf-btn-ghost" onClick={reinit}>Reinitialiser les filtres</button>
+[frontend\src\pages\Offres.tsx:146] <strong style={{ color: "var(--fusion-cyan)" }}>{offres.length}</strong> offre{offres.length > 1 ? "s" : ""} disponible{offres.length > 1 ? "s" : ""}
+[frontend\src\pages\Offres.tsx:166] <span className="pf-arrow">Voir &rarr;</span>
+[frontend\src\pages\Register.tsx:11] const [role, setRole] = useState<"CANDIDAT" | "RECRUTEUR">("CANDIDAT");
+[frontend\src\pages\Register.tsx:22] const [erreur, setErreur] = useState("");
+[frontend\src\pages\Register.tsx:27] setErreur("");
+[frontend\src\pages\Register.tsx:51] setErreur(err instanceof Error ? err.message : "Inscription impossible");
+[frontend\src\pages\Register.tsx:61] <Link to="/" className="muted small">&larr; {t("nav.home")}</Link>
+[frontend\src\pages\Register.tsx:75] <h3 style={{ margin: 0, fontSize: "1rem" }}>Informations académiques</h3>
+[frontend\src\pages\Register.tsx:79] <input maxLength={150} value={etablissement} onChange={(e) => setEtablissement(e.target.value)} placeholder="Ex: INSI, Université d'Antananarivo..." required />
+[frontend\src\pages\Register.tsx:84] <input maxLength={100} value={niveauEtudes} onChange={(e) => setNiveauEtudes(e.target.value)} placeholder="Ex: Licence 3, Master 1..." required />
+[frontend\src\pages\Register.tsx:89] <input type="number" min="1" step="1" value={filiereId} onChange={(e) => setFiliereId(e.target.value)} placeholder="ID de la filière (ex: 1)" required />
+[frontend\src\pages\Register.tsx:96] <input type="radio" id="r-cand" checked={role === "CANDIDAT"} onChange={() => setRole("CANDIDAT")} />
+[frontend\src\pages\Register.tsx:100] <input type="radio" id="r-recr" checked={role === "RECRUTEUR"} onChange={() => setRole("RECRUTEUR")} />
+[frontend\src\pages\Register.tsx:105] <input id="nom" required maxLength={100} value={nom} onChange={(e) => setNom(e.target.value)} />
+[frontend\src\pages\Register.tsx:108] <input id="email" type="email" required maxLength={254} value={email} onChange={(e) => setEmail(e.target.value)} />
+[frontend\src\pages\Register.tsx:111] <input id="mdp" type="password" minLength={8} maxLength={128} required value={motDePasse} onChange={(e) => setMotDePasse(e.target.value)} />
+[frontend\src\pages\Register.tsx:116] <input id="org-nom" required value={orgNom} onChange={(e) => setOrgNom(e.target.value)} />
+[frontend\src\pages\Register.tsx:118] <select id="org-type" value={orgType} onChange={(e) => setOrgType(e.target.value)}>
+[frontend\src\pages\Register.tsx:119] <option value="MINISTERE">Ministere</option>
+[frontend\src\pages\Register.tsx:120] <option value="ADMINISTRATION">Administration publique</option>
+[frontend\src\pages\Register.tsx:121] <option value="ENTREPRISE_PRIVEE">Entreprise privee</option>
+[frontend\src\pages\Register.tsx:122] <option value="ONG">ONG / association</option>
+[frontend\src\pages\Register.tsx:123] <option value="AUTRE">Autre</option>
+[frontend\src\pages\Register.tsx:126] <input id="org-ville" value={orgVille} onChange={(e) => setOrgVille(e.target.value)} />
+[frontend\src\pages\Register.tsx:128] <textarea id="org-desc" rows={2} value={orgDescription} onChange={(e) => setOrgDescription(e.target.value)} />
+[frontend\src\pages\Register.tsx:132] {erreur && <p className="error" role="alert">{erreur}</p>}
+[frontend\src\pages\candidat\Accueil.tsx:19] const [data, setData] = useState<DashboardData | null>(null);
+[frontend\src\pages\candidat\Accueil.tsx:20] const [erreur, setErreur] = useState("");
+[frontend\src\pages\candidat\Accueil.tsx:23] setErreur("");
+[frontend\src\pages\candidat\Accueil.tsx:24] api<DashboardData>("/candidat/dashboard")
+[frontend\src\pages\candidat\Accueil.tsx:26] .catch((e) => setErreur(e instanceof Error ? e.message : "Impossible de charger votre espace."));
+[frontend\src\pages\candidat\Accueil.tsx:33] if (!data && erreur) return (
+[frontend\src\pages\candidat\Accueil.tsx:35] <h3>Impossible de charger votre espace</h3>
+[frontend\src\pages\candidat\Accueil.tsx:36] <p>{erreur}</p>
+[frontend\src\pages\candidat\Accueil.tsx:37] <button className="pf-btn pf-btn-primary" onClick={charger}>Réessayer</button>
+[frontend\src\pages\candidat\Accueil.tsx:41] if (!data) return <p className="muted">Chargement de votre espace...</p>;
+[frontend\src\pages\candidat\Accueil.tsx:45] [p.niveauEtudes, p.etablissement, p.filiereId, p.competences?.length > 0, p.experience, p.aCv].filter(Boolean).length / 6 * 100
+[frontend\src\pages\candidat\Accueil.tsx:54] <h1>Bonjour {user?.nom?.split(" ")[0]} 👋</h1>
+[frontend\src\pages\candidat\Accueil.tsx:55] <p>Bienvenue dans votre espace diplômé. Suivez vos candidatures et découvrez les opportunités.</p>
+[frontend\src\pages\candidat\Accueil.tsx:57] <Link to="/candidat/profil" className="pf-btn pf-btn-primary">Compléter mon profil ({Math.round(completion)}%)</Link>
+[frontend\src\pages\candidat\Accueil.tsx:58] <Link to="/offres" className="pf-btn pf-btn-ghost">Explorer les offres</Link>
+[frontend\src\pages\candidat\Accueil.tsx:65] <h3 style={{ display: "flex", alignItems: "center", gap: ".5rem" }}>🎓 Ma promotion</h3>
+[frontend\src\pages\candidat\Accueil.tsx:66] <p style={{ fontSize: "1.2rem", fontWeight: "bold", margin: ".5rem 0" }}>Promotion {data.promotion.anneeSortie}</p>
+[frontend\src\pages\candidat\Accueil.tsx:73] <h2 style={{ margin: 0 }}>Offres pour vous</h2>
+[frontend\src\pages\candidat\Accueil.tsx:74] <Link to="/offres" style={{ color: "var(--fusion-cyan)", fontSize: ".9rem" }}>Tout voir →</Link>
+[frontend\src\pages\candidat\Accueil.tsx:77] <p className="muted">Aucune offre recommandée pour le moment.</p>
+[frontend\src\pages\candidat\Accueil.tsx:99] <h3 style={{ marginBottom: "1rem" }}>📢 Actualités</h3>
+[frontend\src\pages\candidat\Accueil.tsx:101] <p className="muted" style={{ fontSize: ".9rem" }}>Aucune actualité pour le moment.</p>
+[frontend\src\pages\candidat\Accueil.tsx:117] <h3 style={{ marginBottom: "1rem" }}>📋 Mes candidatures</h3>
+[frontend\src\pages\candidat\Accueil.tsx:119] <p className="muted" style={{ fontSize: ".9rem" }}>Vous n avez pas encore postulé.</p>
+[frontend\src\pages\candidat\Accueil.tsx:133] <Link to="/candidat/candidatures" className="pf-btn pf-btn-ghost" style={{ width: "100%", marginTop: "1rem", fontSize: ".85rem" }}>Tout voir</Link>
+[frontend\src\pages\candidat\Alertes.tsx:10] const [alertes, setAlertes] = useState<Alerte[] | null>(null);
+[frontend\src\pages\candidat\Alertes.tsx:11] const [filieres, setFilieres] = useState<Filiere[]>([]);
+[frontend\src\pages\candidat\Alertes.tsx:19] const [erreurChargement, setErreurChargement] = useState("");
+[frontend\src\pages\candidat\Alertes.tsx:20] const [erreurFilieres, setErreurFilieres] = useState("");
+[frontend\src\pages\candidat\Alertes.tsx:21] const [erreurAction, setErreurAction] = useState("");
+[frontend\src\pages\candidat\Alertes.tsx:25] setErreurChargement("");
+[frontend\src\pages\candidat\Alertes.tsx:27] const result = await api<Alerte[]>("/alertes");
+[frontend\src\pages\candidat\Alertes.tsx:30] setErreurChargement(e instanceof Error ? e.message : "Impossible de charger vos alertes.");
+[frontend\src\pages\candidat\Alertes.tsx:37] const chargerFilieres = async () => {
+[frontend\src\pages\candidat\Alertes.tsx:39] const result = await api<Filiere[]>("/filieres");
+[frontend\src\pages\candidat\Alertes.tsx:40] setFilieres(result);
+[frontend\src\pages\candidat\Alertes.tsx:42] setErreurFilieres(e instanceof Error ? e.message : "Impossible de charger les filières.");
+[frontend\src\pages\candidat\Alertes.tsx:46] void chargerFilieres();
+[frontend\src\pages\candidat\Alertes.tsx:67] setErreurAction(e instanceof Error ? e.message : "Impossible de créer cette alerte.");
+[frontend\src\pages\candidat\Alertes.tsx:74] setErreurAction("");
+[frontend\src\pages\candidat\Alertes.tsx:79] setErreurAction(e instanceof Error ? e.message : "Impossible de modifier cette alerte.");
+[frontend\src\pages\candidat\Alertes.tsx:85] setErreurAction("");
+[frontend\src\pages\candidat\Alertes.tsx:90] setErreurAction(e instanceof Error ? e.message : "Impossible de supprimer cette alerte.");
+[frontend\src\pages\candidat\Alertes.tsx:94] const actives = alertes ? alertes.filter((a) => a.active).length : 0;
+[frontend\src\pages\candidat\Alertes.tsx:100] <h1>Mes alertes d’offres</h1>
+[frontend\src\pages\candidat\Alertes.tsx:101] <p>Recevez une notification dès qu’une offre correspond à vos critères.</p>
+[frontend\src\pages\candidat\Alertes.tsx:104] <button className="pf-btn pf-btn-primary" onClick={() => setOpen(true)}>+ Créer une alerte</button>
+[frontend\src\pages\candidat\Alertes.tsx:108] {erreurChargement && (
+[frontend\src\pages\candidat\Alertes.tsx:110] <h3>Impossible de charger vos alertes</h3>
+[frontend\src\pages\candidat\Alertes.tsx:111] <p>{erreurChargement}</p>
+[frontend\src\pages\candidat\Alertes.tsx:112] <button className="pf-btn pf-btn-primary" onClick={() => void charger()}>
+[frontend\src\pages\candidat\Alertes.tsx:117] {erreurAction && <p className="pf-error" role="alert">{erreurAction}</p>}
+[frontend\src\pages\candidat\Alertes.tsx:118] {alertes === null && !erreurChargement && <p className="muted">Chargement…</p>}
+[frontend\src\pages\candidat\Alertes.tsx:120] {alertes !== null && !erreurChargement && alertes.length === 0 && (
+[frontend\src\pages\candidat\Alertes.tsx:123] <h3>Aucune alerte</h3>
+[frontend\src\pages\candidat\Alertes.tsx:124] <p>Créez votre première alerte pour être notifié des offres qui vous correspondent.</p>
+[frontend\src\pages\candidat\Alertes.tsx:128] {alertes !== null && !erreurChargement && alertes.length > 0 && (
+[frontend\src\pages\candidat\Alertes.tsx:141] <input type="checkbox" checked={a.active} onChange={() => toggle(a.id, a.active)} />
+[frontend\src\pages\candidat\Alertes.tsx:152] <button className="pf-btn pf-btn-ghost" style={{ padding: ".35rem .75rem", fontSize: ".8rem" }} onClick={() => supprimer(a.id)}>
+[frontend\src\pages\candidat\Alertes.tsx:162] <div style={{ position: "fixed", inset: 0, background: "#00000088", zIndex: 100, display: "grid", placeItems: "center", padding: "1rem" }} onClick={() => setOpen(false)}>
+[frontend\src\pages\candidat\Alertes.tsx:163] <div className="card" style={{ maxWidth: 520, width: "100%", maxHeight: "90vh", overflowY: "auto" }} onClick={(e) => e.stopPropagation()}>
+[frontend\src\pages\candidat\Alertes.tsx:164] <h2 style={{ marginTop: 0 }}>Créer une alerte</h2>
+[frontend\src\pages\candidat\Alertes.tsx:168] <input required value={nom} onChange={(e) => setNom(e.target.value)} placeholder="Ex. : Offres en informatique" />
+[frontend\src\pages\candidat\Alertes.tsx:170] {erreurFilieres && <p className="pf-error" role="alert">{erreurFilieres}</p>}
+[frontend\src\pages\candidat\Alertes.tsx:173] <select value={filiereId} onChange={(e) => setFiliereId(e.target.value)}>
+[frontend\src\pages\candidat\Alertes.tsx:174] <option value="">Toutes</option>
+[frontend\src\pages\candidat\Alertes.tsx:175] {filieres.map((f) => <option key={f.id} value={f.id}>{f.code} - {f.intitule}</option>)}
+[frontend\src\pages\candidat\Alertes.tsx:180] <select value={typeContrat} onChange={(e) => setTypeContrat(e.target.value)}>
+[frontend\src\pages\candidat\Alertes.tsx:181] <option value="">Tous</option>
+[frontend\src\pages\candidat\Alertes.tsx:187] <input value={ville} onChange={(e) => setVille(e.target.value)} placeholder="Ex. : Antananarivo" />
+[frontend\src\pages\candidat\Alertes.tsx:191] <input value={motsCles} onChange={(e) => setMotsCles(e.target.value)} placeholder="Ex. : React, data" />
+[frontend\src\pages\candidat\Alertes.tsx:194] <button type="button" className="pf-btn pf-btn-ghost" onClick={() => setOpen(false)}>Annuler</button>
+[frontend\src\pages\candidat\CandidatureDetail.tsx:35] const [data, setData] = useState<Detail | null>(null);
+[frontend\src\pages\candidat\CandidatureDetail.tsx:36] const [erreur, setErreur] = useState("");
+[frontend\src\pages\candidat\CandidatureDetail.tsx:45] api<Detail>(`/candidatures/${id}`)
+[frontend\src\pages\candidat\CandidatureDetail.tsx:47] .catch((e) => setErreur(e.message));
+[frontend\src\pages\candidat\CandidatureDetail.tsx:60] alert(e instanceof Error ? e.message : "Une erreur est survenue.");
+[frontend\src\pages\candidat\CandidatureDetail.tsx:66] if (erreur) return (
+[frontend\src\pages\candidat\CandidatureDetail.tsx:68] <Link to={retourTo} className="pf-back"><span className="pf-back-icon">&larr;</span> Retour</Link>
+[frontend\src\pages\candidat\CandidatureDetail.tsx:69] <div className="pf-alert pf-alert-error">{erreur}</div>
+[frontend\src\pages\candidat\CandidatureDetail.tsx:73] if (!data) return <p className="muted">Chargement…</p>;
+[frontend\src\pages\candidat\CandidatureDetail.tsx:77] <Link to={retourTo} className="pf-back"><span className="pf-back-icon">&larr;</span> Retour aux candidatures</Link>
+[frontend\src\pages\candidat\CandidatureDetail.tsx:90] <span><strong>Envoyée le :</strong> {new Date(data.dateEnvoi).toLocaleDateString("fr-FR")}</span>
+[frontend\src\pages\candidat\CandidatureDetail.tsx:96] <h3>Diplômé</h3>
+[frontend\src\pages\candidat\CandidatureDetail.tsx:99] <Link to={`/recruteur/candidat/${data.candidat.id}`} className="pf-btn" style={{ marginTop: "1rem" }}>Voir le profil complet</Link>
+[frontend\src\pages\candidat\CandidatureDetail.tsx:104] <h3>Lettre de motivation</h3>
+[frontend\src\pages\candidat\CandidatureDetail.tsx:105] {data.lettre ? <div className="cand-lettre">{data.lettre}</div> : <p className="muted">Aucune lettre fournie.</p>}
+[frontend\src\pages\candidat\CandidatureDetail.tsx:109] <h3>Historique</h3>
+[frontend\src\pages\candidat\CandidatureDetail.tsx:118] <div className="cand-timeline-v-author">Par {h.auteur.nom}</div>
+[frontend\src\pages\candidat\CandidatureDetail.tsx:128] <h3>Prendre une décision</h3>
+[frontend\src\pages\candidat\CandidatureDetail.tsx:130] <select value={statut} onChange={(e) => setStatut(e.target.value)} style={{ padding: ".6rem", borderRadius: "8px", border: "1px solid var(--bord)", background: "var(--surface-2)" }}>
+[frontend\src\pages\candidat\CandidatureDetail.tsx:131] <option value="ENVOYEE">Envoyée</option>
+[frontend\src\pages\candidat\CandidatureDetail.tsx:132] <option value="VUE">Consultée</option>
+[frontend\src\pages\candidat\CandidatureDetail.tsx:133] <option value="ACCEPTEE">Acceptée</option>
+[frontend\src\pages\candidat\CandidatureDetail.tsx:134] <option value="REFUSEE">Refusée</option>
+[frontend\src\pages\candidat\CandidatureDetail.tsx:136] <textarea placeholder="Commentaire (facultatif)…" rows={3} value={commentaire} onChange={(e) => setCommentaire(e.target.value)} style={{ padding: ".6rem", borderRadius: "8px", border: "1px solid var(--bord)", background: "var(--surface-2)", fontFamily: "inherit" }} />
+[frontend\src\pages\candidat\Favoris.tsx:26] const [favoris, setFavoris] = useState<FavoriItem[] | null>(null);
+[frontend\src\pages\candidat\Favoris.tsx:27] const [enCours, setEnCours] = useState<number | null>(null);
+[frontend\src\pages\candidat\Favoris.tsx:28] const [erreur, setErreur] = useState("");
+[frontend\src\pages\candidat\Favoris.tsx:29] const [erreurAction, setErreurAction] = useState("");
+[frontend\src\pages\candidat\Favoris.tsx:33] setErreur("");
+[frontend\src\pages\candidat\Favoris.tsx:35] const result = await api<FavoriItem[]>("/mes-favoris");
+[frontend\src\pages\candidat\Favoris.tsx:38] setErreur(e instanceof Error ? e.message : "Impossible de charger vos favoris.");
+[frontend\src\pages\candidat\Favoris.tsx:52] setErreurAction(e instanceof Error ? e.message : "Impossible de retirer ce favori.");
+[frontend\src\pages\candidat\Favoris.tsx:62] <h1>Mes favoris</h1>
+[frontend\src\pages\candidat\Favoris.tsx:63] <p>Les offres que vous avez sauvegardées pour les consulter plus tard.</p>
+[frontend\src\pages\candidat\Favoris.tsx:67] {erreur && (
+[frontend\src\pages\candidat\Favoris.tsx:69] <h3>Impossible de charger vos favoris</h3>
+[frontend\src\pages\candidat\Favoris.tsx:70] <p>{erreur}</p>
+[frontend\src\pages\candidat\Favoris.tsx:71] <button className="pf-btn pf-btn-primary" onClick={() => void charger()}>
+[frontend\src\pages\candidat\Favoris.tsx:76] {erreurAction && (
+[frontend\src\pages\candidat\Favoris.tsx:77] <p role="alert" className="pf-error">{erreurAction}</p>
+[frontend\src\pages\candidat\Favoris.tsx:79] {favoris === null && !erreur && <p className="muted">{t("common.loading")}</p>}
+[frontend\src\pages\candidat\Favoris.tsx:80] {favoris !== null && !erreur && favoris.length === 0 && (
+[frontend\src\pages\candidat\Favoris.tsx:83] <h3>Aucun favori pour le moment</h3>
+[frontend\src\pages\candidat\Favoris.tsx:84] <p>Cliquez sur l’étoile d’une offre pour l’ajouter à vos favoris.</p>
+[frontend\src\pages\candidat\Favoris.tsx:85] <Link to="/offres" className="pf-btn pf-btn-primary">Explorer les offres</Link>
+[frontend\src\pages\candidat\Favoris.tsx:88] {favoris !== null && !erreur && favoris.length > 0 && (
+[frontend\src\pages\candidat\Favoris.tsx:91] <strong style={{ color: "var(--fusion-cyan)" }}>{favoris.length}</strong> offre{favoris.length > 1 ? "s" : ""} dans vos favoris
+[frontend\src\pages\candidat\Favoris.tsx:118] onClick={() => retirer(f.offre.id)}
+[frontend\src\pages\candidat\Parametres.tsx:10] { v: "fr", l: "Francais" },
+[frontend\src\pages\candidat\Parametres.tsx:16] export default function CandidatParametres() {
+[frontend\src\pages\candidat\Parametres.tsx:17] const [data, setData] = useState<ProfilMoi | null>(null);
+[frontend\src\pages\candidat\Parametres.tsx:20] const [message, setMessage] = useState("");
+[frontend\src\pages\candidat\Parametres.tsx:21] const [erreur, setErreur] = useState("");
+[frontend\src\pages\candidat\Parametres.tsx:25] api<ProfilMoi>("/profils/moi").then((d) => {
+[frontend\src\pages\candidat\Parametres.tsx:29] }).catch((e) => setErreur(e.message));
+[frontend\src\pages\candidat\Parametres.tsx:34] setMessage(""); setErreur(""); setSaving(true);
+[frontend\src\pages\candidat\Parametres.tsx:36] await api("/profils/moi/preferences", { method: "PUT", body: { langue, couleurAccent: couleur } });
+[frontend\src\pages\candidat\Parametres.tsx:37] setMessage("Preferences enregistrees avec succes");
+[frontend\src\pages\candidat\Parametres.tsx:39] setErreur(e instanceof Error ? e.message : "Erreur");
+[frontend\src\pages\candidat\Parametres.tsx:45] if (!data && !erreur) return <p className="muted">Chargement...</p>;
+[frontend\src\pages\candidat\Parametres.tsx:51] <h1>Parametres</h1>
+[frontend\src\pages\candidat\Parametres.tsx:52] <p>Personnalisez votre experience sur la plateforme.</p>
+[frontend\src\pages\candidat\Parametres.tsx:56] {erreur && <div className="pf-alert pf-alert-error" style={{ marginBottom: "1rem" }}>{erreur}</div>}
+[frontend\src\pages\candidat\Parametres.tsx:60] <h3>Langue de l interface</h3>
+[frontend\src\pages\candidat\Parametres.tsx:67] onClick={() => setLangue(l.v)}
+[frontend\src\pages\candidat\Parametres.tsx:76] <h3>Couleur d accent</h3>
+[frontend\src\pages\candidat\Parametres.tsx:86] onClick={() => setCouleur(c)}
+[frontend\src\pages\candidat\Parametres.tsx:87] aria-label={`Couleur ${c}`}
+[frontend\src\pages\candidat\Parametres.tsx:88] title={c}
+[frontend\src\pages\candidat\Parametres.tsx:95] <h3>Informations personnelles</h3>
+[frontend\src\pages\candidat\Parametres.tsx:98] <p style={{ margin: 0, marginBottom: ".5rem" }}><strong>Nom :</strong> {data.utilisateur.nom}</p>
+[frontend\src\pages\candidat\Parametres.tsx:99] <p style={{ margin: 0 }}><strong>Email :</strong> {data.utilisateur.email}</p>
+[frontend\src\pages\candidat\Parametres.tsx:104] {message && <div className="pf-alert pf-alert-success">{message}</div>}
+[frontend\src\pages\candidat\Parametres.tsx:108] {saving ? "Enregistrement..." : "Enregistrer les preferences"}
+[frontend\src\pages\candidat\Profil.tsx:2] import { api, apiBlob, telechargerBlob } from "../../api";
+[frontend\src\pages\candidat\Profil.tsx:13] diplomes: string[];
+[frontend\src\pages\candidat\Profil.tsx:14] competences: string[];
+[frontend\src\pages\candidat\Profil.tsx:29] const [data, setData] = useState<ProfilMoi | null>(null);
+[frontend\src\pages\candidat\Profil.tsx:30] const [filieres, setFilieres] = useState<Filiere[]>([]);
+[frontend\src\pages\candidat\Profil.tsx:31] const [erreurFilieres, setErreurFilieres] = useState("");
+[frontend\src\pages\candidat\Profil.tsx:36] diplomes: "",
+[frontend\src\pages\candidat\Profil.tsx:37] competences: "",
+[frontend\src\pages\candidat\Profil.tsx:40] const [message, setMessage] = useState("");
+[frontend\src\pages\candidat\Profil.tsx:41] const [erreur, setErreur] = useState("");
+[frontend\src\pages\candidat\Profil.tsx:43] const [cvFile, setCvFile] = useState<File | null>(null);
+[frontend\src\pages\candidat\Profil.tsx:46] const [cvMessage, setCvMessage] = useState("");
+[frontend\src\pages\candidat\Profil.tsx:48] const fileInputRef = useRef<HTMLInputElement>(null);
+[frontend\src\pages\candidat\Profil.tsx:51] setErreur("");
+[frontend\src\pages\candidat\Profil.tsx:53] const d = await api<ProfilMoi>("/profils/moi");
+[frontend\src\pages\candidat\Profil.tsx:60] diplomes: d.profil.diplomes.join(", "),
+[frontend\src\pages\candidat\Profil.tsx:61] competences: d.profil.competences.join(", "),
+[frontend\src\pages\candidat\Profil.tsx:66] setErreur(e instanceof Error ? e.message : "Impossible de charger le profil.");
+[frontend\src\pages\candidat\Profil.tsx:72] api<Filiere[]>("/filieres")
+[frontend\src\pages\candidat\Profil.tsx:73] .then(setFilieres)
+[frontend\src\pages\candidat\Profil.tsx:75] setErreurFilieres(e instanceof Error ? e.message : "Impossible de charger les filieres.");
+[frontend\src\pages\candidat\Profil.tsx:81] setMessage(""); setErreur(""); setSaving(true);
+[frontend\src\pages\candidat\Profil.tsx:89] diplomes: form.diplomes.split(",").map((s) => s.trim()).filter(Boolean),
+[frontend\src\pages\candidat\Profil.tsx:90] competences: form.competences.split(",").map((s) => s.trim()).filter(Boolean),
+[frontend\src\pages\candidat\Profil.tsx:94] setMessage("Profil enregistre avec succes");
+[frontend\src\pages\candidat\Profil.tsx:97] setErreur(e instanceof Error ? e.message : "Erreur");
+[frontend\src\pages\candidat\Profil.tsx:105] setCvMessage("Fichier trop volumineux (max 10 Mo)");
+[frontend\src\pages\candidat\Profil.tsx:109] setCvMessage("Seuls les fichiers PDF sont acceptes");
+[frontend\src\pages\candidat\Profil.tsx:113] setCvMessage("");
+[frontend\src\pages\candidat\Profil.tsx:115] const contenu = await new Promise<string>((resolve, reject) => {
+[frontend\src\pages\candidat\Profil.tsx:119] reject(new Error("Lecture du fichier impossible"));
+[frontend\src\pages\candidat\Profil.tsx:124] reader.onerror = () => reject(new Error("Lecture du fichier impossible"));
+[frontend\src\pages\candidat\Profil.tsx:132] setCvMessage(`CV "${file.name}" envoye avec succes`);
+[frontend\src\pages\candidat\Profil.tsx:137] setCvMessage(e instanceof Error ? e.message : "Erreur upload");
+[frontend\src\pages\candidat\Profil.tsx:143] const telechargerMonCv = async () => {
+[frontend\src\pages\candidat\Profil.tsx:145] setCvMessage("");
+[frontend\src\pages\candidat\Profil.tsx:148] telechargerBlob(blob, data?.profil?.cvNom || "CV.pdf");
+[frontend\src\pages\candidat\Profil.tsx:150] setCvMessage(e instanceof Error ? e.message : "Erreur de telechargement");
+[frontend\src\pages\candidat\Profil.tsx:173] if (!data && !erreur) return <p className="muted">Chargement...</p>;
+[frontend\src\pages\candidat\Profil.tsx:175] if (!data && erreur) {
+[frontend\src\pages\candidat\Profil.tsx:177] <div className="pf-alert pf-alert-error" role="alert">
+[frontend\src\pages\candidat\Profil.tsx:178] <p>{erreur}</p>
+[frontend\src\pages\candidat\Profil.tsx:179] <button type="button" className="pf-btn" onClick={() => void charger()}>
+[frontend\src\pages\candidat\Profil.tsx:190] <h1>Mon profil</h1>
+[frontend\src\pages\candidat\Profil.tsx:191] <p>Renseignez vos informations pour ameliorer vos recommandations.</p>
+[frontend\src\pages\candidat\Profil.tsx:195] {erreur && <div className="pf-alert pf-alert-error" role="alert" style={{ marginBottom: "1rem" }}>{erreur}</div>}
+[frontend\src\pages\candidat\Profil.tsx:196] {erreurFilieres && <div className="pf-alert pf-alert-error" role="alert" style={{ marginBottom: "1rem" }}>{erreurFilieres}</div>}
+[frontend\src\pages\candidat\Profil.tsx:200] <h3>Mon CV</h3>
+[frontend\src\pages\candidat\Profil.tsx:206] <div className="cand-cv-file-size">CV uploade</div>
+[frontend\src\pages\candidat\Profil.tsx:213] onClick={telechargerMonCv}
+[frontend\src\pages\candidat\Profil.tsx:216] {cvDownloading ? "Telechargement..." : "Telecharger"}
+[frontend\src\pages\candidat\Profil.tsx:222] onClick={() => fileInputRef.current?.click()}
+[frontend\src\pages\candidat\Profil.tsx:231] onClick={() => fileInputRef.current?.click()}
+[frontend\src\pages\candidat\Profil.tsx:233] onDragLeave={() => setDragOver(false)}
+[frontend\src\pages\candidat\Profil.tsx:240] <div className="cand-cv-hint">PDF uniquement - max 10 Mo</div>
+[frontend\src\pages\candidat\Profil.tsx:250] {cvMessage && (
+[frontend\src\pages\candidat\Profil.tsx:251] <div className={`pf-alert ${cvMessage.includes("succes") ? "pf-alert-success" : "pf-alert-error"}`} style={{ marginTop: ".75rem" }}>
+[frontend\src\pages\candidat\Profil.tsx:252] {cvMessage}
+[frontend\src\pages\candidat\Profil.tsx:260] <h3>Formation</h3>
+[frontend\src\pages\candidat\Profil.tsx:265] onChange={(e) => setForm({ ...form, niveauEtudes: e.target.value })}
+[frontend\src\pages\candidat\Profil.tsx:266] placeholder="Licence 3, Master 1..."
+[frontend\src\pages\candidat\Profil.tsx:271] <select value={form.filiereId} onChange={(e) => setForm({ ...form, filiereId: e.target.value })}>
+[frontend\src\pages\candidat\Profil.tsx:273] {filieres.map((f) => (
+[frontend\src\pages\candidat\Profil.tsx:282] onChange={(e) => setForm({ ...form, etablissement: e.target.value })}
+[frontend\src\pages\candidat\Profil.tsx:283] placeholder="INSI, Universite d Antananarivo..."
+[frontend\src\pages\candidat\Profil.tsx:287] Diplomes (separes par virgule)
+[frontend\src\pages\candidat\Profil.tsx:289] value={form.diplomes}
+[frontend\src\pages\candidat\Profil.tsx:290] onChange={(e) => setForm({ ...form, diplomes: e.target.value })}
+[frontend\src\pages\candidat\Profil.tsx:291] placeholder="Licence Informatique 2025, Baccalaureat 2022"
+[frontend\src\pages\candidat\Profil.tsx:297] <h3>Competences et experience</h3>
+[frontend\src\pages\candidat\Profil.tsx:299] Competences (separes par virgule)
+[frontend\src\pages\candidat\Profil.tsx:301] value={form.competences}
+[frontend\src\pages\candidat\Profil.tsx:302] onChange={(e) => setForm({ ...form, competences: e.target.value })}
+[frontend\src\pages\candidat\Profil.tsx:303] placeholder="React, Node.js, PostgreSQL, Git"
+[frontend\src\pages\candidat\Profil.tsx:311] onChange={(e) => setForm({ ...form, experience: e.target.value })}
+[frontend\src\pages\candidat\Profil.tsx:312] placeholder="Stages, projets, emplois precedents..."
+[frontend\src\pages\candidat\Profil.tsx:317] {message && <div className="pf-alert pf-alert-success">{message}</div>}
+[frontend\src\pages\candidat\Suivi.tsx:41] const [all, setAll] = useState<Candidature[] | null>(null);
+[frontend\src\pages\candidat\Suivi.tsx:43] const [erreur, setErreur] = useState("");
+[frontend\src\pages\candidat\Suivi.tsx:47] setErreur("");
+[frontend\src\pages\candidat\Suivi.tsx:49] const result = await api<Candidature[]>("/mes-candidatures");
+[frontend\src\pages\candidat\Suivi.tsx:52] setErreur(err instanceof Error ? err.message : "Impossible de charger vos candidatures.");
+[frontend\src\pages\candidat\Suivi.tsx:63] return all.filter((c) => c.statut === filtre);
+[frontend\src\pages\candidat\Suivi.tsx:70] envoyees: all.filter((c) => c.statut === "ENVOYEE").length,
+[frontend\src\pages\candidat\Suivi.tsx:71] vues: all.filter((c) => c.statut === "VUE").length,
+[frontend\src\pages\candidat\Suivi.tsx:72] acceptees: all.filter((c) => c.statut === "ACCEPTEE").length,
+[frontend\src\pages\candidat\Suivi.tsx:73] refusees: all.filter((c) => c.statut === "REFUSEE").length,
+[frontend\src\pages\candidat\Suivi.tsx:81] <h1>Mes candidatures</h1>
+[frontend\src\pages\candidat\Suivi.tsx:82] <p>Suivez l evolution de vos candidatures envoyees.</p>
+[frontend\src\pages\candidat\Suivi.tsx:88] <div className="cand-stat"><div className="cand-stat-label">Total</div><div className="cand-stat-value">{stats.total}</div></div>
+[frontend\src\pages\candidat\Suivi.tsx:89] <div className="cand-stat"><div className="cand-stat-label">En attente</div><div className="cand-stat-value">{stats.envoyees + stats.vues}</div></div>
+[frontend\src\pages\candidat\Suivi.tsx:90] <div className="cand-stat"><div className="cand-stat-label">Acceptees</div><div className="cand-stat-value" style={{ color: "#34d399" }}>{stats.acceptees}</div></div>
+[frontend\src\pages\candidat\Suivi.tsx:91] <div className="cand-stat"><div className="cand-stat-label">Refusees</div><div className="cand-stat-value" style={{ color: "#fb7185" }}>{stats.refusees}</div></div>
+[frontend\src\pages\candidat\Suivi.tsx:97] <button key={s.key} className={`cand-tab ${filtre === s.key ? "active" : ""}`} onClick={() => setFiltre(s.key)}>
+[frontend\src\pages\candidat\Suivi.tsx:103] {erreur && (
+[frontend\src\pages\candidat\Suivi.tsx:105] <h3>Impossible de charger vos candidatures</h3>
+[frontend\src\pages\candidat\Suivi.tsx:106] <p>{erreur}</p>
+[frontend\src\pages\candidat\Suivi.tsx:107] <button className="pf-btn pf-btn-primary" onClick={() => void charger()}>
+[frontend\src\pages\candidat\Suivi.tsx:112] {all === null && !erreur && <p className="muted">{t("common.loading")}</p>}
+[frontend\src\pages\candidat\Suivi.tsx:116] <h3>Aucune candidature pour le moment</h3>
+[frontend\src\pages\candidat\Suivi.tsx:117] <p>Explorez les offres et postulez a celles qui vous correspondent.</p>
+[frontend\src\pages\candidat\Suivi.tsx:118] <Link to="/offres" className="pf-btn pf-btn-primary">Explorer les offres</Link>
+[frontend\src\pages\candidat\Suivi.tsx:122] <p className="empty">Aucune candidature dans ce filtre.</p>
+[frontend\src\pages\layout\AppLayout.tsx:18] api<{ notifications: Notification[]; total: number }>("/notifications").then((r) => setNotifs(r.notifications)).catch(() => setNotifs([]));
+[frontend\src\pages\layout\AppLayout.tsx:23] const nonLues = notifs.filter((n) => !n.lue).length;
+[frontend\src\pages\layout\AppLayout.tsx:28] setNotifs((ns) => ns.map((n) => ({ ...n, lue: true })))
+[frontend\src\pages\layout\AppLayout.tsx:35] <div className="logo">Insertion diplomes</div>
+[frontend\src\pages\layout\AppLayout.tsx:39] <NavLink to="/tableau-de-bord">Tableau de bord</NavLink>
+[frontend\src\pages\layout\AppLayout.tsx:40] <NavLink to="/filieres">Filieres</NavLink>
+[frontend\src\pages\layout\AppLayout.tsx:41] <NavLink to="/admin/diplomes">Suivi des diplômés</NavLink>
+[frontend\src\pages\layout\AppLayout.tsx:42] <NavLink to="/admin/organismes">Recruteurs & Organismes</NavLink>
+[frontend\src\pages\layout\AppLayout.tsx:43] <NavLink to="/admin/stats">Rapports & Stats</NavLink>
+[frontend\src\pages\layout\AppLayout.tsx:44] <NavLink to="/admin/alertes">Alertes & Suivi</NavLink>
+[frontend\src\pages\layout\AppLayout.tsx:45] <NavLink to="/tableau-de-bord/audit">Journal d audit</NavLink>
+[frontend\src\pages\layout\AppLayout.tsx:46] <NavLink to="/tableau-de-bord/suggestions">Suggestions</NavLink>
+[frontend\src\pages\layout\AppLayout.tsx:47] {user.role === "ADMIN" && <NavLink to="/campagnes">Campagnes</NavLink>}
+[frontend\src\pages\layout\AppLayout.tsx:48] <NavLink to="/offres">Offres d'emploi</NavLink>
+[frontend\src\pages\layout\AppLayout.tsx:49] <NavLink to="/communautes">Communautes</NavLink>
+[frontend\src\pages\layout\AppLayout.tsx:50] <NavLink to="/messages">Messages</NavLink>
+[frontend\src\pages\layout\AppLayout.tsx:61] <NavLink to="/candidat/alertes">Alertes</NavLink>
+[frontend\src\pages\layout\AppLayout.tsx:63] <NavLink to="/messages">{t("nav.messages")}</NavLink>
+[frontend\src\pages\layout\AppLayout.tsx:64] <NavLink to="/notifications">Notifications</NavLink>
+[frontend\src\pages\layout\AppLayout.tsx:65] <NavLink to="/candidat/parametres">{t("nav.settings")}</NavLink>
+[frontend\src\pages\layout\AppLayout.tsx:73] <NavLink to="/recruteur/decouvrir">Découvrir les diplômés</NavLink>
+[frontend\src\pages\layout\AppLayout.tsx:76] <NavLink to="/recruteur/pipeline">Pipeline</NavLink>
+[frontend\src\pages\layout\AppLayout.tsx:78] <NavLink to="/messages">{t("nav.messages")}</NavLink>
+[frontend\src\pages\layout\AppLayout.tsx:79] <NavLink to="/notifications">Notifications</NavLink>
+[frontend\src\pages\layout\AppLayout.tsx:84] <Link to="/" className="sidebar-public-link"><span aria-hidden="true">&larr;</span> Site public</Link>
+[frontend\src\pages\layout\AppLayout.tsx:92] <button type="button" className="notif-btn" onClick={() => setOuvert((o) => !o)}>
+[frontend\src\pages\recruteur\Accueil.tsx:10] return nom.trim().split(/\s+/).map((p) => p[0]?.toUpperCase() ?? "").slice(0, 2).join("") || "?";
+[frontend\src\pages\recruteur\Accueil.tsx:25] const [offres, setOffres] = useState<MesOffres | null>(null);
+[frontend\src\pages\recruteur\Accueil.tsx:26] const [candidatures, setCandidatures] = useState<Candidature[] | null>(null);
+[frontend\src\pages\recruteur\Accueil.tsx:29] api<MesOffres>("/offres/recruteur/mes-offres").then(setOffres).catch(() => setOffres([]));
+[frontend\src\pages\recruteur\Accueil.tsx:30] api<Candidature[]>("/recruteur/candidatures").then(setCandidatures).catch(() => setCandidatures([]));
+[frontend\src\pages\recruteur\Accueil.tsx:33] const nbOffresActives = offres?.filter((o) => o.statut !== "CLOTUREE").length ?? 0;
+[frontend\src\pages\recruteur\Accueil.tsx:35] const nbEnAttente = candidatures?.filter((c) => c.statut === "ENVOYEE" || c.statut === "VUE").length ?? 0;
+[frontend\src\pages\recruteur\Accueil.tsx:36] const nbAcceptees = candidatures?.filter((c) => c.statut === "ACCEPTEE").length ?? 0;
+[frontend\src\pages\recruteur\Accueil.tsx:43] <h1>Bonjour {user?.nom?.split(" ")[0] ?? ""}, bienvenue dans votre espace recruteur</h1>
+[frontend\src\pages\recruteur\Accueil.tsx:44] <p>Gerez vos offres, suivez les candidatures recues et developpez votre reseau de talents.</p>
+[frontend\src\pages\recruteur\Accueil.tsx:46] <Link to="/recruteur/offres" className="pf-btn pf-btn-primary">Mes offres</Link>
+[frontend\src\pages\recruteur\Accueil.tsx:47] <Link to="/recruteur/candidatures" className="pf-btn">Candidatures recues</Link>
+[frontend\src\pages\recruteur\Accueil.tsx:48] <Link to="/recruteur/organisme" className="pf-btn pf-btn-ghost">Mon organisme</Link>
+[frontend\src\pages\recruteur\Accueil.tsx:54] <div className="rec-stat-label">Offres actives</div>
+[frontend\src\pages\recruteur\Accueil.tsx:56] <div className="rec-stat-hint">sur {offres?.length ?? 0} publiees</div>
+[frontend\src\pages\recruteur\Accueil.tsx:59] <div className="rec-stat-label">Candidatures recues</div>
+[frontend\src\pages\recruteur\Accueil.tsx:61] <div className="rec-stat-hint">toutes offres confondues</div>
+[frontend\src\pages\recruteur\Accueil.tsx:64] <div className="rec-stat-label">En attente</div>
+[frontend\src\pages\recruteur\Accueil.tsx:66] <div className="rec-stat-hint">a traiter</div>
+[frontend\src\pages\recruteur\Accueil.tsx:69] <div className="rec-stat-label">Acceptees</div>
+[frontend\src\pages\recruteur\Accueil.tsx:71] <div className="rec-stat-hint">recrutements finalises</div>
+[frontend\src\pages\recruteur\Accueil.tsx:76] <h2>Dernieres candidatures</h2>
+[frontend\src\pages\recruteur\Accueil.tsx:77] <Link to="/recruteur/candidatures">Tout voir &rarr;</Link>
+[frontend\src\pages\recruteur\Accueil.tsx:84] <h3>Aucune candidature pour le moment</h3>
+[frontend\src\pages\recruteur\Accueil.tsx:85] <p>Publiez une offre pour commencer a recevoir des candidatures.</p>
+[frontend\src\pages\recruteur\Accueil.tsx:86] <Link to="/recruteur/offres" className="pf-btn pf-btn-primary">Creer une offre</Link>
+[frontend\src\pages\recruteur\Accueil.tsx:107] <h2>Mes offres recentes</h2>
+[frontend\src\pages\recruteur\Accueil.tsx:108] <Link to="/recruteur/offres">Gerer &rarr;</Link>
+[frontend\src\pages\recruteur\Accueil.tsx:113] <p className="empty">Aucune offre publiee pour le moment.</p>
+[frontend\src\pages\recruteur\Accueil.tsx:123] {o.typeContrat ?? "-"} - {o.lieu} - {o.nbCandidatures} candidature{o.nbCandidatures > 1 ? "s" : ""}
+[frontend\src\pages\recruteur\CandidatDetail.tsx:3] import { api, apiBlob, telechargerBlob } from "../../api";
+[frontend\src\pages\recruteur\CandidatDetail.tsx:11] diplomes: string[];
+[frontend\src\pages\recruteur\CandidatDetail.tsx:12] competences: string[];
+[frontend\src\pages\recruteur\CandidatDetail.tsx:21] return nom.trim().split(/\s+/).map((p) => p[0]?.toUpperCase() ?? "").slice(0, 2).join("") || "?";
+[frontend\src\pages\recruteur\CandidatDetail.tsx:26] const [data, setData] = useState<ProfilDetail | null>(null);
+[frontend\src\pages\recruteur\CandidatDetail.tsx:27] const [erreur, setErreur] = useState("");
+[frontend\src\pages\recruteur\CandidatDetail.tsx:29] const [cvErreur, setCvErreur] = useState("");
+[frontend\src\pages\recruteur\CandidatDetail.tsx:33] api<ProfilDetail>(`/profils/${id}`)
+[frontend\src\pages\recruteur\CandidatDetail.tsx:35] .catch((e) => setErreur(e.message));
+[frontend\src\pages\recruteur\CandidatDetail.tsx:38] const telechargerCvCandidat = async () => {
+[frontend\src\pages\recruteur\CandidatDetail.tsx:42] setCvErreur("");
+[frontend\src\pages\recruteur\CandidatDetail.tsx:46] telechargerBlob(blob, data?.profil.cvNom || `CV-candidat-${id}.pdf`);
+[frontend\src\pages\recruteur\CandidatDetail.tsx:48] setCvErreur(e instanceof Error ? e.message : "Erreur de telechargement");
+[frontend\src\pages\recruteur\CandidatDetail.tsx:53] if (erreur) return (
+[frontend\src\pages\recruteur\CandidatDetail.tsx:55] <Link to="/recruteur/candidatures" className="pf-back"><span className="pf-back-icon">&larr;</span> Retour</Link>
+[frontend\src\pages\recruteur\CandidatDetail.tsx:56] <div className="pf-alert pf-alert-error">{erreur}</div>
+[frontend\src\pages\recruteur\CandidatDetail.tsx:60] if (!data) return <p className="muted">Chargement...</p>;
+[frontend\src\pages\recruteur\CandidatDetail.tsx:66] <Link to="/recruteur/candidatures" className="pf-back"><span className="pf-back-icon">&larr;</span> Retour aux candidatures</Link>
+[frontend\src\pages\recruteur\CandidatDetail.tsx:84] onClick={telechargerCvCandidat}
+[frontend\src\pages\recruteur\CandidatDetail.tsx:87] {cvDownloading ? "Telechargement..." : "Telecharger le CV"}
+[frontend\src\pages\recruteur\CandidatDetail.tsx:90] {cvErreur && (
+[frontend\src\pages\recruteur\CandidatDetail.tsx:91] <div className="pf-alert pf-alert-error" style={{ marginTop: ".75rem" }}>
+[frontend\src\pages\recruteur\CandidatDetail.tsx:92] {cvErreur}
+[frontend\src\pages\recruteur\CandidatDetail.tsx:98] <h3>Formation</h3>
+[frontend\src\pages\recruteur\CandidatDetail.tsx:99] {profil.etablissement && <p><strong>Etablissement :</strong> {profil.etablissement}</p>}
+[frontend\src\pages\recruteur\CandidatDetail.tsx:100] {profil.niveauEtudes && <p><strong>Niveau :</strong> {profil.niveauEtudes}</p>}
+[frontend\src\pages\recruteur\CandidatDetail.tsx:101] {profil.diplomes.length > 0 ? (
+[frontend\src\pages\recruteur\CandidatDetail.tsx:103] <p><strong>Diplomes :</strong></p>
+[frontend\src\pages\recruteur\CandidatDetail.tsx:105] {profil.diplomes.map((d, i) => <li key={i}>{d}</li>)}
+[frontend\src\pages\recruteur\CandidatDetail.tsx:108] ) : <p className="muted">Aucun diplome renseigne.</p>}
+[frontend\src\pages\recruteur\CandidatDetail.tsx:112] <h3>Competences</h3>
+[frontend\src\pages\recruteur\CandidatDetail.tsx:113] {profil.competences.length === 0 && <p className="muted">Aucune competence renseignee.</p>}
+[frontend\src\pages\recruteur\CandidatDetail.tsx:114] {profil.competences.length > 0 && (
+[frontend\src\pages\recruteur\CandidatDetail.tsx:116] {profil.competences.map((c, i) => <span key={i} className="pf-chip pf-chip-cyan">{c}</span>)}
+[frontend\src\pages\recruteur\CandidatDetail.tsx:122] <h3>Experience</h3>
+[frontend\src\pages\recruteur\CandidatDetail.tsx:123] {profil.experience ? <p style={{ whiteSpace: "pre-line" }}>{profil.experience}</p> : <p className="muted">Aucune experience renseignee.</p>}
+[frontend\src\pages\recruteur\Decouverte.tsx:10] competences: string[];
+[frontend\src\pages\recruteur\Decouverte.tsx:16] const [list, setList] = useState<Diplome[] | null>(null);
+[frontend\src\pages\recruteur\Decouverte.tsx:18] const [erreurChargement, setErreurChargement] = useState("");
+[frontend\src\pages\recruteur\Decouverte.tsx:19] const [erreurInvitation, setErreurInvitation] = useState("");
+[frontend\src\pages\recruteur\Decouverte.tsx:23] setErreurChargement("");
+[frontend\src\pages\recruteur\Decouverte.tsx:27] const resultats = await api<Diplome[]>(url);
+[frontend\src\pages\recruteur\Decouverte.tsx:31] setErreurChargement(
+[frontend\src\pages\recruteur\Decouverte.tsx:32] e instanceof Error ? e.message : "Impossible de charger les diplômés."
+[frontend\src\pages\recruteur\Decouverte.tsx:47] setErreurInvitation("");
+[frontend\src\pages\recruteur\Decouverte.tsx:52] setErreurInvitation(
+[frontend\src\pages\recruteur\Decouverte.tsx:53] e instanceof Error ? e.message : "Impossible d'envoyer cette invitation."
+[frontend\src\pages\recruteur\Decouverte.tsx:62] <div className="pf-header-copy"><h1>Découvrir les diplômés</h1><p>Recherchez des profils correspondant à vos besoins.</p></div>
+[frontend\src\pages\recruteur\Decouverte.tsx:67] <label>Recherche (nom, compétence)</label>
+[frontend\src\pages\recruteur\Decouverte.tsx:68] <input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Ex: React, Marketing, Rakoto..." />
+[frontend\src\pages\recruteur\Decouverte.tsx:71] <button type="submit" className="pf-btn pf-btn-primary">Rechercher</button>
+[frontend\src\pages\recruteur\Decouverte.tsx:75] {erreurChargement && (
+[frontend\src\pages\recruteur\Decouverte.tsx:76] <div className="pf-error" role="alert">
+[frontend\src\pages\recruteur\Decouverte.tsx:77] <p>{erreurChargement}</p>
+[frontend\src\pages\recruteur\Decouverte.tsx:78] <button type="button" className="pf-btn pf-btn-ghost" onClick={() => void charger()}>
+[frontend\src\pages\recruteur\Decouverte.tsx:84] {erreurInvitation && (
+[frontend\src\pages\recruteur\Decouverte.tsx:85] <p className="pf-error" role="alert">{erreurInvitation}</p>
+[frontend\src\pages\recruteur\Decouverte.tsx:88] {list === null && !erreurChargement && <p className="muted">Chargement...</p>}
+[frontend\src\pages\recruteur\Decouverte.tsx:89] {list !== null && !erreurChargement && list.length === 0 && <p className="empty">Aucun diplômé trouvé.</p>}
+[frontend\src\pages\recruteur\Decouverte.tsx:90] {list !== null && !erreurChargement && list.length > 0 && (
+[frontend\src\pages\recruteur\Decouverte.tsx:108] <strong>Compétences :</strong>
+[frontend\src\pages\recruteur\Decouverte.tsx:109] {d.profilCandidat.competences.join(", ") || "Non renseignées"}
+[frontend\src\pages\recruteur\Decouverte.tsx:111] <button className="pf-btn pf-btn-primary" style={{ width: "100%" }} onClick={() => inviter(d.id)}>
+[frontend\src\pages\recruteur\MesOffres.tsx:14] const [offres, setOffres] = useState<Offre[] | null>(null);
+[frontend\src\pages\recruteur\MesOffres.tsx:15] const [filieres, setFilieres] = useState<Filiere[]>([]);
+[frontend\src\pages\recruteur\MesOffres.tsx:20] competences: "", dateLimite: "",
+[frontend\src\pages\recruteur\MesOffres.tsx:22] const [erreur, setErreur] = useState("");
+[frontend\src\pages\recruteur\MesOffres.tsx:23] const [erreurChargement, setErreurChargement] = useState("");
+[frontend\src\pages\recruteur\MesOffres.tsx:24] const [erreurFilieres, setErreurFilieres] = useState("");
+[frontend\src\pages\recruteur\MesOffres.tsx:25] const [erreurAction, setErreurAction] = useState("");
+[frontend\src\pages\recruteur\MesOffres.tsx:29] setErreurChargement("");
+[frontend\src\pages\recruteur\MesOffres.tsx:31] const resultat = await api<Offre[]>("/offres/recruteur/mes-offres");
+[frontend\src\pages\recruteur\MesOffres.tsx:35] setErreurChargement(e instanceof Error ? e.message : "Impossible de charger vos offres.");
+[frontend\src\pages\recruteur\MesOffres.tsx:41] const chargerFilieres = async () => {
+[frontend\src\pages\recruteur\MesOffres.tsx:43] const resultat = await api<Filiere[]>("/filieres");
+[frontend\src\pages\recruteur\MesOffres.tsx:44] setFilieres(resultat);
+[frontend\src\pages\recruteur\MesOffres.tsx:46] setErreurFilieres(e instanceof Error ? e.message : "Impossible de charger les filières.");
+[frontend\src\pages\recruteur\MesOffres.tsx:50] void chargerFilieres();
+[frontend\src\pages\recruteur\MesOffres.tsx:55] setErreur("");
+[frontend\src\pages\recruteur\MesOffres.tsx:67] competencesRecherchees: form.competences.split(",").map((s) => s.trim()).filter(Boolean),
+[frontend\src\pages\recruteur\MesOffres.tsx:72] setForm({ titre: "", description: "", lieu: "", typeContrat: "CDI", niveauRequis: "", filiereId: "", profilRecherche: "", competences: "", dateLimite: "" });
+[frontend\src\pages\recruteur\MesOffres.tsx:75] setErreur(e instanceof Error ? e.message : "Erreur");
+[frontend\src\pages\recruteur\MesOffres.tsx:81] setErreurAction("");
+[frontend\src\pages\recruteur\MesOffres.tsx:86] setErreurAction(e instanceof Error ? e.message : "Impossible de clôturer cette offre.");
+[frontend\src\pages\recruteur\MesOffres.tsx:94] <h1>Mes offres</h1>
+[frontend\src\pages\recruteur\MesOffres.tsx:95] <p>Gerez vos offres d emploi publiees.</p>
+[frontend\src\pages\recruteur\MesOffres.tsx:98] <button className="pf-btn pf-btn-primary" onClick={() => setOpen(true)}>+ Publier une offre</button>
+[frontend\src\pages\recruteur\MesOffres.tsx:102] {erreurChargement && <p className="pf-alert pf-alert-error" role="alert">{erreurChargement}</p>}
+[frontend\src\pages\recruteur\MesOffres.tsx:103] {erreurFilieres && <p className="pf-alert pf-alert-error" role="alert">{erreurFilieres}</p>}
+[frontend\src\pages\recruteur\MesOffres.tsx:104] {erreurAction && <p className="pf-alert pf-alert-error" role="alert">{erreurAction}</p>}
+[frontend\src\pages\recruteur\MesOffres.tsx:106] {offres === null && !erreurChargement && <p className="muted">{t("common.loading")}</p>}
+[frontend\src\pages\recruteur\MesOffres.tsx:107] {!erreurChargement && offres !== null && offres.length === 0 && (
+[frontend\src\pages\recruteur\MesOffres.tsx:110] <h3>Aucune offre publiee</h3>
+[frontend\src\pages\recruteur\MesOffres.tsx:111] <p>Publiez votre premiere offre pour attirer des candidats.</p>
+[frontend\src\pages\recruteur\MesOffres.tsx:112] <button className="pf-btn pf-btn-primary" onClick={() => setOpen(true)}>Creer une offre</button>
+[frontend\src\pages\recruteur\MesOffres.tsx:130] <Link to={`/offres/${o.id}`} className="pf-btn" style={{ padding: ".4rem .8rem", fontSize: ".8rem" }}>Voir</Link>
+[frontend\src\pages\recruteur\MesOffres.tsx:131] <Link to="/recruteur/candidatures" className="pf-btn" style={{ padding: ".4rem .8rem", fontSize: ".8rem" }}>Candidatures</Link>
+[frontend\src\pages\recruteur\MesOffres.tsx:133] <button className="pf-btn pf-btn-ghost" style={{ padding: ".4rem .8rem", fontSize: ".8rem" }} onClick={() => cloturer(o.id)}>Cloturer</button>
+[frontend\src\pages\recruteur\MesOffres.tsx:143] onClick={() => setOpen(false)}>
+[frontend\src\pages\recruteur\MesOffres.tsx:144] <div className="card" style={{ maxWidth: 640, width: "100%", maxHeight: "90vh", overflowY: "auto" }} onClick={(e) => e.stopPropagation()}>
+[frontend\src\pages\recruteur\MesOffres.tsx:145] <h2 style={{ marginTop: 0 }}>Publier une offre</h2>
+[frontend\src\pages\recruteur\MesOffres.tsx:147] <label>Titre*<input required value={form.titre} onChange={(e) => setForm({ ...form, titre: e.target.value })} /></label>
+[frontend\src\pages\recruteur\MesOffres.tsx:148] <label>Description*<textarea required rows={4} value={form.description} onChange={(e) => setForm({ ...form, description: e.target.value })} /></label>
+[frontend\src\pages\recruteur\MesOffres.tsx:149] <label>Lieu*<input required value={form.lieu} onChange={(e) => setForm({ ...form, lieu: e.target.value })} placeholder="Antananarivo" /></label>
+[frontend\src\pages\recruteur\MesOffres.tsx:150] <label>Type de contrat
+[frontend\src\pages\recruteur\MesOffres.tsx:151] <select value={form.typeContrat} onChange={(e) => setForm({ ...form, typeContrat: e.target.value })}>
+[frontend\src\pages\recruteur\MesOffres.tsx:155] <label>Niveau requis<input value={form.niveauRequis} onChange={(e) => setForm({ ...form, niveauRequis: e.target.value })} /></label>
+[frontend\src\pages\recruteur\MesOffres.tsx:156] <label>Filiere
+[frontend\src\pages\recruteur\MesOffres.tsx:157] <select value={form.filiereId} onChange={(e) => setForm({ ...form, filiereId: e.target.value })}>
+[frontend\src\pages\recruteur\MesOffres.tsx:159] {filieres.map((f) => <option key={f.id} value={f.id}>{f.code} - {f.intitule}</option>)}
+[frontend\src\pages\recruteur\MesOffres.tsx:162] <label>Profil recherche<input value={form.profilRecherche} onChange={(e) => setForm({ ...form, profilRecherche: e.target.value })} /></label>
+[frontend\src\pages\recruteur\MesOffres.tsx:163] <label>Competences (separees par virgule)<input value={form.competences} onChange={(e) => setForm({ ...form, competences: e.target.value })} placeholder="React, Node.js..." /></label>
+[frontend\src\pages\recruteur\MesOffres.tsx:164] <label>Date limite*<input required type="date" value={form.dateLimite} onChange={(e) => setForm({ ...form, dateLimite: e.target.value })} /></label>
+[frontend\src\pages\recruteur\MesOffres.tsx:165] {erreur && <div className="pf-alert pf-alert-error">{erreur}</div>}
+[frontend\src\pages\recruteur\MesOffres.tsx:167] <button type="button" className="pf-btn pf-btn-ghost" onClick={() => setOpen(false)}>Annuler</button>
+[frontend\src\pages\recruteur\MesOffres.tsx:168] <button type="submit" className="pf-btn pf-btn-primary">Publier</button>
+[frontend\src\pages\recruteur\Organisme.tsx:16] const [data, setData] = useState<Organisme | null>(null);
+[frontend\src\pages\recruteur\Organisme.tsx:18] const [message, setMessage] = useState("");
+[frontend\src\pages\recruteur\Organisme.tsx:19] const [erreur, setErreur] = useState("");
+[frontend\src\pages\recruteur\Organisme.tsx:23] api<Organisme>("/recruteurs/moi/organisme").then((o) => {
+[frontend\src\pages\recruteur\Organisme.tsx:25] }).catch(() => setData(null));
+[frontend\src\pages\recruteur\Organisme.tsx:29] e.preventDefault(); setMessage(""); setErreur(""); setSaving(true);
+[frontend\src\pages\recruteur\Organisme.tsx:36] const updated = await api<Organisme>("/recruteurs/moi/organisme", { method: "PUT", body: payload });
+[frontend\src\pages\recruteur\Organisme.tsx:38] setMessage("Organisme mis a jour");
+[frontend\src\pages\recruteur\Organisme.tsx:40] setErreur(e instanceof Error ? e.message : "Erreur");
+[frontend\src\pages\recruteur\Organisme.tsx:48] <h1>Mon organisme</h1>
+[frontend\src\pages\recruteur\Organisme.tsx:49] <p>Ces informations apparaitront sur toutes vos offres publiees.</p>
+[frontend\src\pages\recruteur\Organisme.tsx:60] {TYPES.find((t) => t.v === data.type)?.l ?? data.type}
+[frontend\src\pages\recruteur\Organisme.tsx:69] <label>Nom de l organisme*
+[frontend\src\pages\recruteur\Organisme.tsx:70] <input required value={form.nom} onChange={(e) => setForm({ ...form, nom: e.target.value })} />
+[frontend\src\pages\recruteur\Organisme.tsx:72] <label>Type
+[frontend\src\pages\recruteur\Organisme.tsx:73] <select value={form.type} onChange={(e) => setForm({ ...form, type: e.target.value })}>
+[frontend\src\pages\recruteur\Organisme.tsx:77] <label>Description
+[frontend\src\pages\recruteur\Organisme.tsx:78] <textarea rows={4} value={form.description ?? ""} onChange={(e) => setForm({ ...form, description: e.target.value })} />
+[frontend\src\pages\recruteur\Organisme.tsx:80] <label>Ville
+[frontend\src\pages\recruteur\Organisme.tsx:81] <input value={form.ville ?? ""} onChange={(e) => setForm({ ...form, ville: e.target.value })} />
+[frontend\src\pages\recruteur\Organisme.tsx:83] {message && <div className="pf-alert pf-alert-success">{message}</div>}
+[frontend\src\pages\recruteur\Organisme.tsx:84] {erreur && <div className="pf-alert pf-alert-error">{erreur}</div>}
+[frontend\src\pages\recruteur\Pipeline.tsx:31] return nom.trim().split(/\s+/).map((p) => p[0]?.toUpperCase() ?? "").slice(0, 2).join("") || "?";
+[frontend\src\pages\recruteur\Pipeline.tsx:44] const [data, setData] = useState<PipelineData | null>(null);
+[frontend\src\pages\recruteur\Pipeline.tsx:47] const [saving, setSaving] = useState<number | null>(null);
+[frontend\src\pages\recruteur\Pipeline.tsx:48] const [message, setMessage] = useState("");
+[frontend\src\pages\recruteur\Pipeline.tsx:49] const [erreur, setErreur] = useState("");
+[frontend\src\pages\recruteur\Pipeline.tsx:50] const [erreurOffres, setErreurOffres] = useState("");
+[frontend\src\pages\recruteur\Pipeline.tsx:55] setErreur("");
+[frontend\src\pages\recruteur\Pipeline.tsx:56] api<PipelineData>(url).then(setData).catch((e) => {
+[frontend\src\pages\recruteur\Pipeline.tsx:58] setErreur(e instanceof Error ? e.message : "Impossible de charger le pipeline.");
+[frontend\src\pages\recruteur\Pipeline.tsx:63] api<OffreOption[]>("/offres/recruteur/mes-offres")
+[frontend\src\pages\recruteur\Pipeline.tsx:68] setErreurOffres(e instanceof Error ? e.message : "Impossible de charger les offres.");
+[frontend\src\pages\recruteur\Pipeline.tsx:76] setMessage("");
+[frontend\src\pages\recruteur\Pipeline.tsx:79] setMessage(`Statut mis a jour : ${statut}`);
+[frontend\src\pages\recruteur\Pipeline.tsx:82] setMessage(e instanceof Error ? e.message : "Erreur lors du changement de statut.");
+[frontend\src\pages\recruteur\Pipeline.tsx:92] <h1>Pipeline de recrutement</h1>
+[frontend\src\pages\recruteur\Pipeline.tsx:93] <p>Suivez toutes les candidatures et prenez vos decisions en un coup d oeil.</p>
+[frontend\src\pages\recruteur\Pipeline.tsx:98] <select value={filtreOffre} onChange={(e) => setFiltreOffre(e.target.value)}>
+[frontend\src\pages\recruteur\Pipeline.tsx:99] <option value="">Toutes les offres</option>
+[frontend\src\pages\recruteur\Pipeline.tsx:102] {erreurOffres && <p role="alert" className="pf-alert pf-alert-error">{erreurOffres}</p>}
+[frontend\src\pages\recruteur\Pipeline.tsx:103] {message && <p role={message.includes("Erreur") ? "alert" : "status"} className={`pf-alert ${message.includes("Erreur") ? "pf-alert-error" : "pf-alert-success"}`}>{message}</p>}
+[frontend\src\pages\recruteur\Pipeline.tsx:108] <div className="pipe-stat"><div className="pipe-stat-label">Total</div><div className="pipe-stat-value">{data.stats.total}</div></div>
+[frontend\src\pages\recruteur\Pipeline.tsx:109] <div className="pipe-stat"><div className="pipe-stat-label">Envoyees</div><div className="pipe-stat-value" style={{ color: "#60a5fa" }}>{data.stats.parStatut.ENVOYEE ?? 0}</div></div>
+[frontend\src\pages\recruteur\Pipeline.tsx:110] <div className="pipe-stat"><div className="pipe-stat-label">Vues</div><div className="pipe-stat-value" style={{ color: "#a78bfa" }}>{data.stats.parStatut.VUE ?? 0}</div></div>
+[frontend\src\pages\recruteur\Pipeline.tsx:111] <div className="pipe-stat"><div className="pipe-stat-label">Acceptees</div><div className="pipe-stat-value" style={{ color: "#34d399" }}>{data.stats.parStatut.ACCEPTEE ?? 0}</div></div>
+[frontend\src\pages\recruteur\Pipeline.tsx:115] {data === null && !erreur && <p className="muted">Chargement...</p>}
+[frontend\src\pages\recruteur\Pipeline.tsx:117] {erreur && (
+[frontend\src\pages\recruteur\Pipeline.tsx:119] <h3>Impossible de charger le pipeline</h3>
+[frontend\src\pages\recruteur\Pipeline.tsx:120] <p>{erreur}</p>
+[frontend\src\pages\recruteur\Pipeline.tsx:121] <button className="pf-btn pf-btn-primary" onClick={charger}>Réessayer</button>
+[frontend\src\pages\recruteur\Pipeline.tsx:137] <div className="pipe-empty">Aucune candidature</div>
+[frontend\src\pages\recruteur\Pipeline.tsx:161] <button className="pf-btn pf-btn-view" disabled={saving === c.id} onClick={() => changerStatut(c.id, "VUE")}>
+[frontend\src\pages\recruteur\Pipeline.tsx:167] <button className="pf-btn pf-btn-success" disabled={saving === c.id} onClick={() => changerStatut(c.id, "ACCEPTEE")}>
+[frontend\src\pages\recruteur\Pipeline.tsx:170] <button className="pf-btn pf-btn-danger" disabled={saving === c.id} onClick={() => changerStatut(c.id, "REFUSEE")}>
+[frontend\src\pages\recruteur\Pipeline.tsx:187] <h3>Aucune candidature</h3>
+[frontend\src\pages\recruteur\Pipeline.tsx:188] <p>Publiez des offres pour recevoir des candidatures.</p>
+[frontend\src\pages\recruteur\Pipeline.tsx:189] <Link to="/recruteur/offres" className="pf-btn pf-btn-primary">Gerer mes offres</Link>
+[frontend\src\pages\recruteur\Recu.tsx:19] return nom.trim().split(/\s+/).map((p) => p[0]?.toUpperCase() ?? "").slice(0, 2).join("") || "?";
+[frontend\src\pages\recruteur\Recu.tsx:24] const [all, setAll] = useState<Candidature[] | null>(null);
+[frontend\src\pages\recruteur\Recu.tsx:29] api<Candidature[]>("/recruteur/candidatures").then(setAll).catch(() => setAll([]));
+[frontend\src\pages\recruteur\Recu.tsx:36] return all.filter((c) => c.statut === filtre);
+[frontend\src\pages\recruteur\Recu.tsx:43] <h1>Candidatures recues</h1>
+[frontend\src\pages\recruteur\Recu.tsx:44] <p>Suivez les candidatures et mettez a jour leur statut.</p>
+[frontend\src\pages\recruteur\Recu.tsx:50] <button key={s.key} className={`rec-filter-chip ${filtre === s.key ? "active" : ""}`} onClick={() => setFiltre(s.key)}>
+[frontend\src\pages\recruteur\Recu.tsx:60] <h3>Aucune candidature</h3>
+[frontend\src\pages\recruteur\Recu.tsx:61] <p>Vos candidatures recues apparaitront ici.</p>
+[frontend\src\pages\recruteur\Recu.tsx:65] <p className="empty">Aucune candidature dans ce filtre.</p>
+[frontend\src\pages\recruteur\Recu.tsx:79] <span className="pf-arrow">Voir &rarr;</span>

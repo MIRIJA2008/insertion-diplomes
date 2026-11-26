@@ -1,0 +1,100 @@
+﻿[frontend\src\i18n\index.tsx:15] const I18nContext = createContext<I18nValue | null>(null);
+[frontend\src\i18n\index.tsx:27] const definirLangue = (l: Langue) => setLangue(l);
+[frontend\src\i18n\index.tsx:28] const t = (cle: string) => DICTIONNAIRES[langue][cle] ?? DICTIONNAIRES.fr[cle] ?? cle;
+[frontend\src\i18n\index.tsx:35] if (!ctx) throw new Error("useI18n doit etre utilise dans I18nProvider");
+[frontend\src\i18n\mg.ts:12] "nav.messages": "Hafatra",
+[frontend\src\i18n\mg.ts:21] "common.error": "Nisy olana nitranga.",
+[frontend\src\i18n\mg.ts:70] "statut.EXPIRE_BIENTOT": "Efa manakaiky ny fe-potoana farany",
+[frontend\src\i18n\mg.ts:98] "cand.applySuccess": "Voaray soa aman-tsara ny fangatahanao.",
+[frontend\src\pages\AdminAlertes.tsx:11] const [list, setList] = useState<Alerte[] | null>(null);
+[frontend\src\pages\AdminAlertes.tsx:13] const [erreur, setErreur] = useState("");
+[frontend\src\pages\AdminAlertes.tsx:16] setErreur("");
+[frontend\src\pages\AdminAlertes.tsx:18] const donnees = await api<Alerte[]>("/admin/alertes");
+[frontend\src\pages\AdminAlertes.tsx:23] setErreur(err instanceof Error ? err.message : "Impossible de charger les alertes.");
+[frontend\src\pages\AdminAlertes.tsx:34] setErreur("");
+[frontend\src\pages\AdminAlertes.tsx:40] setErreur(err instanceof Error ? err.message : "Impossible de generer les alertes.");
+[frontend\src\pages\AdminAlertes.tsx:47] setErreur("");
+[frontend\src\pages\AdminAlertes.tsx:52] setErreur(err instanceof Error ? err.message : "Impossible de modifier le statut.");
+[frontend\src\pages\AdminAlertes.tsx:63] <h1>Alertes & Accompagnement</h1>
+[frontend\src\pages\AdminAlertes.tsx:64] <p>Suivez les diplômés qui nécessitent une attention particulière.</p>
+[frontend\src\pages\AdminAlertes.tsx:70] {erreur && <p role="alert" className="cand-error">{erreur}</p>}
+[frontend\src\pages\AdminAlertes.tsx:71] {list === null && !erreur && <p className="muted">Chargement...</p>}
+[frontend\src\pages\AdminAlertes.tsx:72] {list !== null && list.length === 0 && <p className="empty">Aucune alerte pour le moment.</p>}
+[frontend\src\pages\AdminAlertes.tsx:82] <span style={{ fontSize: ".8rem", color: "var(--texte-muet)" }}>Diplômé ID: {a.diplomeId}</span>
+[frontend\src\pages\AdminAlertes.tsx:85] <select value={a.statut} onChange={(e) => changerStatut(a.id, e.target.value)} style={{ padding: ".4rem", borderRadius: "8px", border: "1px solid var(--bord)", background: "var(--surface-2)" }}>
+[frontend\src\pages\AdminAlertes.tsx:86] <option value="NOUVELLE">Nouvelle</option>
+[frontend\src\pages\AdminAlertes.tsx:87] <option value="EN_COURS">En cours</option>
+[frontend\src\pages\AdminAlertes.tsx:88] <option value="RESOLUE">Résolue</option>
+[frontend\src\pages\AdminAlertes.tsx:90] <span style={{ fontSize: ".8rem", color: "var(--texte-muet)" }}>Le {new Date(a.creeLe).toLocaleDateString("fr-FR")}</span>
+[frontend\src\pages\AdminDiplomeDetail.tsx:15] competences: string[];
+[frontend\src\pages\AdminDiplomeDetail.tsx:29] const [data, setData] = useState<DiplomeDetail | null>(null);
+[frontend\src\pages\AdminDiplomeDetail.tsx:31] const [erreur, setErreur] = useState("");
+[frontend\src\pages\AdminDiplomeDetail.tsx:34] setErreur("");
+[frontend\src\pages\AdminDiplomeDetail.tsx:36] const resultat = await api<DiplomeDetail>(`/admin/diplomes/${id}`);
+[frontend\src\pages\AdminDiplomeDetail.tsx:40] setErreur(err instanceof Error ? err.message : "Impossible de charger la fiche du diplôme.");
+[frontend\src\pages\AdminDiplomeDetail.tsx:51] setErreur("");
+[frontend\src\pages\AdminDiplomeDetail.tsx:53] await api(`/admin/diplomes/${id}/verifier`, {
+[frontend\src\pages\AdminDiplomeDetail.tsx:59] setErreur(err instanceof Error ? err.message : "Impossible de modifier la vérification.");
+[frontend\src\pages\AdminDiplomeDetail.tsx:67] setErreur("");
+[frontend\src\pages\AdminDiplomeDetail.tsx:69] await api(`/admin/diplomes/${id}/situation`, {
+[frontend\src\pages\AdminDiplomeDetail.tsx:75] setErreur(err instanceof Error ? err.message : "Impossible de modifier la situation professionnelle.");
+[frontend\src\pages\AdminDiplomeDetail.tsx:85] {erreur ? (
+[frontend\src\pages\AdminDiplomeDetail.tsx:87] <p role="alert" className="cand-error">{erreur}</p>
+[frontend\src\pages\AdminDiplomeDetail.tsx:88] <button className="pf-btn pf-btn-primary" onClick={() => void charger()}>
+[frontend\src\pages\AdminDiplomeDetail.tsx:93] <p className="muted">Chargement...</p>
+[frontend\src\pages\AdminDiplomeDetail.tsx:103] {erreur && <p role="alert" className="cand-error">{erreur}</p>}
+[frontend\src\pages\AdminDiplomeDetail.tsx:104] <Link to="/admin/diplomes" className="pf-back" style={{ marginBottom: "1rem" }}>&larr; Retour à la liste</Link>
+[frontend\src\pages\AdminDiplomeDetail.tsx:116] <span className="cand-badge cand-badge-acceptee">Profil Vérifié</span>
+[frontend\src\pages\AdminDiplomeDetail.tsx:118] <span className="cand-badge cand-badge-envoyee">En attente de vérification</span>
+[frontend\src\pages\AdminDiplomeDetail.tsx:137] <h3>Parcours académique</h3>
+[frontend\src\pages\AdminDiplomeDetail.tsx:140] <p><strong>Filière :</strong> {p.filiere ? `${p.filiere.code} - ${p.filiere.intitule}` : "Non renseigné"}</p>
+[frontend\src\pages\AdminDiplomeDetail.tsx:141] <p><strong>Niveau :</strong> {p.niveauEtudes || "Non renseigné"}</p>
+[frontend\src\pages\AdminDiplomeDetail.tsx:142] <p><strong>Établissement :</strong> {p.etablissement || "Non renseigné"}</p>
+[frontend\src\pages\AdminDiplomeDetail.tsx:144] <strong>Compétences :</strong>
+[frontend\src\pages\AdminDiplomeDetail.tsx:146] {p.competences.length > 0 ? p.competences.map((c, i) => <span key={i} className="pf-chip pf-chip-cyan">{c}</span>) : <span className="muted">Aucune.</span>}
+[frontend\src\pages\AdminDiplomeDetail.tsx:150] ) : <p className="muted">Profil non complété.</p>}
+[frontend\src\pages\AdminDiplomeDetail.tsx:154] <h3>Situation professionnelle</h3>
+[frontend\src\pages\AdminDiplomeDetail.tsx:157] <p>Statut actuel : <strong>{p.situationPro === "INCONNU" ? "Inconnu" : p.situationPro}</strong></p>
+[frontend\src\pages\AdminDiplomeDetail.tsx:160] onChange={(e) => changerSituation(e.target.value)}
+[frontend\src\pages\AdminDiplomeDetail.tsx:164] <option value="INCONNU">Inconnu / À confirmer</option>
+[frontend\src\pages\AdminDiplomeDetail.tsx:165] <option value="EN_RECHERCHE">En recherche d emploi</option>
+[frontend\src\pages\AdminDiplomeDetail.tsx:166] <option value="EN_STAGE">En stage</option>
+[frontend\src\pages\AdminDiplomeDetail.tsx:167] <option value="EN_ALTERNANCE">En alternance</option>
+[frontend\src\pages\AdminDiplomeDetail.tsx:168] <option value="EN_CDD">En CDD</option>
+[frontend\src\pages\AdminDiplomeDetail.tsx:169] <option value="EN_CDI">En CDI</option>
+[frontend\src\pages\AdminDiplomeDetail.tsx:170] <option value="INDEPENDANT">Indépendant</option>
+[frontend\src\pages\AdminDiplomeDetail.tsx:171] <option value="EN_FORMATION">En formation complémentaire</option>
+[frontend\src\pages\AdminDiplomeDetail.tsx:174] ) : <p className="muted">Profil non complété.</p>}
+[frontend\src\pages\AdminDiplomeDetail.tsx:178] <h3>Historique des candidatures ({data.candidatures.length})</h3>
+[frontend\src\pages\AdminDiplomeDetail.tsx:179] {data.candidatures.length === 0 ? <p className="muted">Aucune candidature.</p> : (
+[frontend\src\pages\AdminDiplomes.tsx:12] export default function AdminDiplomes() {
+[frontend\src\pages\AdminDiplomes.tsx:13] const [list, setList] = useState<Diplome[] | null>(null);
+[frontend\src\pages\AdminDiplomes.tsx:18] const url = q ? `/admin/diplomes?q=${encodeURIComponent(q)}` : "/admin/diplomes";
+[frontend\src\pages\AdminDiplomes.tsx:19] api<Diplome[]>(url).then(setList).catch(() => setList([]));
+[frontend\src\pages\AdminDiplomes.tsx:33] <div className="pf-header-copy"><h1>Suivi des diplômés</h1><p>Recherchez et consultez le parcours de chaque diplômé.</p></div>
+[frontend\src\pages\AdminDiplomes.tsx:38] <label>Recherche</label>
+[frontend\src\pages\AdminDiplomes.tsx:39] <input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Nom ou email..." />
+[frontend\src\pages\AdminDiplomes.tsx:42] <button type="submit" className="pf-btn pf-btn-primary">Rechercher</button>
+[frontend\src\pages\AdminDiplomes.tsx:46] {list === null && <p className="muted">Chargement...</p>}
+[frontend\src\pages\AdminDiplomes.tsx:47] {list !== null && list.length === 0 && <p className="empty">Aucun diplômé trouvé.</p>}
+[frontend\src\pages\AdminDiplomes.tsx:52] <th style={{ padding: "1rem" }}>Nom</th>
+[frontend\src\pages\AdminDiplomes.tsx:53] <th style={{ padding: "1rem" }}>Filière</th>
+[frontend\src\pages\AdminDiplomes.tsx:54] <th style={{ padding: "1rem" }}>Niveau</th>
+[frontend\src\pages\AdminDiplomes.tsx:55] <th style={{ padding: "1rem" }}>Candidatures</th>
+[frontend\src\pages\AdminDiplomes.tsx:56] <th style={{ padding: "1rem" }}>Inscrit le</th>
+[frontend\src\pages\AdminDiplomes.tsx:71] <Link to={`/admin/diplomes/${d.id}`} className="pf-btn" style={{ padding: ".4rem .8rem", fontSize: ".8rem" }}>Fiche</Link>
+[frontend\src\pages\AdminOrganismeDetail.tsx:15] const [data, setData] = useState<Organisme | null>(null);
+[frontend\src\pages\AdminOrganismeDetail.tsx:17] const [erreur, setErreur] = useState("");
+[frontend\src\pages\AdminOrganismeDetail.tsx:20] setErreur("");
+[frontend\src\pages\AdminOrganismeDetail.tsx:22] const organisme = await api<Organisme>(`/admin/organismes/${id}`);
+[frontend\src\pages\AdminOrganismeDetail.tsx:27] setErreur(err instanceof Error ? err.message : "Impossible de charger la fiche organisme.");
+[frontend\src\pages\AdminOrganismeDetail.tsx:39] setErreur("");
+[frontend\src\pages\AdminOrganismeDetail.tsx:47] setErreur(err instanceof Error ? err.message : "Impossible de modifier la verification.");
+[frontend\src\pages\AdminOrganismeDetail.tsx:57] {erreur ? (
+[frontend\src\pages\AdminOrganismeDetail.tsx:59] <p role="alert" className="cand-error">{erreur}</p>
+[frontend\src\pages\AdminOrganismeDetail.tsx:60] <button className="pf-btn pf-btn-primary" onClick={() => void charger()}>Réessayer</button>
+[frontend\src\pages\AdminOrganismeDetail.tsx:62] ) : <p className="muted">Chargement...</p>}
+[frontend\src\pages\AdminOrganismeDetail.tsx:70] <Link to="/admin/organismes" className="pf-back" style={{ marginBottom: "1rem" }}>&larr; Retour à la liste</Link>
+[frontend\src\pages\AdminOrganismeDetail.tsx:71] {erreur && <p role="alert" className="cand-error">{erreur}</p>}
+[frontend\src\pages\AdminOrganismeDetail.tsx:95] <h3>Informations</h3>
+[frontend\src\pages\AdminOrganismeDetail.tsx:98] <strong>Statut actuel : </strong>

@@ -1,0 +1,85 @@
+﻿[frontend\src\pages\recruteur\MesOffres.tsx:145] <h2 style={{ marginTop: 0 }}>Publier une offre</h2>
+[frontend\src\pages\recruteur\MesOffres.tsx:147] <label>Titre*<input required value={form.titre} onChange={(e) => setForm({ ...form, titre: e.target.value })} /></label>
+[frontend\src\pages\recruteur\MesOffres.tsx:148] <label>Description*<textarea required rows={4} value={form.description} onChange={(e) => setForm({ ...form, description: e.target.value })} /></label>
+[frontend\src\pages\recruteur\MesOffres.tsx:149] <label>Lieu*<input required value={form.lieu} onChange={(e) => setForm({ ...form, lieu: e.target.value })} placeholder="Antananarivo" /></label>
+[frontend\src\pages\recruteur\MesOffres.tsx:150] <label>Type de contrat
+[frontend\src\pages\recruteur\MesOffres.tsx:151] <select value={form.typeContrat} onChange={(e) => setForm({ ...form, typeContrat: e.target.value })}>
+[frontend\src\pages\recruteur\MesOffres.tsx:155] <label>Niveau requis<input value={form.niveauRequis} onChange={(e) => setForm({ ...form, niveauRequis: e.target.value })} /></label>
+[frontend\src\pages\recruteur\MesOffres.tsx:156] <label>Filiere
+[frontend\src\pages\recruteur\MesOffres.tsx:157] <select value={form.filiereId} onChange={(e) => setForm({ ...form, filiereId: e.target.value })}>
+[frontend\src\pages\recruteur\MesOffres.tsx:159] {filieres.map((f) => <option key={f.id} value={f.id}>{f.code} - {f.intitule}</option>)}
+[frontend\src\pages\recruteur\MesOffres.tsx:162] <label>Profil recherche<input value={form.profilRecherche} onChange={(e) => setForm({ ...form, profilRecherche: e.target.value })} /></label>
+[frontend\src\pages\recruteur\MesOffres.tsx:163] <label>Competences (separees par virgule)<input value={form.competences} onChange={(e) => setForm({ ...form, competences: e.target.value })} placeholder="React, Node.js..." /></label>
+[frontend\src\pages\recruteur\MesOffres.tsx:164] <label>Date limite*<input required type="date" value={form.dateLimite} onChange={(e) => setForm({ ...form, dateLimite: e.target.value })} /></label>
+[frontend\src\pages\recruteur\MesOffres.tsx:165] {erreur && <div className="pf-alert pf-alert-error">{erreur}</div>}
+[frontend\src\pages\recruteur\MesOffres.tsx:167] <button type="button" className="pf-btn pf-btn-ghost" onClick={() => setOpen(false)}>Annuler</button>
+[frontend\src\pages\recruteur\MesOffres.tsx:168] <button type="submit" className="pf-btn pf-btn-primary">Publier</button>
+[frontend\src\pages\recruteur\Organisme.tsx:16] const [data, setData] = useState<Organisme | null>(null);
+[frontend\src\pages\recruteur\Organisme.tsx:18] const [message, setMessage] = useState("");
+[frontend\src\pages\recruteur\Organisme.tsx:19] const [erreur, setErreur] = useState("");
+[frontend\src\pages\recruteur\Organisme.tsx:23] api<Organisme>("/recruteurs/moi/organisme").then((o) => {
+[frontend\src\pages\recruteur\Organisme.tsx:25] }).catch(() => setData(null));
+[frontend\src\pages\recruteur\Organisme.tsx:29] e.preventDefault(); setMessage(""); setErreur(""); setSaving(true);
+[frontend\src\pages\recruteur\Organisme.tsx:36] const updated = await api<Organisme>("/recruteurs/moi/organisme", { method: "PUT", body: payload });
+[frontend\src\pages\recruteur\Organisme.tsx:38] setMessage("Organisme mis a jour");
+[frontend\src\pages\recruteur\Organisme.tsx:40] setErreur(e instanceof Error ? e.message : "Erreur");
+[frontend\src\pages\recruteur\Organisme.tsx:48] <h1>Mon organisme</h1>
+[frontend\src\pages\recruteur\Organisme.tsx:49] <p>Ces informations apparaitront sur toutes vos offres publiees.</p>
+[frontend\src\pages\recruteur\Organisme.tsx:60] {TYPES.find((t) => t.v === data.type)?.l ?? data.type}
+[frontend\src\pages\recruteur\Organisme.tsx:69] <label>Nom de l organisme*
+[frontend\src\pages\recruteur\Organisme.tsx:70] <input required value={form.nom} onChange={(e) => setForm({ ...form, nom: e.target.value })} />
+[frontend\src\pages\recruteur\Organisme.tsx:72] <label>Type
+[frontend\src\pages\recruteur\Organisme.tsx:73] <select value={form.type} onChange={(e) => setForm({ ...form, type: e.target.value })}>
+[frontend\src\pages\recruteur\Organisme.tsx:77] <label>Description
+[frontend\src\pages\recruteur\Organisme.tsx:78] <textarea rows={4} value={form.description ?? ""} onChange={(e) => setForm({ ...form, description: e.target.value })} />
+[frontend\src\pages\recruteur\Organisme.tsx:80] <label>Ville
+[frontend\src\pages\recruteur\Organisme.tsx:81] <input value={form.ville ?? ""} onChange={(e) => setForm({ ...form, ville: e.target.value })} />
+[frontend\src\pages\recruteur\Organisme.tsx:83] {message && <div className="pf-alert pf-alert-success">{message}</div>}
+[frontend\src\pages\recruteur\Organisme.tsx:84] {erreur && <div className="pf-alert pf-alert-error">{erreur}</div>}
+[frontend\src\pages\recruteur\Pipeline.tsx:31] return nom.trim().split(/\s+/).map((p) => p[0]?.toUpperCase() ?? "").slice(0, 2).join("") || "?";
+[frontend\src\pages\recruteur\Pipeline.tsx:44] const [data, setData] = useState<PipelineData | null>(null);
+[frontend\src\pages\recruteur\Pipeline.tsx:47] const [saving, setSaving] = useState<number | null>(null);
+[frontend\src\pages\recruteur\Pipeline.tsx:48] const [message, setMessage] = useState("");
+[frontend\src\pages\recruteur\Pipeline.tsx:49] const [erreur, setErreur] = useState("");
+[frontend\src\pages\recruteur\Pipeline.tsx:50] const [erreurOffres, setErreurOffres] = useState("");
+[frontend\src\pages\recruteur\Pipeline.tsx:55] setErreur("");
+[frontend\src\pages\recruteur\Pipeline.tsx:56] api<PipelineData>(url).then(setData).catch((e) => {
+[frontend\src\pages\recruteur\Pipeline.tsx:58] setErreur(e instanceof Error ? e.message : "Impossible de charger le pipeline.");
+[frontend\src\pages\recruteur\Pipeline.tsx:63] api<OffreOption[]>("/offres/recruteur/mes-offres")
+[frontend\src\pages\recruteur\Pipeline.tsx:68] setErreurOffres(e instanceof Error ? e.message : "Impossible de charger les offres.");
+[frontend\src\pages\recruteur\Pipeline.tsx:76] setMessage("");
+[frontend\src\pages\recruteur\Pipeline.tsx:79] setMessage(`Statut mis a jour : ${statut}`);
+[frontend\src\pages\recruteur\Pipeline.tsx:82] setMessage(e instanceof Error ? e.message : "Erreur lors du changement de statut.");
+[frontend\src\pages\recruteur\Pipeline.tsx:92] <h1>Pipeline de recrutement</h1>
+[frontend\src\pages\recruteur\Pipeline.tsx:93] <p>Suivez toutes les candidatures et prenez vos decisions en un coup d oeil.</p>
+[frontend\src\pages\recruteur\Pipeline.tsx:98] <select value={filtreOffre} onChange={(e) => setFiltreOffre(e.target.value)}>
+[frontend\src\pages\recruteur\Pipeline.tsx:99] <option value="">Toutes les offres</option>
+[frontend\src\pages\recruteur\Pipeline.tsx:102] {erreurOffres && <p role="alert" className="pf-alert pf-alert-error">{erreurOffres}</p>}
+[frontend\src\pages\recruteur\Pipeline.tsx:103] {message && <p role={message.includes("Erreur") ? "alert" : "status"} className={`pf-alert ${message.includes("Erreur") ? "pf-alert-error" : "pf-alert-success"}`}>{message}</p>}
+[frontend\src\pages\recruteur\Pipeline.tsx:108] <div className="pipe-stat"><div className="pipe-stat-label">Total</div><div className="pipe-stat-value">{data.stats.total}</div></div>
+[frontend\src\pages\recruteur\Pipeline.tsx:109] <div className="pipe-stat"><div className="pipe-stat-label">Envoyees</div><div className="pipe-stat-value" style={{ color: "#60a5fa" }}>{data.stats.parStatut.ENVOYEE ?? 0}</div></div>
+[frontend\src\pages\recruteur\Pipeline.tsx:110] <div className="pipe-stat"><div className="pipe-stat-label">Vues</div><div className="pipe-stat-value" style={{ color: "#a78bfa" }}>{data.stats.parStatut.VUE ?? 0}</div></div>
+[frontend\src\pages\recruteur\Pipeline.tsx:111] <div className="pipe-stat"><div className="pipe-stat-label">Acceptees</div><div className="pipe-stat-value" style={{ color: "#34d399" }}>{data.stats.parStatut.ACCEPTEE ?? 0}</div></div>
+[frontend\src\pages\recruteur\Pipeline.tsx:115] {data === null && !erreur && <p className="muted">Chargement...</p>}
+[frontend\src\pages\recruteur\Pipeline.tsx:117] {erreur && (
+[frontend\src\pages\recruteur\Pipeline.tsx:119] <h3>Impossible de charger le pipeline</h3>
+[frontend\src\pages\recruteur\Pipeline.tsx:120] <p>{erreur}</p>
+[frontend\src\pages\recruteur\Pipeline.tsx:121] <button className="pf-btn pf-btn-primary" onClick={charger}>Réessayer</button>
+[frontend\src\pages\recruteur\Pipeline.tsx:137] <div className="pipe-empty">Aucune candidature</div>
+[frontend\src\pages\recruteur\Pipeline.tsx:161] <button className="pf-btn pf-btn-view" disabled={saving === c.id} onClick={() => changerStatut(c.id, "VUE")}>
+[frontend\src\pages\recruteur\Pipeline.tsx:167] <button className="pf-btn pf-btn-success" disabled={saving === c.id} onClick={() => changerStatut(c.id, "ACCEPTEE")}>
+[frontend\src\pages\recruteur\Pipeline.tsx:170] <button className="pf-btn pf-btn-danger" disabled={saving === c.id} onClick={() => changerStatut(c.id, "REFUSEE")}>
+[frontend\src\pages\recruteur\Pipeline.tsx:187] <h3>Aucune candidature</h3>
+[frontend\src\pages\recruteur\Pipeline.tsx:188] <p>Publiez des offres pour recevoir des candidatures.</p>
+[frontend\src\pages\recruteur\Pipeline.tsx:189] <Link to="/recruteur/offres" className="pf-btn pf-btn-primary">Gerer mes offres</Link>
+[frontend\src\pages\recruteur\Recu.tsx:19] return nom.trim().split(/\s+/).map((p) => p[0]?.toUpperCase() ?? "").slice(0, 2).join("") || "?";
+[frontend\src\pages\recruteur\Recu.tsx:24] const [all, setAll] = useState<Candidature[] | null>(null);
+[frontend\src\pages\recruteur\Recu.tsx:29] api<Candidature[]>("/recruteur/candidatures").then(setAll).catch(() => setAll([]));
+[frontend\src\pages\recruteur\Recu.tsx:36] return all.filter((c) => c.statut === filtre);
+[frontend\src\pages\recruteur\Recu.tsx:43] <h1>Candidatures recues</h1>
+[frontend\src\pages\recruteur\Recu.tsx:44] <p>Suivez les candidatures et mettez a jour leur statut.</p>
+[frontend\src\pages\recruteur\Recu.tsx:50] <button key={s.key} className={`rec-filter-chip ${filtre === s.key ? "active" : ""}`} onClick={() => setFiltre(s.key)}>
+[frontend\src\pages\recruteur\Recu.tsx:60] <h3>Aucune candidature</h3>
+[frontend\src\pages\recruteur\Recu.tsx:61] <p>Vos candidatures recues apparaitront ici.</p>
+[frontend\src\pages\recruteur\Recu.tsx:65] <p className="empty">Aucune candidature dans ce filtre.</p>
+[frontend\src\pages\recruteur\Recu.tsx:79] <span className="pf-arrow">Voir &rarr;</span>

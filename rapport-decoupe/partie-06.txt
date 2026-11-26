@@ -1,0 +1,100 @@
+﻿[frontend\src\pages\Home.tsx:137] <article className="home-feature-card"><div className="home-feature-art home-art-pink"><span className="home-art-symbol" aria-hidden="true">↗</span><span className="home-art-mini">02 / OPPORTUNITÉS</span></div><div className="home-feature-body"><span className="home-card-index">02 — RECHERCHE</span><h3>Trouvez une opportunité</h3><p>Explorez les offres de stage, d’alternance et d’emploi publiées sur la plateforme.</p></div></article>
+[frontend\src\pages\Home.tsx:138] <article className="home-feature-card"><div className="home-feature-art home-art-cyan"><span className="home-art-symbol" aria-hidden="true">◎</span><span className="home-art-mini">03 / INSERTION</span></div><div className="home-feature-body"><span className="home-card-index">03 — INSERTION</span><h3>Suivez votre évolution</h3><p>Retrouvez vos démarches et contribuez au suivi du parcours professionnel après la formation.</p></div></article>
+[frontend\src\pages\Home.tsx:143] <div className="home-section-heading"><span className="home-section-kicker">Simple et progressif</span><h2>Du diplôme à l’insertion professionnelle</h2><p>Un parcours conçu pour rapprocher la formation des opportunités professionnelles.</p></div>
+[frontend\src\pages\Home.tsx:145] <article className="home-journey-card"><span className="home-journey-number">ÉTAPE 01</span><span className="home-journey-icon violet">01</span><h3>Créez votre profil</h3><p>Renseignez votre parcours d’études, vos diplômes et vos compétences.</p></article>
+[frontend\src\pages\Home.tsx:146] <article className="home-journey-card"><span className="home-journey-number">ÉTAPE 02</span><span className="home-journey-icon pink">02</span><h3>Recherchez</h3><p>Consultez les opportunités correspondant à votre projet professionnel.</p></article>
+[frontend\src\pages\Home.tsx:147] <article className="home-journey-card"><span className="home-journey-number">ÉTAPE 03</span><span className="home-journey-icon cyan">03</span><h3>Postulez</h3><p>Candidatez aux offres ouvertes qui correspondent à votre profil.</p></article>
+[frontend\src\pages\Home.tsx:148] <article className="home-journey-card"><span className="home-journey-number">ÉTAPE 04</span><span className="home-journey-icon green">04</span><h3>Avancez</h3><p>Faites évoluer votre parcours vers l’emploi et l’insertion professionnelle.</p></article>
+[frontend\src\pages\Home.tsx:153] <div className="home-section-heading home-offers-heading"><div><span className="home-section-kicker">À découvrir</span><h2>{t("home.latestOffers")}</h2><p>Consultez les dernières opportunités publiées sur la plateforme.</p></div><Link className="home-text-link" to="/offres">{t("home.ctaSearch")} <span>→</span></Link></div>
+[frontend\src\pages\Home.tsx:157] <div className="home-empty-state"><span aria-hidden="true">⌕</span><h3>{t("common.none")}</h3><p>Les offres seront visibles ici lorsqu’elles seront disponibles.</p><Link to="/offres">{t("home.ctaSearch")} →</Link></div>
+[frontend\src\pages\Home.tsx:163] <div className="home-section-heading"><span className="home-section-kicker">Explorer par domaine</span><h2>{t("home.categoriesTitle")}</h2><p>{t("home.categoriesText")}</p></div>
+[frontend\src\pages\Home.tsx:169] <div className="home-section-heading"><span className="home-section-kicker">Un espace pensé pour votre avenir</span><h2>Une plateforme au service de votre parcours</h2></div>
+[frontend\src\pages\Home.tsx:171] <article className="home-benefit"><span className="home-benefit-icon violet">⌘</span><h3>Un parcours valorisé</h3><p>Vos formations et compétences sont au centre de votre profil professionnel.</p></article>
+[frontend\src\pages\Home.tsx:172] <article className="home-benefit"><span className="home-benefit-icon pink">⌕</span><h3>Des offres accessibles</h3><p>Recherchez les opportunités et consultez leurs informations avant de postuler.</p></article>
+[frontend\src\pages\Home.tsx:173] <article className="home-benefit"><span className="home-benefit-icon cyan">◎</span><h3>Un meilleur suivi</h3><p>La plateforme contribue au suivi de l’insertion professionnelle des diplômés.</p></article>
+[frontend\src\pages\Home.tsx:178] <div className="home-cta-glow" /><span className="home-section-kicker">La prochaine étape vous appartient</span>
+[frontend\src\pages\Home.tsx:179] <h2>Prêt à donner une nouvelle dimension à votre parcours ?</h2>
+[frontend\src\pages\Home.tsx:180] <p>Explorez les offres ou créez votre profil pour commencer votre parcours vers le monde professionnel.</p>
+[frontend\src\pages\Home.tsx:186] <div><Link to="/" className="home-brand"><span className="home-brand-mark">ID</span><span>Insertion <span className="home-brand-accent">diplômés</span></span></Link><p>{t("home.footerAbout")}</p></div>
+[frontend\src\pages\Home.tsx:188] <div className="home-footer-links"><h4>Mon espace</h4><Link to={user ? "/candidat" : "/login"}>{user ? t("nav.dashboard") : t("nav.login")}</Link><span>{t("common.language")}: Français · Malagasy</span></div>
+[frontend\src\pages\Home.tsx:190] <div className="home-footer-bottom"><span>© {new Date().getFullYear()} Insertion diplômés</span><span>Formation · Compétences · Insertion</span></div>
+[frontend\src\pages\Layout.tsx:11] <strong>Insertion des diplômés</strong>
+[frontend\src\pages\Layout.tsx:13] <NavLink to="/tableau-de-bord">Tableau de bord</NavLink>
+[frontend\src\pages\Layout.tsx:14] <NavLink to="/filieres">Filières</NavLink>
+[frontend\src\pages\Layout.tsx:15] {user.role === "ADMIN" && <NavLink to="/campagnes">Campagnes</NavLink>}
+[frontend\src\pages\Layout.tsx:19] <button className="secondary" onClick={logout}>Déconnexion</button>
+[frontend\src\pages\Login.tsx:20] const [erreur, setErreur] = useState("");
+[frontend\src\pages\Login.tsx:27] setErreur("");
+[frontend\src\pages\Login.tsx:32] // ce qui provoque un re-render et fait declencher le <Navigate> ci-dessus.
+[frontend\src\pages\Login.tsx:34] setErreur(err instanceof Error ? err.message : "Connexion impossible");
+[frontend\src\pages\Login.tsx:44] <Link to="/" className="muted small">&larr; {t("nav.home")}</Link>
+[frontend\src\pages\Login.tsx:55] <input id="email" type="email" autoComplete="username" required value={email} onChange={(e) => setEmail(e.target.value)} />
+[frontend\src\pages\Login.tsx:58] <input id="mdp" type="password" autoComplete="current-password" required value={motDePasse} onChange={(e) => setMotDePasse(e.target.value)} />
+[frontend\src\pages\Login.tsx:60] {erreur && <p className="error" role="alert">{erreur}</p>}
+[frontend\src\pages\Messagerie.tsx:8] messages: { contenu: string; envoyeLe: string }[];
+[frontend\src\pages\Messagerie.tsx:10] interface Message { id: number; contenu: string; envoyeLe: string; auteur: { id: number; nom: string } }
+[frontend\src\pages\Messagerie.tsx:12] export default function Messagerie() {
+[frontend\src\pages\Messagerie.tsx:15] const [selection, setSelection] = useState<Conversation | null>(null);
+[frontend\src\pages\Messagerie.tsx:16] const [messages, setMessages] = useState<Message[]>([]);
+[frontend\src\pages\Messagerie.tsx:19] const [erreurConversations, setErreurConversations] = useState("");
+[frontend\src\pages\Messagerie.tsx:20] const [erreurMessages, setErreurMessages] = useState("");
+[frontend\src\pages\Messagerie.tsx:21] const [erreurAction, setErreurAction] = useState("");
+[frontend\src\pages\Messagerie.tsx:23] const [chargementMessages, setChargementMessages] = useState(false);
+[frontend\src\pages\Messagerie.tsx:26] const requeteMessages = useRef(0);
+[frontend\src\pages\Messagerie.tsx:29] setErreurConversations("");
+[frontend\src\pages\Messagerie.tsx:32] const donnees = await api<Conversation[]>("/messagerie/conversations");
+[frontend\src\pages\Messagerie.tsx:34] } catch (error) {
+[frontend\src\pages\Messagerie.tsx:35] setErreurConversations(error instanceof Error ? error.message : "Impossible de charger les conversations.");
+[frontend\src\pages\Messagerie.tsx:45] const numero = ++requeteMessages.current;
+[frontend\src\pages\Messagerie.tsx:47] setMessages([]);
+[frontend\src\pages\Messagerie.tsx:48] setErreurMessages("");
+[frontend\src\pages\Messagerie.tsx:49] setChargementMessages(true);
+[frontend\src\pages\Messagerie.tsx:51] const donnees = await api<Message[]>(`/messagerie/conversations/${c.id}/messages`);
+[frontend\src\pages\Messagerie.tsx:52] if (numero === requeteMessages.current) setMessages(donnees);
+[frontend\src\pages\Messagerie.tsx:53] } catch (error) {
+[frontend\src\pages\Messagerie.tsx:54] if (numero === requeteMessages.current) {
+[frontend\src\pages\Messagerie.tsx:55] setErreurMessages(error instanceof Error ? error.message : "Impossible de charger les messages.");
+[frontend\src\pages\Messagerie.tsx:58] if (numero === requeteMessages.current) setChargementMessages(false);
+[frontend\src\pages\Messagerie.tsx:66] setErreurAction("");
+[frontend\src\pages\Messagerie.tsx:69] const c = await api<Conversation>("/messagerie/conversations", {
+[frontend\src\pages\Messagerie.tsx:76] } catch (error) {
+[frontend\src\pages\Messagerie.tsx:77] setErreurAction(error instanceof Error ? error.message : "Impossible de creer la conversation.");
+[frontend\src\pages\Messagerie.tsx:88] setErreurAction("");
+[frontend\src\pages\Messagerie.tsx:91] const m = await api<Message>(`/messagerie/conversations/${conversationId}/messages`, {
+[frontend\src\pages\Messagerie.tsx:96] setMessages((actuels) => [...actuels, m]);
+[frontend\src\pages\Messagerie.tsx:100] } catch (error) {
+[frontend\src\pages\Messagerie.tsx:101] setErreurAction(error instanceof Error ? error.message : "Impossible d'envoyer le message.");
+[frontend\src\pages\Messagerie.tsx:113] <input type="number" min={1} placeholder={t("msg.with")} value={destinataire} onChange={(e) => setDestinataire(e.target.value)} />
+[frontend\src\pages\Messagerie.tsx:116] {erreurAction && <p role="alert" className="msg-liste">{erreurAction}</p>}
+[frontend\src\pages\Messagerie.tsx:119] const autre = c.membres.map((m) => m.utilisateur.nom).join(", ");
+[frontend\src\pages\Messagerie.tsx:121] <div key={c.id} className={`conv-item ${selection?.id === c.id ? "actif" : ""}`} onClick={() => ouvrir(c)}>
+[frontend\src\pages\Messagerie.tsx:123] {c.messages[0] && <div className="muted small">{c.messages[0].contenu.slice(0, 40)}...</div>}
+[frontend\src\pages\Messagerie.tsx:127] {chargementConversations && <p className="muted small">Chargement...</p>}
+[frontend\src\pages\Messagerie.tsx:128] {erreurConversations && (
+[frontend\src\pages\Messagerie.tsx:130] <p role="alert" className="msg-liste">{erreurConversations}</p>
+[frontend\src\pages\Messagerie.tsx:131] <button type="button" className="secondary" onClick={() => void charger()}>Réessayer</button>
+[frontend\src\pages\Messagerie.tsx:134] {!chargementConversations && !erreurConversations && conversations.length === 0 && <p className="muted small">{t("common.none")}</p>}
+[frontend\src\pages\Messagerie.tsx:143] {chargementMessages && <p className="muted small">Chargement des messages...</p>}
+[frontend\src\pages\Messagerie.tsx:144] {erreurMessages && (
+[frontend\src\pages\Messagerie.tsx:146] <p role="alert" className="msg-liste">{erreurMessages}</p>
+[frontend\src\pages\Messagerie.tsx:147] <button type="button" className="secondary" onClick={() => selection && void ouvrir(selection)}>Réessayer</button>
+[frontend\src\pages\Messagerie.tsx:150] {!chargementMessages && !erreurMessages && messages.map((m) => (
+[frontend\src\pages\Messagerie.tsx:156] {!chargementMessages && !erreurMessages && messages.length === 0 && <p className="muted small">{t("common.none")}</p>}
+[frontend\src\pages\Messagerie.tsx:158] {erreurAction && <p role="alert" className="msg-liste">{erreurAction}</p>}
+[frontend\src\pages\Messagerie.tsx:160] <input value={brouillon} onChange={(e) => setBrouillon(e.target.value)} placeholder={t("msg.write")} />
+[frontend\src\pages\Notifications.tsx:34] if (t.includes("message")) return "💬";
+[frontend\src\pages\Notifications.tsx:41] const [data, setData] = useState<Notif[] | null>(null);
+[frontend\src\pages\Notifications.tsx:44] const [erreur, setErreur] = useState("");
+[frontend\src\pages\Notifications.tsx:47] setErreur("");
+[frontend\src\pages\Notifications.tsx:50] const r = await api<{ notifications: Notif[]; total: number }>("/notifications");
+[frontend\src\pages\Notifications.tsx:54] setErreur(e instanceof Error ? e.message : "Impossible de charger les notifications.");
+[frontend\src\pages\Notifications.tsx:58] const r = await api<{ nonLues: number }>("/notifications/count");
+[frontend\src\pages\Notifications.tsx:71] if (tab === "unread") return data.filter((n) => !n.lue);
+[frontend\src\pages\Notifications.tsx:76] setErreur("");
+[frontend\src\pages\Notifications.tsx:79] setData((prev) => prev?.map((n) => (n.id === id ? { ...n, lue: true } : n)) ?? null);
+[frontend\src\pages\Notifications.tsx:80] setCount((c) => Math.max(0, c - 1));
+[frontend\src\pages\Notifications.tsx:82] setErreur(e instanceof Error ? e.message : "Impossible de marquer cette notification comme lue.");
+[frontend\src\pages\Notifications.tsx:87] setErreur("");
+[frontend\src\pages\Notifications.tsx:90] setData((prev) => prev?.map((n) => ({ ...n, lue: true })) ?? null);
+[frontend\src\pages\Notifications.tsx:93] setErreur(e instanceof Error ? e.message : "Impossible de marquer toutes les notifications comme lues.");
+[frontend\src\pages\Notifications.tsx:98] setErreur("");

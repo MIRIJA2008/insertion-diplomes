@@ -19,3 +19,7 @@ backup-design-*/
 *.dump
 *.sql.gz
 sauvegarde_*.dump
+
+_sauvegardes/
+diagnostic.txt
+audit-i18n.txt

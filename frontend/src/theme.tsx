@@ -3,7 +3,7 @@ import { api } from "./api";
 
 export const ACCENTS: Record<string, string> = {
   bleu: "#1f6f8b",
-  vert: "#15803d",
+  vert: "#0b6b3a",
   rouge: "#b91c1c",
   violet: "#7c3aed",
   orange: "#c2410c",
@@ -21,11 +21,11 @@ const ThemeContext = createContext<ThemeValue | null>(null);
 
 export function ThemeProvider({ children }: { children: ReactNode }) {
   const [sombre, setSombre] = useState(() => localStorage.getItem("theme") === "sombre");
-  const [accent, setAccent] = useState(() => localStorage.getItem("accent") ?? "bleu");
+  const [accent, setAccent] = useState(() => localStorage.getItem("accent") ?? "vert");
 
   useEffect(() => {
     document.documentElement.dataset.theme = sombre ? "sombre" : "clair";
-    document.documentElement.style.setProperty("--accent", ACCENTS[accent] ?? ACCENTS.bleu);
+    document.documentElement.style.setProperty("--accent", ACCENTS[accent] ?? ACCENTS.vert);
     localStorage.setItem("theme", sombre ? "sombre" : "clair");
     localStorage.setItem("accent", accent);
   }, [sombre, accent]);
