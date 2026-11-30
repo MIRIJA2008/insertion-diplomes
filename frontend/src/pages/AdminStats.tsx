@@ -69,10 +69,10 @@ export default function AdminStats() {
       {/* TAUX DE VERIFICATION */}
             <div style={{ display: "flex", gap: "1rem", marginBottom: "2rem" }}>
         <a href="/api/admin/export/diplomes" download className="pf-btn pf-btn-ghost">
-          📥 Exporter les diplômés (CSV)
+          Exporter les diplômés (CSV)
         </a>
         <a href="/api/admin/export/stats" download className="pf-btn pf-btn-ghost">
-          📊 Exporter les statistiques (CSV)
+          Exporter les statistiques (CSV)
         </a>
       </div>
       <div className="cand-stats" style={{ marginBottom: "2rem" }}>

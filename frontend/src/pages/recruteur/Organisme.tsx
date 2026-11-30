@@ -1,3 +1,4 @@
+import { useI18n } from "../../i18n";
 import { useEffect, useState, type FormEvent } from "react";
 import { api } from "../../api";
 
@@ -13,6 +14,7 @@ const TYPES = [
 ];
 
 export default function RecruteurOrganisme() {
+  const { t } = useI18n();
   const [data, setData] = useState<Organisme | null>(null);
   const [form, setForm] = useState<Organisme>({ nom: "", type: "ENTREPRISE_PRIVEE", description: "", ville: "" });
   const [message, setMessage] = useState("");
@@ -45,8 +47,8 @@ export default function RecruteurOrganisme() {
     <div>
       <div className="pf-header">
         <div className="pf-header-copy">
-          <h1>Mon organisme</h1>
-          <p>Ces informations apparaitront sur toutes vos offres publiees.</p>
+          <h1>{t("nav.organization")}</h1>
+          <p>{t("org.subtitle")}</p>
         </div>
       </div>
 

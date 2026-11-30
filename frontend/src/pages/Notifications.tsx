@@ -1,3 +1,4 @@
+import { useI18n } from "../i18n";
 import { useEffect, useMemo, useState } from "react";
 import { api } from "../api";
 
@@ -30,14 +31,15 @@ function ilYA(date: string) {
 
 function iconFor(titre: string) {
   const t = titre.toLowerCase();
-  if (t.includes("candidature")) return "📋";
-  if (t.includes("message")) return "💬";
-  if (t.includes("offre")) return "💼";
-  if (t.includes("profil")) return "👤";
-  return "🔔";
+  if (t.includes("candidature")) return "C";
+  if (t.includes("message")) return "M";
+  if (t.includes("offre")) return "O";
+  if (t.includes("profil")) return "P";
+  return "N";
 }
 
 export default function NotificationsPage() {
+  const { t } = useI18n();
   const [data, setData] = useState<Notif[] | null>(null);
   const [tab, setTab] = useState("all");
   const [count, setCount] = useState(0);
@@ -109,11 +111,11 @@ export default function NotificationsPage() {
       <div className="pf-header">
         <div className="pf-header-copy">
           <h1>Notifications {count > 0 && <span className="notif-badge-header">{count}</span>}</h1>
-          <p>Suivez toutes les activites qui vous concernent.</p>
+          <p>{t("notif.pageSubtitle")}</p>
         </div>
         {count > 0 && (
           <div className="pf-header-actions">
-            <button className="pf-btn pf-btn-ghost" onClick={toutLire}>Tout marquer comme lu</button>
+            <button className="pf-btn pf-btn-ghost" onClick={toutLire}>{t("notif.readAll")}</button>
           </div>
         )}
       </div>
@@ -128,11 +130,10 @@ export default function NotificationsPage() {
         ))}
       </div>
 
-      {data === null && !erreur && <p className="muted">Chargement...</p>}
+      {data === null && !erreur && <p className="muted">{t("common.loading")}</p>}
 
       {!erreur && filtered !== null && filtered.length === 0 && (
         <div className="notif-page-empty">
-          <div className="notif-page-empty-icon">🔔</div>
           <h3>{tab === "unread" ? "Aucune notification non lue" : "Aucune notification"}</h3>
           <p>{tab === "unread" ? "Vous etes a jour !" : "Les notifications apparaitront ici."}</p>
         </div>
@@ -154,7 +155,7 @@ export default function NotificationsPage() {
                   Marquer lu
                 </button>
               )}
-              <button className="notif-page-delete" onClick={() => supprimer(n.id)} title="Supprimer">×</button>
+              <button className="notif-page-delete" onClick={() => supprimer(n.id)} title={t("common.delete")}>×</button>
             </div>
           ))}
         </div>

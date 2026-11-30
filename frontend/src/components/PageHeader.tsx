@@ -1,5 +1,6 @@
 import { Link } from "react-router-dom";
 import type { ReactNode } from "react";
+import { useI18n } from "../i18n";
 
 interface PageHeaderProps {
   title: string;
@@ -9,19 +10,14 @@ interface PageHeaderProps {
   actions?: ReactNode;
 }
 
-export default function PageHeader({
-  title,
-  subtitle,
-  backTo,
-  backLabel = "Retour",
-  actions,
-}: PageHeaderProps) {
+export default function PageHeader({ title, subtitle, backTo, backLabel, actions }: PageHeaderProps) {
+  const { t } = useI18n();
   return (
     <>
       {backTo && (
         <Link to={backTo} className="pf-back">
           <span className="pf-back-icon">&larr;</span>
-          {backLabel}
+          {backLabel ?? t("common.back")}
         </Link>
       )}
       <div className="pf-header">

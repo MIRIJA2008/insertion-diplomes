@@ -2,12 +2,14 @@ import { createContext, useContext, useEffect, useState, type ReactNode } from "
 import { fr } from "./fr";
 import { mg } from "./mg";
 import { frExtra, mgExtra } from "./extra";
+import { frPages, mgPages } from "./pages";
+import { frPages2, mgPages2 } from "./pages2";
 
 export type Langue = "fr" | "mg";
 
 const DICTIONNAIRES: Record<Langue, Record<string, string>> = {
-  fr: { ...fr, ...frExtra },
-  mg: { ...mg, ...mgExtra },
+  fr: { ...fr, ...frExtra, ...frPages, ...frPages2 },
+  mg: { ...mg, ...mgExtra, ...mgPages, ...mgPages2 },
 };
 
 interface I18nValue {

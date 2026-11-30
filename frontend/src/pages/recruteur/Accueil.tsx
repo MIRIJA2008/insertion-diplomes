@@ -41,49 +41,48 @@ export default function RecruteurAccueil() {
     <div>
       <div className="rec-hero">
         <h1>Bonjour {user?.nom?.split(" ")[0] ?? ""}, bienvenue dans votre espace recruteur</h1>
-        <p>Gerez vos offres, suivez les candidatures recues et developpez votre reseau de talents.</p>
+        <p>{t("rec.welcomeText")}</p>
         <div className="rec-hero-actions">
-          <Link to="/recruteur/offres" className="pf-btn pf-btn-primary">Mes offres</Link>
-          <Link to="/recruteur/candidatures" className="pf-btn">Candidatures recues</Link>
-          <Link to="/recruteur/organisme" className="pf-btn pf-btn-ghost">Mon organisme</Link>
+          <Link to="/recruteur/offres" className="pf-btn pf-btn-primary">{t("nav.myOffers")}</Link>
+          <Link to="/recruteur/candidatures" className="pf-btn">{t("nav.received")}</Link>
+          <Link to="/recruteur/organisme" className="pf-btn pf-btn-ghost">{t("nav.organization")}</Link>
         </div>
       </div>
 
       <div className="rec-stats">
         <div className="rec-stat">
-          <div className="rec-stat-label">Offres actives</div>
+          <div className="rec-stat-label">{t("home.statsOffers")}</div>
           <div className="rec-stat-value">{nbOffresActives}</div>
           <div className="rec-stat-hint">sur {offres?.length ?? 0} publiees</div>
         </div>
         <div className="rec-stat">
-          <div className="rec-stat-label">Candidatures recues</div>
+          <div className="rec-stat-label">{t("nav.received")}</div>
           <div className="rec-stat-value">{nbCandidatures}</div>
-          <div className="rec-stat-hint">toutes offres confondues</div>
+          <div className="rec-stat-hint">{t("rec.hintAll")}</div>
         </div>
         <div className="rec-stat">
-          <div className="rec-stat-label">En attente</div>
+          <div className="rec-stat-label">{t("track.pending")}</div>
           <div className="rec-stat-value">{nbEnAttente}</div>
-          <div className="rec-stat-hint">a traiter</div>
+          <div className="rec-stat-hint">{t("rec.hintToDo")}</div>
         </div>
         <div className="rec-stat">
-          <div className="rec-stat-label">Acceptees</div>
+          <div className="rec-stat-label">{t("track.accepted")}</div>
           <div className="rec-stat-value">{nbAcceptees}</div>
-          <div className="rec-stat-hint">recrutements finalises</div>
+          <div className="rec-stat-hint">{t("rec.hintHired")}</div>
         </div>
       </div>
 
       <div className="rec-section-title">
-        <h2>Dernieres candidatures</h2>
-        <Link to="/recruteur/candidatures">Tout voir &rarr;</Link>
+        <h2>{t("rec.latest")}</h2>
+        <Link to="/recruteur/candidatures">{t("common.seeAll")} &rarr;</Link>
       </div>
 
       {candidatures === null && <p className="muted">{t("common.loading")}</p>}
       {candidatures !== null && candidatures.length === 0 && (
         <div className="pf-empty">
-          <div className="pf-empty-icon">📭</div>
-          <h3>Aucune candidature pour le moment</h3>
-          <p>Publiez une offre pour commencer a recevoir des candidatures.</p>
-          <Link to="/recruteur/offres" className="pf-btn pf-btn-primary">Creer une offre</Link>
+          <h3>{t("track.none")}</h3>
+          <p>{t("rec.noAppText")}</p>
+          <Link to="/recruteur/offres" className="pf-btn pf-btn-primary">{t("rec.createOffer")}</Link>
         </div>
       )}
       {dernieres.length > 0 && (
@@ -104,13 +103,13 @@ export default function RecruteurAccueil() {
       )}
 
       <div className="rec-section-title">
-        <h2>Mes offres recentes</h2>
-        <Link to="/recruteur/offres">Gerer &rarr;</Link>
+        <h2>{t("rec.recentOffers")}</h2>
+        <Link to="/recruteur/offres">{t("rec.manage")} &rarr;</Link>
       </div>
 
       {offres === null && <p className="muted">{t("common.loading")}</p>}
       {offres !== null && offres.length === 0 && (
-        <p className="empty">Aucune offre publiee pour le moment.</p>
+        <p className="empty">{t("rec.noOffers")}</p>
       )}
       {offres !== null && offres.length > 0 && (
         <div className="rec-list">

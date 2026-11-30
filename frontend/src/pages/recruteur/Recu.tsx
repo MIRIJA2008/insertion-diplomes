@@ -40,8 +40,8 @@ export default function RecruteurRecu() {
     <div>
       <div className="pf-header">
         <div className="pf-header-copy">
-          <h1>Candidatures recues</h1>
-          <p>Suivez les candidatures et mettez a jour leur statut.</p>
+          <h1>{t("nav.received")}</h1>
+          <p>{t("recu.subtitle")}</p>
         </div>
       </div>
 
@@ -56,13 +56,12 @@ export default function RecruteurRecu() {
       {all === null && <p className="muted">{t("common.loading")}</p>}
       {all !== null && all.length === 0 && (
         <div className="pf-empty">
-          <div className="pf-empty-icon">📭</div>
-          <h3>Aucune candidature</h3>
-          <p>Vos candidatures recues apparaitront ici.</p>
+          <h3>{t("pipe.noneShort")}</h3>
+          <p>{t("recu.noneText")}</p>
         </div>
       )}
       {filtered !== null && filtered.length === 0 && all !== null && all.length > 0 && (
-        <p className="empty">Aucune candidature dans ce filtre.</p>
+        <p className="empty">{t("track.noneFilter")}</p>
       )}
       {filtered !== null && filtered.length > 0 && (
         <div className="rec-list">
@@ -76,7 +75,7 @@ export default function RecruteurRecu() {
                 </div>
               </div>
               <span className="pf-chip pf-chip-cyan">{LABEL[c.statut] ?? c.statut}</span>
-              <span className="pf-arrow">Voir &rarr;</span>
+              <span className="pf-arrow">{t("common.view")} &rarr;</span>
             </Link>
           ))}
         </div>

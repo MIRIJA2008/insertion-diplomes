@@ -72,21 +72,21 @@ export default function Register() {
               {/* CHAMPS DIPLOME AJOUTES AUTOMATIQUEMENT */}
               {role === "CANDIDAT" && (
                 <div style={{ display: "flex", flexDirection: "column", gap: ".85rem", marginTop: "1rem", padding: "1rem", background: "var(--surface-2)", borderRadius: "12px", border: "1px solid var(--bord)" }}>
-                  <h3 style={{ margin: 0, fontSize: "1rem" }}>Informations académiques</h3>
+                  <h3 style={{ margin: 0, fontSize: "1rem" }}>{t("auth.academicInfo")}</h3>
                   
                   <label>
                     Établissement
-                    <input maxLength={150} value={etablissement} onChange={(e) => setEtablissement(e.target.value)} placeholder="Ex: INSI, Université d'Antananarivo..." required />
+                    <input maxLength={150} value={etablissement} onChange={(e) => setEtablissement(e.target.value)} placeholder={t("auth.phSchool")} required />
                   </label>
                   
                   <label>
                     Niveau d'études
-                    <input maxLength={100} value={niveauEtudes} onChange={(e) => setNiveauEtudes(e.target.value)} placeholder="Ex: Licence 3, Master 1..." required />
+                    <input maxLength={100} value={niveauEtudes} onChange={(e) => setNiveauEtudes(e.target.value)} placeholder={t("auth.phLevel")} required />
                   </label>
 
                   <label>
                     Filière (ID)
-                    <input type="number" min="1" step="1" value={filiereId} onChange={(e) => setFiliereId(e.target.value)} placeholder="ID de la filière (ex: 1)" required />
+                    <input type="number" min="1" step="1" value={filiereId} onChange={(e) => setFiliereId(e.target.value)} placeholder={t("auth.phField")} required />
                   </label>
                 </div>
               )}
@@ -116,11 +116,11 @@ export default function Register() {
               <input id="org-nom" required value={orgNom} onChange={(e) => setOrgNom(e.target.value)} />
               <label htmlFor="org-type">{t("auth.orgType")}</label>
               <select id="org-type" value={orgType} onChange={(e) => setOrgType(e.target.value)}>
-                <option value="MINISTERE">Ministere</option>
-                <option value="ADMINISTRATION">Administration publique</option>
-                <option value="ENTREPRISE_PRIVEE">Entreprise privee</option>
-                <option value="ONG">ONG / association</option>
-                <option value="AUTRE">Autre</option>
+                <option value="MINISTERE">{t("org.MINISTERE")}</option>
+                <option value="ADMINISTRATION">{t("org.ADMINISTRATION")}</option>
+                <option value="ENTREPRISE_PRIVEE">{t("org.ENTREPRISE_PRIVEE")}</option>
+                <option value="ONG">{t("org.ONG")}</option>
+                <option value="AUTRE">{t("common.other")}</option>
               </select>
               <label htmlFor="org-ville">{t("auth.orgCity")}</label>
               <input id="org-ville" value={orgVille} onChange={(e) => setOrgVille(e.target.value)} />

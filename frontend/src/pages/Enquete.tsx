@@ -1,3 +1,4 @@
+import { useI18n } from "../i18n";
 import { useEffect, useState, type FormEvent } from "react";
 import { useParams } from "react-router-dom";
 import { api, ApiError } from "../api";
@@ -32,6 +33,7 @@ const MESSAGES: Record<string, string> = {
 };
 
 export default function Enquete() {
+  const { t } = useI18n();
   const { jeton = "" } = useParams();
   const [enquete, setEnquete] = useState<Enquete | null>(null);
   const [chargement, setChargement] = useState(true);
@@ -97,27 +99,27 @@ export default function Enquete() {
 
   let contenu;
   if (chargement) {
-    contenu = <p className="muted">Chargement...</p>;
+    contenu = <p className="muted">{t("common.loading")}</p>;
   } else if (lienInvalide) {
-    contenu = <div className="notice"><h1>Lien invalide</h1><p>Ce lien n'est pas valide. Verifiez-le ou contactez votre etablissement.</p></div>;
+    contenu = <div className="notice"><h1>{t("survey.invalidTitle")}</h1><p>{t("survey.invalidText")}</p></div>;
   } else if (!enquete) {
     contenu = <p className="error" role="alert">{erreur}</p>;
   } else if (envoye) {
-    contenu = <div className="notice"><p className="success">Merci, votre reponse a ete enregistree.</p></div>;
+    contenu = <div className="notice"><p className="success">{t("survey.thanks")}</p></div>;
   } else if (enquete.etat !== "OUVERTE") {
     contenu = <div className="notice"><h1>{enquete.titre}</h1><p>{MESSAGES[enquete.etat]}</p></div>;
   } else {
     contenu = (
       <form className="card" onSubmit={soumettre}>
         <h1>{enquete.titre}</h1>
-        <p className="muted">Quelques questions, environ 3 minutes.</p>
+        <p className="muted">{t("survey.intro")}</p>
 
         <label className="choice consent">
           <input type="checkbox" required checked={consentement} onChange={(e) => setConsentement(e.target.checked)} />
-          <span>J'accepte que mes reponses soient utilisees, de facon anonyme et regroupee, pour les statistiques sur l'insertion des diplomes.</span>
+          <span>{t("survey.consent")}</span>
         </label>
 
-        <label>Quelle est votre situation actuelle ?</label>
+        <label>{t("survey.qSituation")}</label>
         {SITUATIONS.map(([valeur, libelle]) => (
           <label key={valeur} className="choice">
             <input type="radio" name="situation" required checked={situation === valeur} onChange={() => setSituation(valeur)} />
@@ -127,22 +129,22 @@ export default function Enquete() {
 
         {enEmploi && (
           <>
-            <label htmlFor="secteur">Dans quel secteur travaillez-vous ?</label>
+            <label htmlFor="secteur">{t("survey.qSector")}</label>
             <select id="secteur" required value={secteur} onChange={(e) => setSecteur(e.target.value)}>
-              <option value="">Choisir...</option>
+              <option value="">{t("survey.choose")}</option>
               {enquete.secteurs.map((s) => <option key={s} value={s}>{s}</option>)}
             </select>
 
-            <label htmlFor="contrat">Quel est votre type de contrat ?</label>
+            <label htmlFor="contrat">{t("survey.qContract")}</label>
             <select id="contrat" required value={typeContrat} onChange={(e) => setTypeContrat(e.target.value)}>
-              <option value="">Choisir...</option>
+              <option value="">{t("survey.choose")}</option>
               {CONTRATS.map(([v, l]) => <option key={v} value={v}>{l}</option>)}
             </select>
 
-            <label htmlFor="delai">Apres votre diplome, au bout de combien de mois avez-vous obtenu votre premier emploi ?</label>
+            <label htmlFor="delai">{t("survey.qDelay")}</label>
             <input id="delai" type="number" inputMode="numeric" min={0} max={120} required value={delai} onChange={(e) => setDelai(e.target.value)} />
 
-            <label>La formation recue correspond-elle a votre travail ? (1 = pas du tout, 5 = tout a fait)</label>
+            <label>{t("survey.qMatch")}</label>
             <div className="scale">
               {[1, 2, 3, 4, 5].map((n) => (
                 <label key={n} className="choice">
@@ -154,10 +156,10 @@ export default function Enquete() {
           </>
         )}
 
-        <label htmlFor="ville">Dans quelle ville habitez-vous ou travaillez-vous ?</label>
+        <label htmlFor="ville">{t("survey.qCity")}</label>
         <input id="ville" required maxLength={100} value={ville} onChange={(e) => setVille(e.target.value)} />
 
-        <label htmlFor="remarque">Une remarque sur votre formation ? (facultatif)</label>
+        <label htmlFor="remarque">{t("survey.qRemark")}</label>
         <textarea id="remarque" rows={3} maxLength={500} value={remarque} onChange={(e) => setRemarque(e.target.value)} />
 
         {erreur && <p className="error" role="alert">{erreur}</p>}

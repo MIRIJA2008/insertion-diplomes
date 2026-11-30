@@ -1,3 +1,4 @@
+import { useI18n } from "../../i18n";
 import { useEffect, useState, type FormEvent } from "react";
 import { api } from "../../api";
 
@@ -14,6 +15,7 @@ const LANGUES = [
 const COULEURS = ["bleu", "violet", "rose", "cyan", "vert", "orange"];
 
 export default function CandidatParametres() {
+  const { t } = useI18n();
   const [data, setData] = useState<ProfilMoi | null>(null);
   const [langue, setLangue] = useState("fr");
   const [couleur, setCouleur] = useState("bleu");
@@ -42,14 +44,14 @@ export default function CandidatParametres() {
     }
   };
 
-  if (!data && !erreur) return <p className="muted">Chargement...</p>;
+  if (!data && !erreur) return <p className="muted">{t("common.loading")}</p>;
 
   return (
     <div>
       <div className="pf-header">
         <div className="pf-header-copy">
-          <h1>Parametres</h1>
-          <p>Personnalisez votre experience sur la plateforme.</p>
+          <h1>{t("nav.settings")}</h1>
+          <p>{t("set.subtitle")}</p>
         </div>
       </div>
 
@@ -57,7 +59,7 @@ export default function CandidatParametres() {
 
       <form onSubmit={save}>
         <div className="cand-profil-card">
-          <h3>Langue de l interface</h3>
+          <h3>{t("set.lang")}</h3>
           <div className="cand-pref-options">
             {LANGUES.map((l) => (
               <button
@@ -73,7 +75,7 @@ export default function CandidatParametres() {
         </div>
 
         <div className="cand-profil-card">
-          <h3>Couleur d accent</h3>
+          <h3>{t("set.accent")}</h3>
           <p style={{ color: "var(--texte-muet)", fontSize: ".85rem", marginBottom: "1rem" }}>
             Choisissez la couleur principale de votre interface.
           </p>
@@ -92,11 +94,11 @@ export default function CandidatParametres() {
         </div>
 
         <div className="cand-profil-card">
-          <h3>Informations personnelles</h3>
+          <h3>{t("set.personal")}</h3>
           {data && (
             <>
               <p style={{ margin: 0, marginBottom: ".5rem" }}><strong>Nom :</strong> {data.utilisateur.nom}</p>
-              <p style={{ margin: 0 }}><strong>Email :</strong> {data.utilisateur.email}</p>
+              <p style={{ margin: 0 }}><strong>{t("auth.email")} :</strong> {data.utilisateur.email}</p>
             </>
           )}
         </div>

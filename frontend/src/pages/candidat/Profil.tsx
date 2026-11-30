@@ -1,3 +1,4 @@
+import { useI18n } from "../../i18n";
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { api, apiBlob, telechargerBlob } from "../../api";
 
@@ -26,6 +27,7 @@ function formatTaille(octets: number) {
 }
 
 export default function CandidatProfil() {
+  const { t } = useI18n();
   const [data, setData] = useState<ProfilMoi | null>(null);
   const [filieres, setFilieres] = useState<Filiere[]>([]);
   const [erreurFilieres, setErreurFilieres] = useState("");
@@ -170,7 +172,7 @@ export default function CandidatProfil() {
     }
   };
 
-  if (!data && !erreur) return <p className="muted">Chargement...</p>;
+  if (!data && !erreur) return <p className="muted">{t("common.loading")}</p>;
 
   if (!data && erreur) {
     return (
@@ -187,8 +189,8 @@ export default function CandidatProfil() {
     <div>
       <div className="pf-header">
         <div className="pf-header-copy">
-          <h1>Mon profil</h1>
-          <p>Renseignez vos informations pour ameliorer vos recommandations.</p>
+          <h1>{t("nav.profile")}</h1>
+          <p>{t("prof.subtitle")}</p>
         </div>
       </div>
 
@@ -200,10 +202,9 @@ export default function CandidatProfil() {
         <h3>Mon CV</h3>
         {data?.profil?.aCv && !cvFile ? (
           <div className="cand-cv-file">
-            <div className="cand-cv-file-icon">📄</div>
             <div className="cand-cv-file-info">
               <div className="cand-cv-file-name">{data.profil.cvNom ?? "CV.pdf"}</div>
-              <div className="cand-cv-file-size">CV uploade</div>
+              <div className="cand-cv-file-size">{t("prof.cvUploaded")}</div>
             </div>
             <div style={{ display: "flex", gap: ".4rem" }}>
               <button
@@ -233,11 +234,10 @@ export default function CandidatProfil() {
             onDragLeave={() => setDragOver(false)}
             onDrop={surDrop}
           >
-            <div className="cand-cv-icon">📄</div>
             <div className="cand-cv-title">
               {cvUploading ? "Envoi en cours..." : "Cliquez ou glissez votre CV"}
             </div>
-            <div className="cand-cv-hint">PDF uniquement - max 10 Mo</div>
+            <div className="cand-cv-hint">{t("prof.cvHint")}</div>
           </div>
         )}
         <input
@@ -257,13 +257,13 @@ export default function CandidatProfil() {
       {/* Formulaire profil */}
       <form onSubmit={save}>
         <div className="cand-profil-card">
-          <h3>Formation</h3>
+          <h3>{t("prof.training")}</h3>
           <label>
             Niveau d etudes
             <input
               value={form.niveauEtudes}
               onChange={(e) => setForm({ ...form, niveauEtudes: e.target.value })}
-              placeholder="Licence 3, Master 1..."
+              placeholder={t("prof.phLevel")}
             />
           </label>
           <label>
@@ -280,7 +280,7 @@ export default function CandidatProfil() {
             <input
               value={form.etablissement}
               onChange={(e) => setForm({ ...form, etablissement: e.target.value })}
-              placeholder="INSI, Universite d Antananarivo..."
+              placeholder={t("prof.phSchool")}
             />
           </label>
           <label>
@@ -288,13 +288,13 @@ export default function CandidatProfil() {
             <input
               value={form.diplomes}
               onChange={(e) => setForm({ ...form, diplomes: e.target.value })}
-              placeholder="Licence Informatique 2025, Baccalaureat 2022"
+              placeholder={t("prof.phDiploma")}
             />
           </label>
         </div>
 
         <div className="cand-profil-card">
-          <h3>Competences et experience</h3>
+          <h3>{t("prof.skills")}</h3>
           <label>
             Competences (separes par virgule)
             <input
@@ -309,7 +309,7 @@ export default function CandidatProfil() {
               rows={4}
               value={form.experience}
               onChange={(e) => setForm({ ...form, experience: e.target.value })}
-              placeholder="Stages, projets, emplois precedents..."
+              placeholder={t("prof.phExp")}
             />
           </label>
         </div>

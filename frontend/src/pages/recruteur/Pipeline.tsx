@@ -1,3 +1,4 @@
+import { useI18n } from "../../i18n";
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { api } from "../../api";
@@ -41,6 +42,7 @@ function ilYA(date: string) {
 }
 
 export default function RecruteurPipeline() {
+  const { t } = useI18n();
   const [data, setData] = useState<PipelineData | null>(null);
   const [offres, setOffres] = useState<OffreOption[]>([]);
   const [filtreOffre, setFiltreOffre] = useState("");
@@ -55,7 +57,7 @@ export default function RecruteurPipeline() {
     setErreur("");
     api<PipelineData>(url).then(setData).catch((e) => {
       setData(null);
-      setErreur(e instanceof Error ? e.message : "Impossible de charger le pipeline.");
+      setErreur(e instanceof Error ? e.message : t("pipe.loadFail"));
     });
   };
 
@@ -89,14 +91,14 @@ export default function RecruteurPipeline() {
     <div>
       <div className="pf-header">
         <div className="pf-header-copy">
-          <h1>Pipeline de recrutement</h1>
-          <p>Suivez toutes les candidatures et prenez vos decisions en un coup d oeil.</p>
+          <h1>{t("pipe.title")}</h1>
+          <p>{t("pipe.subtitle")}</p>
         </div>
       </div>
 
       <div className="pipe-filters">
         <select value={filtreOffre} onChange={(e) => setFiltreOffre(e.target.value)}>
-          <option value="">Toutes les offres</option>
+          <option value="">{t("pipe.allOffers")}</option>
           {offres.map((o) => <option key={o.id} value={o.id}>{o.titre}</option>)}
         </select>
         {erreurOffres && <p role="alert" className="pf-alert pf-alert-error">{erreurOffres}</p>}
@@ -105,20 +107,20 @@ export default function RecruteurPipeline() {
 
       {data && data.stats.total > 0 && (
         <div className="pipe-stats">
-          <div className="pipe-stat"><div className="pipe-stat-label">Total</div><div className="pipe-stat-value">{data.stats.total}</div></div>
-          <div className="pipe-stat"><div className="pipe-stat-label">Envoyees</div><div className="pipe-stat-value" style={{ color: "#60a5fa" }}>{data.stats.parStatut.ENVOYEE ?? 0}</div></div>
-          <div className="pipe-stat"><div className="pipe-stat-label">Vues</div><div className="pipe-stat-value" style={{ color: "#a78bfa" }}>{data.stats.parStatut.VUE ?? 0}</div></div>
-          <div className="pipe-stat"><div className="pipe-stat-label">Acceptees</div><div className="pipe-stat-value" style={{ color: "#34d399" }}>{data.stats.parStatut.ACCEPTEE ?? 0}</div></div>
+          <div className="pipe-stat"><div className="pipe-stat-label">{t("track.total")}</div><div className="pipe-stat-value">{data.stats.total}</div></div>
+          <div className="pipe-stat"><div className="pipe-stat-label">{t("pipe.sent")}</div><div className="pipe-stat-value" style={{ color: "#60a5fa" }}>{data.stats.parStatut.ENVOYEE ?? 0}</div></div>
+          <div className="pipe-stat"><div className="pipe-stat-label">{t("pipe.seen")}</div><div className="pipe-stat-value" style={{ color: "#a78bfa" }}>{data.stats.parStatut.VUE ?? 0}</div></div>
+          <div className="pipe-stat"><div className="pipe-stat-label">{t("track.accepted")}</div><div className="pipe-stat-value" style={{ color: "#34d399" }}>{data.stats.parStatut.ACCEPTEE ?? 0}</div></div>
         </div>
       )}
 
-      {data === null && !erreur && <p className="muted">Chargement...</p>}
+      {data === null && !erreur && <p className="muted">{t("common.loading")}</p>}
 
       {erreur && (
         <div className="pf-empty">
-          <h3>Impossible de charger le pipeline</h3>
+          <h3>{t("pipe.loadFail")}</h3>
           <p>{erreur}</p>
-          <button className="pf-btn pf-btn-primary" onClick={charger}>Réessayer</button>
+          <button className="pf-btn pf-btn-primary" onClick={charger}>{t("common.retry")}</button>
         </div>
       )}
 
@@ -134,7 +136,7 @@ export default function RecruteurPipeline() {
                 </div>
 
                 {items.length === 0 && (
-                  <div className="pipe-empty">Aucune candidature</div>
+                  <div className="pipe-empty">{t("pipe.noneShort")}</div>
                 )}
 
                 {items.map((c) => (
@@ -183,10 +185,9 @@ export default function RecruteurPipeline() {
 
       {data !== null && data.stats.total === 0 && (
         <div className="pf-empty">
-          <div className="pf-empty-icon">📭</div>
-          <h3>Aucune candidature</h3>
-          <p>Publiez des offres pour recevoir des candidatures.</p>
-          <Link to="/recruteur/offres" className="pf-btn pf-btn-primary">Gerer mes offres</Link>
+          <h3>{t("pipe.noneShort")}</h3>
+          <p>{t("pipe.noneText")}</p>
+          <Link to="/recruteur/offres" className="pf-btn pf-btn-primary">{t("pipe.manage")}</Link>
         </div>
       )}
     </div>

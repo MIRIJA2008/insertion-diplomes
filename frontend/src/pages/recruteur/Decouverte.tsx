@@ -1,3 +1,4 @@
+import { useI18n } from "../../i18n";
 import { useCallback, useEffect, useState } from "react";
 import { api } from "../../api";
 import BackButton from "../../components/BackButton";
@@ -13,6 +14,7 @@ interface Diplome {
 }
 
 export default function RecruteurDecouverte() {
+  const { t } = useI18n();
   const [list, setList] = useState<Diplome[] | null>(null);
   const [q, setQ] = useState("");
   const [erreurChargement, setErreurChargement] = useState("");
@@ -59,16 +61,16 @@ export default function RecruteurDecouverte() {
     <div>
       <BackButton />
       <div className="pf-header">
-        <div className="pf-header-copy"><h1>Découvrir les diplômés</h1><p>Recherchez des profils correspondant à vos besoins.</p></div>
+        <div className="pf-header-copy"><h1>{t("nav.discover")}</h1><p>{t("disc.subtitle")}</p></div>
       </div>
 
       <form onSubmit={rechercher} className="pf-filters" style={{ marginBottom: "2rem", gridTemplateColumns: "1fr auto" }}>
         <div className="pf-filter">
-          <label>Recherche (nom, compétence)</label>
-          <input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Ex: React, Marketing, Rakoto..." />
+          <label>{t("disc.searchLabel")}</label>
+          <input value={q} onChange={(e) => setQ(e.target.value)} placeholder={t("disc.ph")} />
         </div>
         <div className="pf-filter pf-filter-btn">
-          <button type="submit" className="pf-btn pf-btn-primary">Rechercher</button>
+          <button type="submit" className="pf-btn pf-btn-primary">{t("common.search")}</button>
         </div>
       </form>
 
@@ -85,8 +87,8 @@ export default function RecruteurDecouverte() {
         <p className="pf-error" role="alert">{erreurInvitation}</p>
       )}
 
-      {list === null && !erreurChargement && <p className="muted">Chargement...</p>}
-      {list !== null && !erreurChargement && list.length === 0 && <p className="empty">Aucun diplômé trouvé.</p>}
+      {list === null && !erreurChargement && <p className="muted">{t("common.loading")}</p>}
+      {list !== null && !erreurChargement && list.length === 0 && <p className="empty">{t("disc.none")}</p>}
       {list !== null && !erreurChargement && list.length > 0 && (
         <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(300px, 1fr))", gap: "1rem" }}>
           {list.map((d) => (
@@ -96,7 +98,7 @@ export default function RecruteurDecouverte() {
                   {d.nom.slice(0, 2).toUpperCase()}
                 </div>
                 <div>
-                  <h3 style={{ margin: 0, fontSize: "1.1rem" }}>{d.nom} {d.profilCandidat.verifie && "✅"}</h3>
+                  <h3 style={{ margin: 0, fontSize: "1.1rem" }}>{d.nom} {d.profilCandidat.verifie && <span className="cand-badge cand-badge-acceptee">{t("common.verified")}</span>}</h3>
                   <span style={{ fontSize: ".85rem", color: "var(--texte-muet)" }}>{d.email}</span>
                 </div>
               </div>
@@ -105,7 +107,7 @@ export default function RecruteurDecouverte() {
                 {d.profilCandidat.niveauEtudes && <span className="pf-chip pf-chip-cyan">{d.profilCandidat.niveauEtudes}</span>}
               </div>
               <div style={{ fontSize: ".85rem", marginBottom: "1rem" }}>
-                <strong>Compétences :</strong> 
+                <strong>{t("cd.skills")} :</strong> 
                 {d.profilCandidat.competences.join(", ") || "Non renseignées"}
               </div>
               <button className="pf-btn pf-btn-primary" style={{ width: "100%" }} onClick={() => inviter(d.id)}>

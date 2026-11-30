@@ -79,7 +79,7 @@ export default function Offres() {
         <BackButton />
           <PageHeader
           title={t("nav.offers")}
-          subtitle="Trouvez l'opportunite qui correspond a votre parcours"
+          subtitle={t("offers.subtitle")}
           backTo="/"
           backLabel="Accueil"
         />
@@ -87,7 +87,7 @@ export default function Offres() {
         <form className="pf-filters" onSubmit={filtrer}>
           <div className="pf-filter">
             <label>{t("common.search")}</label>
-            <input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Mot-cle, titre..." />
+            <input value={q} onChange={(e) => setQ(e.target.value)} placeholder={t("offers.phKeyword")} />
           </div>
           <div className="pf-filter">
             <label>{t("offer.filterCity")}</label>
@@ -133,10 +133,9 @@ export default function Offres() {
 
         {offres !== null && offres.length === 0 && (
           <div className="pf-empty">
-            <div className="pf-empty-icon">📭</div>
-            <h3>Aucune offre ne correspond</h3>
-            <p>Essayez d'elargir vos criteres de recherche.</p>
-            <button className="pf-btn pf-btn-ghost" onClick={reinit}>Reinitialiser les filtres</button>
+            <h3>{t("offers.noMatchTitle")}</h3>
+            <p>{t("offers.noMatchText")}</p>
+            <button className="pf-btn pf-btn-ghost" onClick={reinit}>{t("offers.reset")}</button>
           </div>
         )}
 
@@ -163,7 +162,7 @@ export default function Offres() {
                   <p className="pf-desc">{o.description}</p>
                   <div className="pf-offre-footer">
                     <span>{o.lieu} - Limite {new Date(o.dateLimite).toLocaleDateString("fr-FR")}</span>
-                    <span className="pf-arrow">Voir &rarr;</span>
+                    <span className="pf-arrow">{t("common.view")} &rarr;</span>
                   </div>
                 </Link>
               ))}

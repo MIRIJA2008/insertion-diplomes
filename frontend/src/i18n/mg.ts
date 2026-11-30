@@ -1,4 +1,4 @@
-﻿export const mg = {
+export const mg = {
   "nav.home": "Fandraisana",
   "nav.offers": "Tolotr'asa",
   "nav.login": "Hiditra",
@@ -17,7 +17,7 @@
   "nav.organization": "Ny fikambanako",
   "nav.candidateSpace": "Toeran'ny nahazo diplaoma",
   "common.search": "Hitady",
-  "common.loading": "Eo am-pamenoana...",
+  "common.loading": "Miandry kely…",
   "common.error": "Nisy olana nitranga.",
   "common.save": "Hitahiry",
   "common.cancel": "Hanafoana",

@@ -64,7 +64,7 @@ export default function AdminAlertes() {
           <p>Suivez les diplômés qui nécessitent une attention particulière.</p>
         </div>
         <button className="pf-btn pf-btn-primary" onClick={generer} disabled={loading}>
-          {loading ? "Analyse..." : "⚡ Générer les alertes"}
+          {loading ? "Analyse..." : "Générer les alertes"}
         </button>
       </div>
       {erreur && <p role="alert" className="cand-error">{erreur}</p>}

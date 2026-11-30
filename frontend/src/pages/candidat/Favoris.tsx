@@ -1,4 +1,4 @@
-﻿import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { api } from "../../api";
 import { useI18n } from "../../i18n";
@@ -35,7 +35,7 @@ export default function CandidatFavoris() {
       const result = await api<FavoriItem[]>("/mes-favoris");
       setFavoris(result);
     } catch (e) {
-      setErreur(e instanceof Error ? e.message : "Impossible de charger vos favoris.");
+      setErreur(e instanceof Error ? e.message : t("fav.loadFail"));
     }
   }, []);
 
@@ -59,14 +59,14 @@ export default function CandidatFavoris() {
     <div>
       <div className="pf-header">
         <div className="pf-header-copy">
-          <h1>Mes favoris</h1>
-          <p>Les offres que vous avez sauvegardées pour les consulter plus tard.</p>
+          <h1>{t("nav.favorites")}</h1>
+          <p>{t("fav.subtitle")}</p>
         </div>
       </div>
 
       {erreur && (
         <div className="pf-empty" role="alert">
-          <h3>Impossible de charger vos favoris</h3>
+          <h3>{t("fav.loadFail")}</h3>
           <p>{erreur}</p>
           <button className="pf-btn pf-btn-primary" onClick={() => void charger()}>
             Réessayer
@@ -80,9 +80,9 @@ export default function CandidatFavoris() {
       {favoris !== null && !erreur && favoris.length === 0 && (
         <div className="pf-empty">
           <div className="pf-empty-icon">⭐</div>
-          <h3>Aucun favori pour le moment</h3>
-          <p>Cliquez sur l’étoile d’une offre pour l’ajouter à vos favoris.</p>
-          <Link to="/offres" className="pf-btn pf-btn-primary">Explorer les offres</Link>
+          <h3>{t("fav.none")}</h3>
+          <p>{t("fav.noneText")}</p>
+          <Link to="/offres" className="pf-btn pf-btn-primary">{t("home.ctaSearch")}</Link>
         </div>
       )}
       {favoris !== null && !erreur && favoris.length > 0 && (

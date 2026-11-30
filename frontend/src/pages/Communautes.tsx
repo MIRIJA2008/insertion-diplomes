@@ -207,11 +207,11 @@ export default function Communautes() {
                 <div className="muted small">{c._count.membres} {t("comm.members")} {c.filiere ? `\u00B7 ${c.filiere.code}` : ""}</div>
               </div>
             ))}
-            {chargementListe && <p className="muted small">Chargement des communautes...</p>}
+            {chargementListe && <p className="muted small">{t("common.loading")}</p>}
             {erreurListe && (
               <div>
                 <p className="msg-liste" role="alert">{erreurListe}</p>
-                <button type="button" className="secondary" onClick={() => void charger()}>Réessayer</button>
+                <button type="button" className="secondary" onClick={() => void charger()}>{t("common.retry")}</button>
               </div>
             )}
             {!chargementListe && !erreurListe && liste.length === 0 && (
@@ -235,7 +235,7 @@ export default function Communautes() {
                 <p className="msg-liste" role="alert">{erreurDetail}</p>
               )}
               {chargementDetail && (
-                <p className="muted small">Chargement de la communaute...</p>
+                <p className="muted small">{t("common.loading")}</p>
               )}
               {estMembre ? (
                 <>

@@ -1,3 +1,4 @@
+import { useI18n } from "../../i18n";
 import { useEffect, useState } from "react";
 import { Link, useParams } from "react-router-dom";
 import { api, apiBlob, telechargerBlob } from "../../api";
@@ -22,6 +23,7 @@ function initiales(nom: string) {
 }
 
 export default function RecruteurCandidatDetail() {
+  const { t } = useI18n();
   const { id } = useParams();
   const [data, setData] = useState<ProfilDetail | null>(null);
   const [erreur, setErreur] = useState("");
@@ -52,18 +54,18 @@ export default function RecruteurCandidatDetail() {
   };
   if (erreur) return (
     <div>
-      <Link to="/recruteur/candidatures" className="pf-back"><span className="pf-back-icon">&larr;</span> Retour</Link>
+      <Link to="/recruteur/candidatures" className="pf-back"><span className="pf-back-icon">&larr;</span> {t("common.back")}</Link>
       <div className="pf-alert pf-alert-error">{erreur}</div>
     </div>
   );
 
-  if (!data) return <p className="muted">Chargement...</p>;
+  if (!data) return <p className="muted">{t("common.loading")}</p>;
 
   const { utilisateur, profil } = data;
 
   return (
     <div>
-      <Link to="/recruteur/candidatures" className="pf-back"><span className="pf-back-icon">&larr;</span> Retour aux candidatures</Link>
+      <Link to="/recruteur/candidatures" className="pf-back"><span className="pf-back-icon">&larr;</span> {t("app.backToList")}</Link>
 
       <div className="rec-hero" style={{ display: "flex", gap: "1.5rem", alignItems: "center", flexWrap: "wrap" }}>
         <div className="rec-avatar rec-avatar-lg">
@@ -95,22 +97,22 @@ export default function RecruteurCandidatDetail() {
       </div>
 
       <div className="rec-profile-card">
-        <h3>Formation</h3>
-        {profil.etablissement && <p><strong>Etablissement :</strong> {profil.etablissement}</p>}
-        {profil.niveauEtudes && <p><strong>Niveau :</strong> {profil.niveauEtudes}</p>}
+        <h3>{t("prof.training")}</h3>
+        {profil.etablissement && <p><strong>{t("cd.school")} :</strong> {profil.etablissement}</p>}
+        {profil.niveauEtudes && <p><strong>{t("cd.level")} :</strong> {profil.niveauEtudes}</p>}
         {profil.diplomes.length > 0 ? (
           <div>
-            <p><strong>Diplomes :</strong></p>
+            <p><strong>{t("cd.diplomas")} :</strong></p>
             <ul style={{ margin: 0, paddingLeft: "1.25rem", color: "var(--texte-muet)" }}>
               {profil.diplomes.map((d, i) => <li key={i}>{d}</li>)}
             </ul>
           </div>
-        ) : <p className="muted">Aucun diplome renseigne.</p>}
+        ) : <p className="muted">{t("cd.noDiploma")}</p>}
       </div>
 
       <div className="rec-profile-card">
-        <h3>Competences</h3>
-        {profil.competences.length === 0 && <p className="muted">Aucune competence renseignee.</p>}
+        <h3>{t("cd.skills")}</h3>
+        {profil.competences.length === 0 && <p className="muted">{t("cd.noSkill")}</p>}
         {profil.competences.length > 0 && (
           <div className="rec-skill-list">
             {profil.competences.map((c, i) => <span key={i} className="pf-chip pf-chip-cyan">{c}</span>)}
@@ -119,8 +121,8 @@ export default function RecruteurCandidatDetail() {
       </div>
 
       <div className="rec-profile-card">
-        <h3>Experience</h3>
-        {profil.experience ? <p style={{ whiteSpace: "pre-line" }}>{profil.experience}</p> : <p className="muted">Aucune experience renseignee.</p>}
+        <h3>{t("cd.experience")}</h3>
+        {profil.experience ? <p style={{ whiteSpace: "pre-line" }}>{profil.experience}</p> : <p className="muted">{t("cd.noExp")}</p>}
       </div>
     </div>
   );

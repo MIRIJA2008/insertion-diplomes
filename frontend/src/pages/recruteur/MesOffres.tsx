@@ -91,11 +91,11 @@ export default function RecruteurMesOffres() {
     <div>
       <div className="pf-header">
         <div className="pf-header-copy">
-          <h1>Mes offres</h1>
-          <p>Gerez vos offres d emploi publiees.</p>
+          <h1>{t("nav.myOffers")}</h1>
+          <p>{t("mo.subtitle")}</p>
         </div>
         <div className="pf-header-actions">
-          <button className="pf-btn pf-btn-primary" onClick={() => setOpen(true)}>+ Publier une offre</button>
+          <button className="pf-btn pf-btn-primary" onClick={() => setOpen(true)}>+ {t("mo.publish")}</button>
         </div>
       </div>
 
@@ -106,10 +106,9 @@ export default function RecruteurMesOffres() {
       {offres === null && !erreurChargement && <p className="muted">{t("common.loading")}</p>}
       {!erreurChargement && offres !== null && offres.length === 0 && (
         <div className="pf-empty">
-          <div className="pf-empty-icon">📝</div>
-          <h3>Aucune offre publiee</h3>
-          <p>Publiez votre premiere offre pour attirer des candidats.</p>
-          <button className="pf-btn pf-btn-primary" onClick={() => setOpen(true)}>Creer une offre</button>
+          <h3>{t("mo.none")}</h3>
+          <p>{t("mo.noneText")}</p>
+          <button className="pf-btn pf-btn-primary" onClick={() => setOpen(true)}>{t("rec.createOffer")}</button>
         </div>
       )}
       {offres !== null && offres.length > 0 && (
@@ -127,10 +126,10 @@ export default function RecruteurMesOffres() {
                 <span>{o.lieu} - {o.nbCandidatures} cand.</span>
               </div>
               <div style={{ display: "flex", gap: ".5rem", flexWrap: "wrap", marginTop: ".5rem" }}>
-                <Link to={`/offres/${o.id}`} className="pf-btn" style={{ padding: ".4rem .8rem", fontSize: ".8rem" }}>Voir</Link>
-                <Link to="/recruteur/candidatures" className="pf-btn" style={{ padding: ".4rem .8rem", fontSize: ".8rem" }}>Candidatures</Link>
+                <Link to={`/offres/${o.id}`} className="pf-btn" style={{ padding: ".4rem .8rem", fontSize: ".8rem" }}>{t("common.view")}</Link>
+                <Link to="/recruteur/candidatures" className="pf-btn" style={{ padding: ".4rem .8rem", fontSize: ".8rem" }}>{t("mo.applications")}</Link>
                 {o.statut !== "CLOTUREE" && (
-                  <button className="pf-btn pf-btn-ghost" style={{ padding: ".4rem .8rem", fontSize: ".8rem" }} onClick={() => cloturer(o.id)}>Cloturer</button>
+                  <button className="pf-btn pf-btn-ghost" style={{ padding: ".4rem .8rem", fontSize: ".8rem" }} onClick={() => cloturer(o.id)}>{t("mo.close")}</button>
                 )}
               </div>
             </div>
@@ -142,30 +141,30 @@ export default function RecruteurMesOffres() {
         <div style={{ position: "fixed", inset: 0, background: "#00000088", backdropFilter: "blur(4px)", zIndex: 100, display: "grid", placeItems: "center", padding: "1rem" }}
              onClick={() => setOpen(false)}>
           <div className="card" style={{ maxWidth: 640, width: "100%", maxHeight: "90vh", overflowY: "auto" }} onClick={(e) => e.stopPropagation()}>
-            <h2 style={{ marginTop: 0 }}>Publier une offre</h2>
+            <h2 style={{ marginTop: 0 }}>{t("mo.publish")}</h2>
             <form onSubmit={creer} style={{ display: "flex", flexDirection: "column", gap: ".75rem" }}>
-              <label>Titre*<input required value={form.titre} onChange={(e) => setForm({ ...form, titre: e.target.value })} /></label>
-              <label>Description*<textarea required rows={4} value={form.description} onChange={(e) => setForm({ ...form, description: e.target.value })} /></label>
-              <label>Lieu*<input required value={form.lieu} onChange={(e) => setForm({ ...form, lieu: e.target.value })} placeholder="Antananarivo" /></label>
+              <label>{t("mo.fTitle")}*<input required value={form.titre} onChange={(e) => setForm({ ...form, titre: e.target.value })} /></label>
+              <label>{t("offer.description")}*<textarea required rows={4} value={form.description} onChange={(e) => setForm({ ...form, description: e.target.value })} /></label>
+              <label>{t("offer.place")}*<input required value={form.lieu} onChange={(e) => setForm({ ...form, lieu: e.target.value })} placeholder="Antananarivo" /></label>
               <label>Type de contrat
                 <select value={form.typeContrat} onChange={(e) => setForm({ ...form, typeContrat: e.target.value })}>
                   {["CDI","CDD","STAGE","INDEPENDANT","OCCASIONNEL"].map((c) => <option key={c} value={c}>{TYPE_LABEL[c]}</option>)}
                 </select>
               </label>
-              <label>Niveau requis<input value={form.niveauRequis} onChange={(e) => setForm({ ...form, niveauRequis: e.target.value })} /></label>
+              <label>{t("mo.fLevel")}<input value={form.niveauRequis} onChange={(e) => setForm({ ...form, niveauRequis: e.target.value })} /></label>
               <label>Filiere
                 <select value={form.filiereId} onChange={(e) => setForm({ ...form, filiereId: e.target.value })}>
                   <option value="">-</option>
                   {filieres.map((f) => <option key={f.id} value={f.id}>{f.code} - {f.intitule}</option>)}
                 </select>
               </label>
-              <label>Profil recherche<input value={form.profilRecherche} onChange={(e) => setForm({ ...form, profilRecherche: e.target.value })} /></label>
-              <label>Competences (separees par virgule)<input value={form.competences} onChange={(e) => setForm({ ...form, competences: e.target.value })} placeholder="React, Node.js..." /></label>
-              <label>Date limite*<input required type="date" value={form.dateLimite} onChange={(e) => setForm({ ...form, dateLimite: e.target.value })} /></label>
+              <label>{t("offer.profile")}<input value={form.profilRecherche} onChange={(e) => setForm({ ...form, profilRecherche: e.target.value })} /></label>
+              <label>{t("mo.fSkills")}<input value={form.competences} onChange={(e) => setForm({ ...form, competences: e.target.value })} placeholder="React, Node.js..." /></label>
+              <label>{t("offer.deadline")}*<input required type="date" value={form.dateLimite} onChange={(e) => setForm({ ...form, dateLimite: e.target.value })} /></label>
               {erreur && <div className="pf-alert pf-alert-error">{erreur}</div>}
               <div style={{ display: "flex", gap: ".5rem", justifyContent: "flex-end" }}>
-                <button type="button" className="pf-btn pf-btn-ghost" onClick={() => setOpen(false)}>Annuler</button>
-                <button type="submit" className="pf-btn pf-btn-primary">Publier</button>
+                <button type="button" className="pf-btn pf-btn-ghost" onClick={() => setOpen(false)}>{t("common.cancel")}</button>
+                <button type="submit" className="pf-btn pf-btn-primary">{t("mo.submit")}</button>
               </div>
             </form>
           </div>

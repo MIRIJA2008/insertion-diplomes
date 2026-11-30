@@ -1,7 +1,9 @@
+import { useI18n } from "../i18n";
 import { useNavigate, useLocation } from "react-router-dom";
 import { useAuth } from "../auth";
 
 export default function BackButton() {
+  const { t } = useI18n();
   const navigate = useNavigate();
   const { user } = useAuth();
   const location = useLocation();
@@ -24,7 +26,7 @@ export default function BackButton() {
 
   return (
     <button onClick={handleBack} className="pf-btn pf-btn-ghost" style={{ marginBottom: "1rem", padding: ".4rem .8rem", fontSize: ".85rem" }}>
-      <span style={{ fontSize: "1.1rem", marginRight: ".35rem" }}>&larr;</span> Retour
+      <span style={{ fontSize: "1.1rem", marginRight: ".35rem" }}>&larr;</span> {t("common.back")}
     </button>
   );
 }

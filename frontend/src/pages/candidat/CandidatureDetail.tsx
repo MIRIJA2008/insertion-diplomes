@@ -1,4 +1,5 @@
-﻿import { useEffect, useState } from "react";
+import { useI18n } from "../../i18n";
+import { useEffect, useState } from "react";
 import { Link, useParams } from "react-router-dom";
 import { api } from "../../api";
 import { useAuth } from "../../auth";
@@ -30,6 +31,7 @@ const BADGE: any = {
 };
 
 export default function CandidatureDetail() {
+  const { t } = useI18n();
   const { id } = useParams();
   const { user } = useAuth();
   const [data, setData] = useState<Detail | null>(null);
@@ -65,16 +67,16 @@ export default function CandidatureDetail() {
 
   if (erreur) return (
     <div>
-      <Link to={retourTo} className="pf-back"><span className="pf-back-icon">&larr;</span> Retour</Link>
+      <Link to={retourTo} className="pf-back"><span className="pf-back-icon">&larr;</span> {t("common.back")}</Link>
       <div className="pf-alert pf-alert-error">{erreur}</div>
     </div>
   );
 
-  if (!data) return <p className="muted">Chargement…</p>;
+  if (!data) return <p className="muted">{t("common.loading")}</p>;
 
   return (
     <div>
-      <Link to={retourTo} className="pf-back"><span className="pf-back-icon">&larr;</span> Retour aux candidatures</Link>
+      <Link to={retourTo} className="pf-back"><span className="pf-back-icon">&larr;</span> {t("app.backToList")}</Link>
 
       <div className="cand-detail-grid">
         <div className="cand-detail-main">
@@ -87,26 +89,26 @@ export default function CandidatureDetail() {
               <span className={`cand-badge ${BADGE[data.statut] || ""}`}>{data.statut}</span>
             </div>
             <div className="cand-detail-meta">
-              <span><strong>Envoyée le :</strong> {new Date(data.dateEnvoi).toLocaleDateString("fr-FR")}</span>
+              <span><strong>{t("app.sentOn")} :</strong> {new Date(data.dateEnvoi).toLocaleDateString("fr-FR")}</span>
             </div>
           </div>
 
           {isRecruteur && (
             <div className="cand-detail-card">
-              <h3>Diplômé</h3>
+              <h3>{t("auth.candidate")}</h3>
               <p><strong>{data.candidat.nom}</strong></p>
               <p>{data.candidat.email}</p>
-              <Link to={`/recruteur/candidat/${data.candidat.id}`} className="pf-btn" style={{ marginTop: "1rem" }}>Voir le profil complet</Link>
+              <Link to={`/recruteur/candidat/${data.candidat.id}`} className="pf-btn" style={{ marginTop: "1rem" }}>{t("app.viewProfile")}</Link>
             </div>
           )}
 
           <div className="cand-detail-card">
-            <h3>Lettre de motivation</h3>
-            {data.lettre ? <div className="cand-lettre">{data.lettre}</div> : <p className="muted">Aucune lettre fournie.</p>}
+            <h3>{t("app.letter")}</h3>
+            {data.lettre ? <div className="cand-lettre">{data.lettre}</div> : <p className="muted">{t("app.noLetter")}</p>}
           </div>
 
           <div className="cand-detail-card">
-            <h3>Historique</h3>
+            <h3>{t("app.history")}</h3>
             <div className="cand-timeline-v">
               {data.historique && data.historique.map((h, i) => (
                 <div key={h.id} className={`cand-timeline-v-item ${i === 0 ? "current" : ""}`}>
@@ -125,15 +127,15 @@ export default function CandidatureDetail() {
         <div className="cand-detail-side">
           {isRecruteur && (
             <div className="cand-detail-card">
-              <h3>Prendre une décision</h3>
+              <h3>{t("app.decision")}</h3>
               <div style={{ display: "flex", flexDirection: "column", gap: "1rem" }}>
                 <select value={statut} onChange={(e) => setStatut(e.target.value)} style={{ padding: ".6rem", borderRadius: "8px", border: "1px solid var(--bord)", background: "var(--surface-2)" }}>
-                  <option value="ENVOYEE">Envoyée</option>
-                  <option value="VUE">Consultée</option>
-                  <option value="ACCEPTEE">Acceptée</option>
-                  <option value="REFUSEE">Refusée</option>
+                  <option value="ENVOYEE">{t("app.st.ENVOYEE")}</option>
+                  <option value="VUE">{t("app.st.VUE")}</option>
+                  <option value="ACCEPTEE">{t("app.st.ACCEPTEE")}</option>
+                  <option value="REFUSEE">{t("app.st.REFUSEE")}</option>
                 </select>
-                <textarea placeholder="Commentaire (facultatif)…" rows={3} value={commentaire} onChange={(e) => setCommentaire(e.target.value)} style={{ padding: ".6rem", borderRadius: "8px", border: "1px solid var(--bord)", background: "var(--surface-2)", fontFamily: "inherit" }} />
+                <textarea placeholder={t("app.phComment")} rows={3} value={commentaire} onChange={(e) => setCommentaire(e.target.value)} style={{ padding: ".6rem", borderRadius: "8px", border: "1px solid var(--bord)", background: "var(--surface-2)", fontFamily: "inherit" }} />
                 <button className="pf-btn pf-btn-primary" onClick={changerStatut} disabled={saving}>
                   {saving ? "Enregistrement…" : "Enregistrer la décision"}
                 </button>

@@ -49,7 +49,7 @@ export default function CandidatSuivi() {
       const result = await api<Candidature[]>("/mes-candidatures");
       setAll(result);
     } catch (err) {
-      setErreur(err instanceof Error ? err.message : "Impossible de charger vos candidatures.");
+      setErreur(err instanceof Error ? err.message : t("track.loadFail"));
     }
   }, []);
 
@@ -78,17 +78,17 @@ export default function CandidatSuivi() {
     <div>
       <div className="pf-header">
         <div className="pf-header-copy">
-          <h1>Mes candidatures</h1>
-          <p>Suivez l evolution de vos candidatures envoyees.</p>
+          <h1>{t("nav.applications")}</h1>
+          <p>{t("track.subtitle")}</p>
         </div>
       </div>
 
       {all !== null && all.length > 0 && (
         <div className="cand-stats" style={{ marginBottom: "1.5rem" }}>
-          <div className="cand-stat"><div className="cand-stat-label">Total</div><div className="cand-stat-value">{stats.total}</div></div>
-          <div className="cand-stat"><div className="cand-stat-label">En attente</div><div className="cand-stat-value">{stats.envoyees + stats.vues}</div></div>
-          <div className="cand-stat"><div className="cand-stat-label">Acceptees</div><div className="cand-stat-value" style={{ color: "#34d399" }}>{stats.acceptees}</div></div>
-          <div className="cand-stat"><div className="cand-stat-label">Refusees</div><div className="cand-stat-value" style={{ color: "#fb7185" }}>{stats.refusees}</div></div>
+          <div className="cand-stat"><div className="cand-stat-label">{t("track.total")}</div><div className="cand-stat-value">{stats.total}</div></div>
+          <div className="cand-stat"><div className="cand-stat-label">{t("track.pending")}</div><div className="cand-stat-value">{stats.envoyees + stats.vues}</div></div>
+          <div className="cand-stat"><div className="cand-stat-label">{t("track.accepted")}</div><div className="cand-stat-value" style={{ color: "#34d399" }}>{stats.acceptees}</div></div>
+          <div className="cand-stat"><div className="cand-stat-label">{t("track.refused")}</div><div className="cand-stat-value" style={{ color: "#fb7185" }}>{stats.refusees}</div></div>
         </div>
       )}
 
@@ -102,7 +102,7 @@ export default function CandidatSuivi() {
 
       {erreur && (
         <div className="pf-empty" role="alert">
-          <h3>Impossible de charger vos candidatures</h3>
+          <h3>{t("track.loadFail")}</h3>
           <p>{erreur}</p>
           <button className="pf-btn pf-btn-primary" onClick={() => void charger()}>
             Réessayer
@@ -112,14 +112,13 @@ export default function CandidatSuivi() {
       {all === null && !erreur && <p className="muted">{t("common.loading")}</p>}
       {all !== null && all.length === 0 && (
         <div className="pf-empty">
-          <div className="pf-empty-icon">📝</div>
-          <h3>Aucune candidature pour le moment</h3>
-          <p>Explorez les offres et postulez a celles qui vous correspondent.</p>
-          <Link to="/offres" className="pf-btn pf-btn-primary">Explorer les offres</Link>
+          <h3>{t("track.none")}</h3>
+          <p>{t("track.noneText")}</p>
+          <Link to="/offres" className="pf-btn pf-btn-primary">{t("home.ctaSearch")}</Link>
         </div>
       )}
       {filtered !== null && filtered.length === 0 && all !== null && all.length > 0 && (
-        <p className="empty">Aucune candidature dans ce filtre.</p>
+        <p className="empty">{t("track.noneFilter")}</p>
       )}
       {filtered !== null && filtered.length > 0 && (
         <div className="cand-list">

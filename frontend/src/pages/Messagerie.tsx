@@ -124,11 +124,11 @@ export default function Messagerie() {
                 </div>
               );
             })}
-            {chargementConversations && <p className="muted small">Chargement...</p>}
+            {chargementConversations && <p className="muted small">{t("common.loading")}</p>}
             {erreurConversations && (
               <div>
                 <p role="alert" className="msg-liste">{erreurConversations}</p>
-                <button type="button" className="secondary" onClick={() => void charger()}>Réessayer</button>
+                <button type="button" className="secondary" onClick={() => void charger()}>{t("common.retry")}</button>
               </div>
             )}
             {!chargementConversations && !erreurConversations && conversations.length === 0 && <p className="muted small">{t("common.none")}</p>}
@@ -140,11 +140,11 @@ export default function Messagerie() {
           {selection && (
             <>
               <div className="msg-liste">
-                {chargementMessages && <p className="muted small">Chargement des messages...</p>}
+                {chargementMessages && <p className="muted small">{t("common.loading")}</p>}
                 {erreurMessages && (
                   <div>
                     <p role="alert" className="msg-liste">{erreurMessages}</p>
-                    <button type="button" className="secondary" onClick={() => selection && void ouvrir(selection)}>Réessayer</button>
+                    <button type="button" className="secondary" onClick={() => selection && void ouvrir(selection)}>{t("common.retry")}</button>
                   </div>
                 )}
                 {!chargementMessages && !erreurMessages && messages.map((m) => (
