@@ -36,6 +36,8 @@ import RecruteurDecouverte from "./pages/recruteur/Decouverte";
 import NotificationsPage from "./pages/Notifications";
 import Communautes from "./pages/Communautes";
 import Messagerie from "./pages/Messagerie";
+import Catalogue from "./pages/Catalogue";
+import Presentation from "./pages/Presentation";
 
 function AccueilSelonRole() {
   const { user } = useAuth();
@@ -56,6 +58,7 @@ export default function App() {
     <Routes>
       {/* Routes publiques */}
       <Route path="/" element={<Home />} />
+      <Route path="/presentation" element={<Presentation />} />
       <Route path="/offres" element={<Offres />} />
       <Route path="/offres/:id" element={<OffreDetail />} />
       <Route path="/login" element={<Login />} />
@@ -79,7 +82,7 @@ export default function App() {
         </Route>
 
         <Route element={<RequireRole roles={["CANDIDAT"]} />}>
-          <Route path="/candidat" element={<CandidatAccueil />} />
+          {/* accueil candidat deplace */}
           <Route path="/candidat/profil" element={<CandidatProfil />} />
           <Route path="/candidat/candidatures" element={<CandidatSuivi />} />
           <Route path="/candidat/candidature/:id" element={<CandidatureDetail />} />
@@ -89,7 +92,7 @@ export default function App() {
         </Route>
 
         <Route element={<RequireRole roles={["RECRUTEUR"]} />}>
-          <Route path="/recruteur" element={<RecruteurAccueil />} />
+          {/* accueil recruteur deplace */}
           <Route path="/recruteur/offres" element={<RecruteurMesOffres />} />
           <Route path="/recruteur/candidatures" element={<RecruteurRecu />} />
           <Route path="/recruteur/pipeline" element={<RecruteurPipeline />} />
@@ -99,6 +102,15 @@ export default function App() {
           <Route path="/recruteur/decouvrir" element={<RecruteurDecouverte />} />
         </Route>
 
+        <Route element={<RequireRole roles={["CANDIDAT", "ADMIN"]} />}>
+          <Route path="/candidat" element={<CandidatAccueil />} />
+        </Route>
+        <Route element={<RequireRole roles={["RECRUTEUR", "ADMIN"]} />}>
+          <Route path="/recruteur" element={<RecruteurAccueil />} />
+        </Route>
+        <Route element={<RequireRole roles={["ADMIN", "CONSULTANT", "RECRUTEUR", "CANDIDAT"]} />}>
+          <Route path="/filieres-metfp" element={<Catalogue />} />
+        </Route>
         <Route path="/communautes" element={<Communautes />} />
         <Route path="/messages" element={<Messagerie />} />
         <Route path="/notifications" element={<NotificationsPage />} />

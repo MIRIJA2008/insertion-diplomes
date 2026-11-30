@@ -50,7 +50,9 @@ function Contenu() {
             <NavLink to="/tableau-de-bord/audit">Journal d’audit</NavLink>
             <NavLink to="/tableau-de-bord/suggestions">Suggestions</NavLink>
             {user.role === "ADMIN" && <NavLink to="/campagnes">Campagnes</NavLink>}
+            {user.role === "ADMIN" && (<><NavLink to="/candidat" end>Aperçu : espace diplômé</NavLink><NavLink to="/recruteur" end>Aperçu : espace recruteur</NavLink></>)}
             <NavLink to="/offres">Offres d’emploi</NavLink>
+            <NavLink to="/filieres-metfp">Catalogue des filières</NavLink>
             <NavLink to="/communautes">Communautés</NavLink>
             <NavLink to="/messages">Messages</NavLink>
           </>
@@ -64,6 +66,7 @@ function Contenu() {
             <NavLink to="/candidat/candidatures">{t("nav.applications")}</NavLink>
             <NavLink to="/candidat/favoris">{t("nav.favorites")}</NavLink>
             <NavLink to="/candidat/alertes">{t("nav.alerts")}</NavLink>
+            <NavLink to="/filieres-metfp">{t("nav.catalog")}</NavLink>
             <NavLink to="/communautes">{t("nav.communities")}</NavLink>
             <NavLink to="/messages">{t("nav.messages")}</NavLink>
             <NavLink to="/notifications">{t("nav.notifications")}</NavLink>
@@ -79,6 +82,7 @@ function Contenu() {
             <NavLink to="/recruteur/offres">{t("nav.myOffers")}</NavLink>
             <NavLink to="/recruteur/candidatures">{t("nav.received")}</NavLink>
             <NavLink to="/recruteur/pipeline">{t("nav.pipeline")}</NavLink>
+            <NavLink to="/filieres-metfp">{t("nav.catalog")}</NavLink>
             <NavLink to="/communautes">{t("nav.communities")}</NavLink>
             <NavLink to="/messages">{t("nav.messages")}</NavLink>
             <NavLink to="/notifications">{t("nav.notifications")}</NavLink>
@@ -86,7 +90,7 @@ function Contenu() {
         )}
 
         <div className="spacer" />
-        <Link to="/" className="sidebar-public-link">{admin ? "Site public" : t("nav.publicSite")}</Link>
+        <Link to="/presentation" className="sidebar-public-link">{admin ? "Site public" : t("nav.publicSite")}</Link>
         <button className="secondary" onClick={logout}>{t("nav.logout")}</button>
       </aside>
 

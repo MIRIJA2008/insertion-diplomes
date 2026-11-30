@@ -30,3 +30,8 @@ audit-i18n.txt
 *security-backup*
 rapport-decoupe/
 rapport-audit-textes-interface.txt
+
+diagnostic-2.txt
+audit-restant.txt
+*.old
+frontend/dist/

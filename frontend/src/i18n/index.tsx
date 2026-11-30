@@ -4,12 +4,14 @@ import { mg } from "./mg";
 import { frExtra, mgExtra } from "./extra";
 import { frPages, mgPages } from "./pages";
 import { frPages2, mgPages2 } from "./pages2";
+import { frAccueil, mgAccueil } from "./accueil";
+import { frCatalogue, mgCatalogue } from "./catalogue";
 
 export type Langue = "fr" | "mg";
 
 const DICTIONNAIRES: Record<Langue, Record<string, string>> = {
-  fr: { ...fr, ...frExtra, ...frPages, ...frPages2 },
-  mg: { ...mg, ...mgExtra, ...mgPages, ...mgPages2 },
+  fr: { ...fr, ...frExtra, ...frPages, ...frPages2, ...frAccueil, ...frCatalogue },
+  mg: { ...mg, ...mgExtra, ...mgPages, ...mgPages2, ...mgAccueil, ...mgCatalogue },
 };
 
 interface I18nValue {
