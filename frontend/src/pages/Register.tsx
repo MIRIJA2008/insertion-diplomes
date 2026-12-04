@@ -72,7 +72,7 @@ export default function Register() {
               {/* CHAMPS DIPLOME AJOUTES AUTOMATIQUEMENT */}
               {role === "CANDIDAT" && (
                 <div style={{ display: "flex", flexDirection: "column", gap: ".85rem", marginTop: "1rem", padding: "1rem", background: "var(--surface-2)", borderRadius: "12px", border: "1px solid var(--bord)" }}>
-                  <h3 style={{ margin: 0, fontSize: "1rem" }}>{t("auth.academicInfo")}</h3>
+                  <h3 style={{ margin: 0, fontSize: "1rem" }}>{t("auth.academicInfo")}</h3><p className="muted small">{t("auth.technicalOnly")}</p>
                   
                   <label>
                     Établissement
@@ -81,7 +81,7 @@ export default function Register() {
                   
                   <label>
                     Niveau d'études
-                    <input maxLength={100} value={niveauEtudes} onChange={(e) => setNiveauEtudes(e.target.value)} placeholder={t("auth.phLevel")} required />
+                    <select value={niveauEtudes} onChange={(e) => setNiveauEtudes(e.target.value)} required><option value="">{t("auth.levelChoose")}</option><option value="Bac techno">Bac techno</option><option value="Bac pro">Bac pro</option><option value="BEP">BEP</option><option value="CAP">CAP</option><option value="CFA">CFA</option><option value="CAPS">CAPS</option><option value="Enseignement supérieur technique">{t("auth.levelHigher")}</option></select>
                   </label>
 
                   <label>
