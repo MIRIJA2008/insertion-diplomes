@@ -35,3 +35,6 @@ diagnostic-2.txt
 audit-restant.txt
 *.old
 frontend/dist/
+
+*-backup
+*.deploy-backup
