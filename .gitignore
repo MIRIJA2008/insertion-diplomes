@@ -38,3 +38,7 @@ frontend/dist/
 
 *-backup
 *.deploy-backup
+
+*-backup
+*.deploy-backup
+deploy-diagnostic.txt
