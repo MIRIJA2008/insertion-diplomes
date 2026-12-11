@@ -1,4 +1,4 @@
-databases:
+﻿databases:
   - name: insertion-diplomes-db
     plan: free
     region: frankfurt
