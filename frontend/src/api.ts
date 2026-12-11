@@ -17,6 +17,10 @@ export interface Session {
 const KEY = "session";
 const API_BASE_URL = (import.meta.env.VITE_API_URL ?? "").replace(/\/$/, "");
 
+export function apiUrl(path: string) {
+  return `${API_BASE_URL}/api${path}`;
+}
+
 export function getSession(): Session | null {
   try {
     const raw = sessionStorage.getItem(KEY);
@@ -45,7 +49,7 @@ interface Options {
 export async function api<T>(path: string, options: Options = {}): Promise<T> {
   const session = getSession();
   const hasBody = options.body !== undefined;
-  const res = await fetch(`${API_BASE_URL}/api${path}`, {
+  const res = await fetch(apiUrl(path), {
     method: options.method ?? "GET",
     headers: {
       ...(hasBody ? { "Content-Type": "application/json" } : {}),
@@ -72,7 +76,7 @@ export async function api<T>(path: string, options: Options = {}): Promise<T> {
 
 export async function apiBlob(path: string): Promise<Blob> {
   const session = getSession();
-  const res = await fetch(`${API_BASE_URL}/api${path}`, {
+  const res = await fetch(apiUrl(path), {
     method: "GET",
     headers: session ? { Authorization: `Bearer ${session.token}` } : {},
   });

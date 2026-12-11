@@ -1,5 +1,5 @@
 ﻿import { useCallback, useEffect, useState, type FormEvent } from "react";
-import { api, getSession } from "../api";
+import { api, apiUrl, getSession } from "../api";
 import { useAuth } from "../auth";
 
 interface Campagne {
@@ -197,7 +197,7 @@ export default function Campagnes() {
     setErreur("");
     try {
       const session = getSession();
-      const res = await fetch(`/api/campagnes/${selection.id}/invitations/${inv.id}/qrcode`, {
+      const res = await fetch(apiUrl(`/campagnes/${selection.id}/invitations/${inv.id}/qrcode`), {
         headers: session ? { Authorization: `Bearer ${session.token}` } : {},
       });
       if (!res.ok) throw new Error("QR code indisponible");

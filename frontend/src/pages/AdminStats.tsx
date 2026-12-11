@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useState } from "react";
-import { api } from "../api";
+import { api, apiBlob, telechargerBlob } from "../api";
 import BackButton from "../components/BackButton";
 
 interface StatsData {
@@ -22,6 +22,14 @@ const LABELS_SITUATION: any = {
 export default function AdminStats() {
   const [data, setData] = useState<StatsData | null>(null);
   const [erreur, setErreur] = useState("");
+
+  const exporter = async (path: string, nom: string) => {
+    try {
+      telechargerBlob(await apiBlob(path), nom);
+    } catch (e) {
+      setErreur(e instanceof Error ? e.message : "Export impossible.");
+    }
+  };
 
   const charger = useCallback(async () => {
     setData(null);
@@ -68,12 +76,12 @@ export default function AdminStats() {
 
       {/* TAUX DE VERIFICATION */}
             <div style={{ display: "flex", gap: "1rem", marginBottom: "2rem" }}>
-        <a href="/api/admin/export/diplomes" download className="pf-btn pf-btn-ghost">
+        <button type="button" onClick={() => void exporter("/admin/export/diplomes", "diplomes.csv")} className="pf-btn pf-btn-ghost">
           Exporter les diplômés (CSV)
-        </a>
-        <a href="/api/admin/export/stats" download className="pf-btn pf-btn-ghost">
+        </button>
+        <button type="button" onClick={() => void exporter("/admin/export/stats", "statistiques.csv")} className="pf-btn pf-btn-ghost">
           Exporter les statistiques (CSV)
-        </a>
+        </button>
       </div>
       <div className="cand-stats" style={{ marginBottom: "2rem" }}>
         <div className="cand-stat">
