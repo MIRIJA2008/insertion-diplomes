@@ -196,7 +196,7 @@ offresRoutes.get("/:id", authenticateOptional, async (req, res, next) => {
 });
 
 // Creation (recruteur)
-offresRoutes.post("/", authenticate, requireRole("RECRUTEUR", "ADMIN"), async (req, res, next) => {
+offresRoutes.post("/", authenticate, requireRole("RECRUTEUR"), async (req, res, next) => {
   try {
     const data = offreSchema.parse(req.body);
     if (data.dateLimite.getTime() < Date.now()) {
