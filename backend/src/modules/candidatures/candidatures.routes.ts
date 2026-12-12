@@ -15,7 +15,7 @@ const offreIdQuerySchema = z.object({
 });
 
 // Postuler (candidat) - refuse si l'offre est cloturee
-candidaturesRoutes.post("/offres/:id/postuler", authenticate, requireRole("CANDIDAT", "ADMIN"), async (req, res, next) => {
+candidaturesRoutes.post("/offres/:id/postuler", authenticate, requireRole("CANDIDAT"), async (req, res, next) => {
   try {
     const { lettre } = z.object({ lettre: z.string().max(2000).optional() }).parse(req.body ?? {});
     const offre = await prisma.offre.findUnique({ where: { id: idSchema.parse(req.params.id) } });
