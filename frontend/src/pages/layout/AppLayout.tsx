@@ -18,7 +18,7 @@ function Contenu() {
     api<{ notifications: Notification[]; total: number }>("/notifications").then((r) => setNotifs(r.notifications)).catch(() => setNotifs([]));
   }, []);
 
-  // Espace administrateur : franÃ§ais uniquement
+  // Espace administrateur : français uniquement
   useEffect(() => {
     if (admin && langue !== "fr") definirLangue("fr");
   }, [admin, langue]);
@@ -41,18 +41,18 @@ function Contenu() {
         {admin && (
           <>
             <NavLink to="/tableau-de-bord">Tableau de bord</NavLink>
-            <NavLink to="/filieres">FiliÃ¨res</NavLink>
-            <NavLink to="/admin/diplomes">Suivi des diplÃ´mÃ©s</NavLink>
+            <NavLink to="/filieres">Filières</NavLink>
+            <NavLink to="/admin/diplomes">Suivi des diplômés</NavLink>
             <NavLink to="/admin/organismes">Recruteurs &amp; Organismes</NavLink>
             <NavLink to="/admin/stats">Rapports &amp; Stats</NavLink>
             <NavLink to="/admin/alertes">Alertes &amp; Suivi</NavLink>
-            <NavLink to="/tableau-de-bord/audit">Journal dâ€™audit</NavLink>
+            <NavLink to="/tableau-de-bord/audit">Journal d’audit</NavLink>
             <NavLink to="/tableau-de-bord/suggestions">Suggestions</NavLink>
             {user.role === "ADMIN" && <NavLink to="/campagnes">Campagnes</NavLink>}
-            {user.role === "ADMIN" && (<><NavLink to="/candidat" end>AperÃ§u : espace diplÃ´mÃ©</NavLink><NavLink to="/recruteur" end>AperÃ§u : espace recruteur</NavLink></>)}
-            <NavLink to="/offres">Offres dâ€™emploi</NavLink>
-            <NavLink to="/filieres-metfp">Catalogue des filiÃ¨res</NavLink>
-            <NavLink to="/communautes">CommunautÃ©s</NavLink>
+            {user.role === "ADMIN" && (<><NavLink to="/candidat" end>Aperçu : espace diplômé</NavLink><NavLink to="/recruteur" end>Aperçu : espace recruteur</NavLink></>)}
+            <NavLink to="/offres">Offres d’emploi</NavLink>
+            <NavLink to="/filieres-metfp">Catalogue des filières</NavLink>
+            <NavLink to="/communautes">Communautés</NavLink>
             <NavLink to="/messages">Messages</NavLink>
           </>
         )}
@@ -60,7 +60,7 @@ function Contenu() {
         {user.role === "CANDIDAT" && (
           <>
             <NavLink to="/candidat" end>{t("nav.candidateSpace")}</NavLink>
-            <NavLink to="/offres">{t("nav.offers")}</NavLink>
+            <NavLink to="/offres">Offres d’emploi</NavLink>
             <NavLink to="/candidat/profil">{t("nav.profile")}</NavLink>
             <NavLink to="/candidat/candidatures">{t("nav.applications")}</NavLink>
             <NavLink to="/candidat/favoris">{t("nav.favorites")}</NavLink>
@@ -134,3 +134,4 @@ function Contenu() {
 export default function AppLayout() {
   return <Contenu />;
 }
+
