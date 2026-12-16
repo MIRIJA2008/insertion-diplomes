@@ -1,7 +1,7 @@
 import { Router } from "express";
 import rateLimit from "express-rate-limit";
 import { authenticate } from "../../middlewares/authenticate";
-import { loginHandler, meHandler } from "./auth.controller";
+import { confirmerEmailHandler, loginHandler, meHandler } from "./auth.controller";
 
 const loginLimiter = rateLimit({
   windowMs: 15 * 60 * 1000,
@@ -13,6 +13,7 @@ const loginLimiter = rateLimit({
 
 const router = Router();
 router.post("/login", loginLimiter, loginHandler);
+router.get("/confirm-email", confirmerEmailHandler);
 router.get("/me", authenticate, meHandler);
 
 export default router;

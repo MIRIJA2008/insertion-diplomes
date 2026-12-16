@@ -15,6 +15,9 @@ export async function login(email: string, motDePasse: string) {
   if (!utilisateur || !ok) {
     throw new HttpError(401, "Identifiants invalides");
   }
+  if (!utilisateur.emailVerifie) {
+    throw new HttpError(403, "Veuillez confirmer votre adresse e-mail avant de vous connecter");
+  }
   const token = jwt.sign({ role: utilisateur.role }, env.JWT_SECRET, {
     subject: String(utilisateur.id),
     expiresIn: env.JWT_EXPIRES_IN_SECONDS,
@@ -29,6 +32,21 @@ export async function login(email: string, motDePasse: string) {
       role: utilisateur.role,
     },
   };
+}
+
+export async function confirmerEmail(token: string) {
+  const utilisateur = await prisma.utilisateur.findUnique({
+    where: { emailVerificationToken: token },
+    select: { id: true, emailVerificationExpireLe: true },
+  });
+  if (!utilisateur || !utilisateur.emailVerificationExpireLe || utilisateur.emailVerificationExpireLe < new Date()) {
+    throw new HttpError(400, "Le lien de confirmation est invalide ou expiré");
+  }
+  await prisma.utilisateur.update({
+    where: { id: utilisateur.id },
+    data: { emailVerifie: true, emailVerificationToken: null, emailVerificationExpireLe: null },
+  });
+  return { message: "Adresse e-mail confirmée" };
 }
 
 export async function getProfile(id: number) {

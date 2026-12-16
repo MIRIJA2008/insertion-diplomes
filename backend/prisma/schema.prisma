@@ -62,6 +62,9 @@ model Utilisateur {
   nom            String
   email          String   @unique
   motDePasseHash String
+  emailVerifie   Boolean  @default(true)
+  emailVerificationToken String? @unique
+  emailVerificationExpireLe DateTime?
   role           Role     @default(CONSULTANT)
   langue         String   @default("fr")
   couleurAccent  String   @default("bleu")

@@ -4,6 +4,8 @@ import bcrypt from "bcryptjs";
 import { z } from "zod";
 import { prisma } from "../../config/prisma";
 import { HttpError } from "../../utils/httpError";
+import { randomBytes } from "node:crypto";
+import { envoyerEmailConfirmation } from "../../utils/email";
 
 const schema = z.object({
   nom: z.string().trim().min(2).max(100),
@@ -55,12 +57,17 @@ inscriptionRoutes.post("/", inscriptionLimiter, async (req, res, next) => {
     const existe = await prisma.utilisateur.findUnique({ where: { email: data.email } });
     if (existe) throw new HttpError(409, "Cet e-mail est deja utilise");
     const motDePasseHash = await bcrypt.hash(data.motDePasse, 12);
+    const emailVerificationToken = randomBytes(32).toString("hex");
+    const emailVerificationExpireLe = new Date(Date.now() + 24 * 60 * 60 * 1000);
     
     const utilisateur = await prisma.utilisateur.create({
       data: {
         nom: data.nom,
         email: data.email,
         motDePasseHash,
+        emailVerifie: false,
+        emailVerificationToken,
+        emailVerificationExpireLe,
         role: data.role,
         ...(data.role === "RECRUTEUR" && data.organisme
           ? { organisme: { create: { ...data.organisme } } }
@@ -76,7 +83,13 @@ inscriptionRoutes.post("/", inscriptionLimiter, async (req, res, next) => {
       },
       select: { id: true, nom: true, email: true, role: true },
     });
-    res.status(201).json(utilisateur);
+    try {
+      await envoyerEmailConfirmation(utilisateur.email, utilisateur.nom, emailVerificationToken);
+    } catch (emailError) {
+      console.error("Echec d’envoi de l’e-mail de confirmation", emailError);
+      throw new HttpError(503, "Le compte a été créé, mais l’e-mail de confirmation n’a pas pu être envoyé");
+    }
+    res.status(201).json({ ...utilisateur, message: "Compte créé. Consultez votre boîte e-mail pour confirmer votre adresse." });
   } catch (e) {
     next(e);
   }
