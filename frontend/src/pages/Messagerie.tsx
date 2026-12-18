@@ -8,6 +8,7 @@ interface Conversation {
   messages: { contenu: string; envoyeLe: string }[];
 }
 interface Message { id: number; contenu: string; envoyeLe: string; auteur: { id: number; nom: string } }
+interface Destinataire { id: number; nom: string; email: string; role: string }
 
 export default function Messagerie() {
   const { t } = useI18n();
@@ -16,6 +17,7 @@ export default function Messagerie() {
   const [messages, setMessages] = useState<Message[]>([]);
   const [brouillon, setBrouillon] = useState("");
   const [destinataire, setDestinataire] = useState("");
+  const [destinataires, setDestinataires] = useState<Destinataire[]>([]);
   const [erreurConversations, setErreurConversations] = useState("");
   const [erreurMessages, setErreurMessages] = useState("");
   const [erreurAction, setErreurAction] = useState("");
