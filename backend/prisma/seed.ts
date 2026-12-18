@@ -1,4 +1,4 @@
-import { PrismaClient, Role, TypeOrganisme, TypeContrat, StatutCandidature, TypeConversation } from "@prisma/client";
+﻿import { PrismaClient, Role, TypeOrganisme, TypeContrat, StatutCandidature, TypeConversation } from "@prisma/client";
 import bcrypt from "bcryptjs";
 
 const prisma = new PrismaClient();
@@ -168,34 +168,19 @@ async function main() {
       profilRecherche: "Experience confirmee.",
       lieu: "Antananarivo", typeContrat: TypeContrat.CDI, dateLimite: jours(-10) },
     { organismeId: orgEnt.id, titre: "Charge de communication digitale",
-      description: "Developpez la visibilite de nos produits.
-
-Missions :
-- Calendrier editorial
-- Animation des reseaux sociaux
-- Suivi des campagnes et indicateurs",
+      description: "Developpez la visibilite de nos produits.\n\nMissions :\n- Calendrier editorial\n- Animation des reseaux sociaux\n- Suivi des campagnes et indicateurs",
       niveauRequis: "Licence Communication ou Marketing", filiereId: filiereByCode["GEST"]?.id,
       competencesRecherchees: ["Marketing digital","Redaction","Canva","Analytics"],
       profilRecherche: "Creatif, organise et interesse par le numerique.",
       lieu: "Antananarivo", typeContrat: TypeContrat.CDI, dateLimite: jours(35) },
     { organismeId: orgMin.id, titre: "Assistant suivi-evaluation",
-      description: "Appui au suivi des programmes publics d insertion.
-
-Missions :
-- Collecte des donnees
-- Tableaux de bord
-- Notes de synthese et indicateurs",
+      description: "Appui au suivi des programmes publics d insertion.\n\nMissions :\n- Collecte des donnees\n- Tableaux de bord\n- Notes de synthese et indicateurs",
       niveauRequis: "Licence Gestion, Economie ou Statistiques", filiereId: filiereByCode["GEST"]?.id,
       competencesRecherchees: ["Excel","Analyse de donnees","Redaction","Enquetes"],
       profilRecherche: "Rigoureux et motive par l interet general.",
       lieu: "Antananarivo", typeContrat: TypeContrat.CDD, dateLimite: jours(28) },
     { organismeId: orgOng.id, titre: "Coordinateur projet sante communautaire",
-      description: "Coordination d un programme de sensibilisation en region.
-
-Missions :
-- Planification terrain
-- Coordination des partenaires
-- Rapport d activite",
+      description: "Coordination d un programme de sensibilisation en region.\n\nMissions :\n- Planification terrain\n- Coordination des partenaires\n- Rapport d activite",
       niveauRequis: "Master Sante Publique ou Gestion de projet", filiereId: filiereByCode["MED"]?.id,
       competencesRecherchees: ["Sante publique","Gestion de projet","Reporting","Terrain"],
       profilRecherche: "Autonome, mobile et capable de travailler avec les communautes.",
