@@ -1,4 +1,4 @@
-﻿import { PrismaClient, Role, TypeOrganisme, TypeContrat, StatutCandidature, TypeConversation } from "@prisma/client";
+import { PrismaClient, Role, TypeOrganisme, TypeContrat, StatutCandidature, TypeConversation } from "@prisma/client";
 import bcrypt from "bcryptjs";
 
 const prisma = new PrismaClient();
@@ -53,6 +53,7 @@ async function main() {
       await prisma.communauteMembre.deleteMany({ where: { communauteId: { in: commIds } } });
       await prisma.communaute.deleteMany({ where: { id: { in: commIds } } });
     }
+    await prisma.candidatureHistorique.deleteMany({ where: { auteurId: { in: demoIds } } });
     await prisma.utilisateur.deleteMany({ where: { id: { in: demoIds } } });
     console.log("Anciens comptes demo supprimes :", demoIds.length);
   }
