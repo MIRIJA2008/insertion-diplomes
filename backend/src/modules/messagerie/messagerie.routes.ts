@@ -9,6 +9,26 @@ export const messagerieRoutes = Router();
 const idSchema = z.coerce.number().int().positive().max(Number.MAX_SAFE_INTEGER);
 messagerieRoutes.use(authenticate);
 
+messagerieRoutes.get("/utilisateurs", async (req, res, next) => {
+  try {
+    const recherche = typeof req.query.recherche === "string" ? req.query.recherche.trim() : "";
+    const utilisateurs = await prisma.utilisateur.findMany({
+      where: {
+        id: { not: req.user!.id },
+        ...(recherche
+          ? { OR: [{ nom: { contains: recherche, mode: "insensitive" } }, { email: { contains: recherche, mode: "insensitive" } }] }
+          : {}),
+      },
+      select: { id: true, nom: true, email: true, role: true },
+      orderBy: { nom: "asc" },
+      take: 50,
+    });
+    res.json(utilisateurs);
+  } catch (e) {
+    next(e);
+  }
+});
+
 messagerieRoutes.get("/conversations", async (req, res, next) => {
   try {
     const conversations = await prisma.conversation.findMany({
@@ -27,19 +47,23 @@ messagerieRoutes.get("/conversations", async (req, res, next) => {
 
 messagerieRoutes.post("/conversations", async (req, res, next) => {
   try {
-    const { utilisateurId } = z.object({ utilisateurId: z.number().int().positive().max(Number.MAX_SAFE_INTEGER) }).parse(req.body);
-    if (utilisateurId === req.user!.id) throw new HttpError(400, "Vous ne pouvez pas ecrire a vous-meme");
-    const autre = await prisma.utilisateur.findUnique({ where: { id: utilisateurId }, select: { id: true } });
+    const donnees = z.object({ email: z.string().trim().email().optional(), utilisateurId: z.number().int().positive().max(Number.MAX_SAFE_INTEGER).optional() })
+      .refine((value) => Boolean(value.email || value.utilisateurId), "Un e-mail ou un identifiant est requis")
+      .parse(req.body);
+    const autre = donnees.email
+      ? await prisma.utilisateur.findUnique({ where: { email: donnees.email.toLowerCase() }, select: { id: true } })
+      : await prisma.utilisateur.findUnique({ where: { id: donnees.utilisateurId! }, select: { id: true } });
     if (!autre) throw new HttpError(404, "Utilisateur introuvable");
+    if (autre.id === req.user!.id) throw new HttpError(400, "Vous ne pouvez pas ecrire a vous-meme");
     const existante = await prisma.conversation.findFirst({
       where: {
         type: "DIRECT",
-        AND: [{ membres: { some: { utilisateurId: req.user!.id } } }, { membres: { some: { utilisateurId } } }],
+        AND: [{ membres: { some: { utilisateurId: req.user!.id } } }, { membres: { some: { utilisateurId: autre.id } } }],
       },
     });
     if (existante) return res.json(existante);
     const conversation = await prisma.conversation.create({
-      data: { type: "DIRECT", membres: { create: [{ utilisateurId: req.user!.id }, { utilisateurId }] } },
+      data: { type: "DIRECT", membres: { create: [{ utilisateurId: req.user!.id }, { utilisateurId: autre.id }] } },
     });
     res.status(201).json(conversation);
   } catch (e) {

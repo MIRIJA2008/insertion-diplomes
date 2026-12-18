@@ -63,14 +63,14 @@ export default function Messagerie() {
 
   const nouvelle = async (e: FormEvent) => {
     e.preventDefault();
-    const id = Number(destinataire);
-    if (!id || creationEnCours) return;
+    const email = destinataire.trim().toLowerCase();
+    if (!email || creationEnCours) return;
     setErreurAction("");
     setCreationEnCours(true);
     try {
       const c = await api<Conversation>("/messagerie/conversations", {
         method: "POST",
-        body: { utilisateurId: id },
+        body: { email },
       });
       setDestinataire("");
       await charger();
@@ -111,8 +111,8 @@ export default function Messagerie() {
       <h2>{t("msg.title")}</h2>
       <div className="conv-layout">
         <div>
-          <form className="card" onSubmit={nouvelle} style={{ display: "flex", gap: ".5rem", marginBottom: "1rem" }}>
-            <input type="number" min={1} placeholder={t("msg.with")} value={destinataire} onChange={(e) => setDestinataire(e.target.value)} />
+          <form className="card" onSubmit={nouvelle} style={{ display: "flex", gap: ".5rem", marginBottom: "1rem", flexWrap: "wrap" }}>
+            <input type="email" required placeholder={t("msg.with")} value={destinataire} onChange={(e) => setDestinataire(e.target.value)} />
             <button type="submit" disabled={creationEnCours || !destinataire.trim()}>{creationEnCours ? "Création..." : t("msg.new")}</button>
           </form>
           {erreurAction && <p role="alert" className="msg-liste">{erreurAction}</p>}
