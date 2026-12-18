@@ -21,11 +21,16 @@ export default function Dashboard() {
   if (!stats) return <p className="muted">Chargement du tableau de bord...</p>;
 
   const maxInscriptions = Math.max(...stats.evolutionInscriptions.map(e => e.count), 1);
+  const totalInscriptions = stats.evolutionInscriptions.reduce((total, item) => total + item.count, 0);
+  const moisLabel = (mois: string) => {
+    const [annee, numero] = mois.split("-");
+    return new Date(Number(annee), Number(numero) - 1, 1).toLocaleDateString("fr-FR", { month: "short" }).replace(".", "");
+  };
 
   return (
     <div>
       <BackButton />
-      <div className="pf-header"><div className="pf-header-copy"><h1>Tableau de bord</h1><p>Vue d ensemble de la plateforme.</p></div></div>
+      <div className="pf-header"><div className="pf-header-copy"><h1>Tableau de bord</h1><p>Vue d’ensemble de la plateforme d’insertion professionnelle.</p></div></div>
 
       {/* CARTES STATISTIQUES */}
       <div className="cand-stats" style={{ marginBottom: "2rem" }}>
@@ -49,14 +54,14 @@ export default function Dashboard() {
       </div>
 
       {/* GRAPHIQUE EVOLUTION */}
-      <div className="cand-profil-card" style={{ marginBottom: "2rem" }}>
-        <h3>Évolution des inscriptions (6 derniers mois)</h3>
-        <div style={{ display: "flex", alignItems: "flex-end", gap: "1rem", height: "200px", marginTop: "2rem" }}>
+      <div className="cand-profil-card admin-chart-card" style={{ marginBottom: "2rem" }}>
+        <div className="admin-chart-heading"><div><h3>Évolution des inscriptions</h3><p className="muted">Activité enregistrée au cours des six derniers mois.</p></div><strong className="admin-chart-total">{totalInscriptions} <span>inscriptions</span></strong></div>
+        <div className="admin-chart" role="img" aria-label="Évolution mensuelle des inscriptions">
           {stats.evolutionInscriptions.map((e, i) => (
-            <div key={i} style={{ flex: 1, display: "flex", flexDirection: "column", alignItems: "center", gap: ".5rem", height: "100%", justifyContent: "flex-end" }}>
-              <div style={{ width: "100%", height: `${(e.count / maxInscriptions) * 100}%`, background: "linear-gradient(180deg, var(--fusion-cyan), var(--fusion-violet))", borderRadius: "8px 8px 0 0", minHeight: e.count > 0 ? "10px" : "0" }} />
-              <span style={{ fontSize: ".75rem", color: "var(--texte-muet)" }}>{e.mois.split("-")[1]}/{e.mois.slice(2, 4)}</span>
-              <strong style={{ fontSize: ".85rem" }}>{e.count}</strong>
+            <div key={i} className="admin-chart-column">
+              <strong className="admin-chart-value">{e.count}</strong>
+              <div className="admin-chart-track"><div className="admin-chart-bar" style={{ height: `${e.count ? Math.max((e.count / maxInscriptions) * 100, 8) : 3}%` }} /></div>
+              <span>{moisLabel(e.mois)}</span>
             </div>
           ))}
         </div>

@@ -817,3 +817,23 @@ textarea {
     padding: 22px !important;
   }
 }
+
+/* Espace administrateur : graphique d'inscriptions */
+.admin-chart-card { overflow: hidden; }
+.admin-chart-heading { display: flex; align-items: flex-start; justify-content: space-between; gap: 1rem; }
+.admin-chart-heading h3 { margin-bottom: .35rem; }
+.admin-chart-heading p { margin: 0; }
+.admin-chart-total { color: var(--vert); font-size: 1.35rem; white-space: nowrap; }
+.admin-chart-total span { color: var(--texte-muet); font-size: .78rem; font-weight: 600; }
+.admin-chart { display: grid; grid-template-columns: repeat(6, minmax(42px, 1fr)); align-items: end; gap: clamp(.5rem, 2vw, 1.25rem); height: 230px; margin-top: 1.5rem; padding: 1rem 0 0; border-bottom: 1px solid var(--bord); }
+.admin-chart-column { display: grid; grid-template-rows: 22px 1fr 24px; align-items: end; height: 100%; min-width: 0; text-align: center; }
+.admin-chart-value { color: var(--texte); font-size: .8rem; }
+.admin-chart-track { display: flex; align-items: end; justify-content: center; height: 100%; min-height: 32px; }
+.admin-chart-bar { width: min(42px, 70%); min-height: 4px; border-radius: 8px 8px 2px 2px; background: linear-gradient(180deg, var(--m-green), var(--bleu)); box-shadow: 0 8px 18px rgba(17, 93, 77, .22); transition: height .3s ease, filter .2s ease; }
+.admin-chart-column:hover .admin-chart-bar { filter: brightness(1.15); }
+.admin-chart-column > span { color: var(--texte-muet); font-size: .75rem; text-transform: capitalize; }
+@media (max-width: 600px) {
+  .admin-chart-heading { flex-direction: column; }
+  .admin-chart { gap: .3rem; height: 190px; }
+  .admin-chart-bar { width: 65%; }
+}

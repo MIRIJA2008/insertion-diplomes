@@ -6,6 +6,7 @@ const DEMO_PASSWORD = "Demo123!";
 const DEMO_EMAILS = [
   "recruteur.ministere@demo.mg", "recruteur.entreprise@demo.mg", "recruteur.ong@demo.mg",
   "candidat.info@demo.mg", "candidat.gestion@demo.mg", "candidat.droit@demo.mg",
+  "candidat.med@demo.mg", "candidat.com@demo.mg", "candidat.agro@demo.mg",
 ];
 const FILIERES_DEMO = [
   { code: "INFO", intitule: "Informatique", niveau: "Licence" },
@@ -80,7 +81,25 @@ async function main() {
         diplomes: ["Master 2 Droit des Affaires"], competences: ["Droit des societes","Contrats","Contentieux","Redaction juridique"],
         experience: "2 stages en cabinet d avocats" } } },
   });
-  console.log("6 utilisateurs crees (mdp :", DEMO_PASSWORD + ")");
+  const cand4 = await prisma.utilisateur.create({
+    data: { nom: "Mialy Randria", email: "candidat.med@demo.mg", motDePasseHash: hash, role: Role.CANDIDAT,
+      profilCandidat: { create: { niveauEtudes: "Master 2", filiereId: filiereByCode["MED"]?.id, etablissement: "Universite d Antananarivo",
+        diplomes: ["Master Medecine de Sante Publique"], competences: ["Epidemiologie", "Statistiques", "Gestion de projet"],
+        experience: "Stage en centre hospitalier et mission communautaire" } } },
+  });
+  const cand5 = await prisma.utilisateur.create({
+    data: { nom: "Fara Raveloson", email: "candidat.com@demo.mg", motDePasseHash: hash, role: Role.CANDIDAT,
+      profilCandidat: { create: { niveauEtudes: "Licence 3", filiereId: filiereByCode["GEST"]?.id, etablissement: "INSCAE",
+        diplomes: ["Licence Communication et Marketing"], competences: ["Marketing digital", "Communication", "Canva", "Reseaux sociaux"],
+        experience: "Assistante communication pendant 8 mois" } } },
+  });
+  const cand6 = await prisma.utilisateur.create({
+    data: { nom: "Hery Rakotomalala", email: "candidat.agro@demo.mg", motDePasseHash: hash, role: Role.CANDIDAT,
+      profilCandidat: { create: { niveauEtudes: "Master 1", filiereId: filiereByCode["GEST"]?.id, etablissement: "Universite de Toamasina",
+        diplomes: ["Licence Developpement rural", "Master 1 Agribusiness"], competences: ["Entrepreneuriat", "Etude de marche", "Excel"],
+        experience: "Projet de valorisation des produits agricoles" } } },
+  });
+  console.log("9 utilisateurs crees (mdp :", DEMO_PASSWORD + ")");
 
   const orgMin = await prisma.organisme.create({ data: { utilisateurId: recMin.id, nom: "Ministere de l Insertion", type: TypeOrganisme.MINISTERE, description: "Organisme public charge de l insertion", ville: "Antananarivo", verifie: true } });
   const orgEnt = await prisma.organisme.create({ data: { utilisateurId: recEnt.id, nom: "TechMada SARL", type: TypeOrganisme.ENTREPRISE_PRIVEE, description: "Entreprise de developpement logiciel", ville: "Antananarivo", verifie: true } });
@@ -148,6 +167,39 @@ async function main() {
       competencesRecherchees: ["Recrutement","SIRH"],
       profilRecherche: "Experience confirmee.",
       lieu: "Antananarivo", typeContrat: TypeContrat.CDI, dateLimite: jours(-10) },
+    { organismeId: orgEnt.id, titre: "Charge de communication digitale",
+      description: "Developpez la visibilite de nos produits.
+
+Missions :
+- Calendrier editorial
+- Animation des reseaux sociaux
+- Suivi des campagnes et indicateurs",
+      niveauRequis: "Licence Communication ou Marketing", filiereId: filiereByCode["GEST"]?.id,
+      competencesRecherchees: ["Marketing digital","Redaction","Canva","Analytics"],
+      profilRecherche: "Creatif, organise et interesse par le numerique.",
+      lieu: "Antananarivo", typeContrat: TypeContrat.CDI, dateLimite: jours(35) },
+    { organismeId: orgMin.id, titre: "Assistant suivi-evaluation",
+      description: "Appui au suivi des programmes publics d insertion.
+
+Missions :
+- Collecte des donnees
+- Tableaux de bord
+- Notes de synthese et indicateurs",
+      niveauRequis: "Licence Gestion, Economie ou Statistiques", filiereId: filiereByCode["GEST"]?.id,
+      competencesRecherchees: ["Excel","Analyse de donnees","Redaction","Enquetes"],
+      profilRecherche: "Rigoureux et motive par l interet general.",
+      lieu: "Antananarivo", typeContrat: TypeContrat.CDD, dateLimite: jours(28) },
+    { organismeId: orgOng.id, titre: "Coordinateur projet sante communautaire",
+      description: "Coordination d un programme de sensibilisation en region.
+
+Missions :
+- Planification terrain
+- Coordination des partenaires
+- Rapport d activite",
+      niveauRequis: "Master Sante Publique ou Gestion de projet", filiereId: filiereByCode["MED"]?.id,
+      competencesRecherchees: ["Sante publique","Gestion de projet","Reporting","Terrain"],
+      profilRecherche: "Autonome, mobile et capable de travailler avec les communautes.",
+      lieu: "Toamasina", typeContrat: TypeContrat.CDD, dateLimite: jours(42) },
   ];
   const offres = [];
   for (const data of offresData) offres.push(await prisma.offre.create({ data }));
@@ -161,6 +213,10 @@ async function main() {
     { offreId: offres[4].id, candidatId: cand2.id, lettre: "Tres interessee...", statut: StatutCandidature.ENVOYEE },
     { offreId: offres[6].id, candidatId: cand3.id, lettre: "Juriste passionne...", statut: StatutCandidature.REFUSEE },
     { offreId: offres[7].id, candidatId: cand2.id, lettre: "Gestion de projet...", statut: StatutCandidature.ENVOYEE },
+    { offreId: offres[10].id, candidatId: cand5.id, lettre: "Je souhaite mettre ma creativite au service de votre equipe.", statut: StatutCandidature.ENVOYEE },
+    { offreId: offres[11].id, candidatId: cand2.id, lettre: "Mon experience en gestion et analyse correspond a cette mission.", statut: StatutCandidature.VUE },
+    { offreId: offres[12].id, candidatId: cand4.id, lettre: "Ma formation en sante publique me prepare a ce projet de terrain.", statut: StatutCandidature.ENVOYEE },
+    { offreId: offres[8].id, candidatId: cand6.id, lettre: "Je suis motive par les projets de developpement regional.", statut: StatutCandidature.ACCEPTEE },
   ];
   for (const c of candidaturesData) await prisma.candidature.create({ data: c });
   console.log(candidaturesData.length + " candidatures creees");
